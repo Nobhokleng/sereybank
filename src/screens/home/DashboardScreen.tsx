@@ -24,29 +24,29 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
         {
             label: 'Transfer',
             icon: 'arrow-forward',
-            color: 'rgba(37,99,235,.12)',
-            iconColor: '#2563EB',
+            color: 'rgba(96, 165, 250, 0.15)', // Blue 400 fade
+            iconColor: '#60A5FA', // Blue 400
             action: onTransfer,
         },
         {
             label: 'Scan QR',
             icon: 'qr-code',
             color: theme.primaryFaded,
-            iconColor: theme.primary,
+            iconColor: theme.primaryLight, // Use lighter primary for better contrast
             action: onScan,
         },
         {
             label: 'Bakong',
             icon: 'wallet',
-            color: 'rgba(79,70,229,.12)',
-            iconColor: '#4F46E5',
+            color: 'rgba(129, 140, 248, 0.15)', // Indigo 400 fade
+            iconColor: '#818CF8', // Indigo 400
             action: onTransfer,
         },
         {
             label: 'Top Up',
             icon: 'phone-portrait',
-            color: 'rgba(245,124,0,.12)',
-            iconColor: '#F57C00',
+            color: 'rgba(251, 146, 60, 0.15)', // Orange 400 fade
+            iconColor: '#FB923C', // Orange 400
             action: onTopUp,
         },
     ];

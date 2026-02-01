@@ -3,12 +3,12 @@ export const THEMES = {
         key: 'dynamic',
         label: 'Dynamic',
         emoji: '✨',
-        primary: '#1A5F7A',      // Deep Ocean Blue
-        primaryLight: '#2E86AB', // Lighter Blue
-        primaryDark: '#134B61',
-        primaryFaded: 'rgba(26, 95, 122, 0.15)',
-        primaryGlow: 'rgba(46, 134, 171, 0.3)',
-        primarySurface: 'rgba(26, 95, 122, 0.08)',
+        primary: '#0891B2',      // Cyan 600 (Ocean Bright)
+        primaryLight: '#22D3EE', // Cyan 400
+        primaryDark: '#155E75',  // Cyan 800
+        primaryFaded: 'rgba(8, 145, 178, 0.15)',
+        primaryGlow: 'rgba(34, 211, 238, 0.3)',
+        primarySurface: 'rgba(8, 145, 178, 0.08)',
         accent: '#FFD700',       // Gold
         accentLight: 'rgba(255, 215, 0, 0.15)',
         bg: '#0F2942',           // Dark Blue Background

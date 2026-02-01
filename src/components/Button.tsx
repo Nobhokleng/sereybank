@@ -9,9 +9,10 @@ interface ButtonProps {
     disabled?: boolean;
     variant?: 'primary' | 'secondary';
     style?: ViewStyle;
+    textColor?: string;
 }
 
-export const Button = ({ onPress, children, disabled = false, variant = 'primary', style }: ButtonProps) => {
+export const Button = ({ onPress, children, disabled = false, variant = 'primary', style, textColor }: ButtonProps) => {
     const { theme } = useTheme();
 
     const buttonStyle: ViewStyle = {
@@ -34,7 +35,7 @@ export const Button = ({ onPress, children, disabled = false, variant = 'primary
     const textStyle: TextStyle = {
         fontSize: typography.fontSize.lg,
         fontWeight: typography.fontWeight.semibold,
-        color: variant === 'primary' ? '#FFFFFF' : theme.primary,
+        color: textColor || (variant === 'primary' ? '#FFFFFF' : theme.primary),
         letterSpacing: -0.2,
     };
 

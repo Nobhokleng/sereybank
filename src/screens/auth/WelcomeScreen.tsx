@@ -75,6 +75,7 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                 <Button
                     onPress={onActivate}
                     style={{ backgroundColor: '#FFFFFF', marginBottom: spacing.md }}
+                    textColor={theme.textInverse}
                 >
                     Activate Mobile Banking
                 </Button>
