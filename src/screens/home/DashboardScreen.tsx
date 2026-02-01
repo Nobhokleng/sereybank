@@ -37,18 +37,32 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             action: onScan,
         },
         {
-            label: 'Bakong',
-            icon: 'wallet',
-            color: theme.primaryFaded,
-            iconColor: theme.primaryLight,
-            action: onTransfer,
-        },
-        {
             label: 'Top Up',
             icon: 'phone-portrait',
             color: theme.primaryFaded,
             iconColor: theme.primaryLight,
             action: onTopUp,
+        },
+        {
+            label: 'Cards',
+            icon: 'card',
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
+            action: () => { },
+        },
+        {
+            label: 'Loans',
+            icon: 'cash',
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
+            action: () => { },
+        },
+        {
+            label: 'Quick Cash',
+            icon: 'flash',
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
+            action: () => { },
         },
     ];
 
@@ -178,36 +192,46 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
                         Quick Actions
                     </Text>
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        {quickActions.map((action, index) => (
-                            <TouchableOpacity
-                                key={index}
-                                onPress={action.action}
-                                style={{
-                                    alignItems: 'center',
-                                    width: '25%',
-                                    // Removed card background/shadow for floating look
-                                    paddingVertical: spacing.xs,
-                                }}
-                            >
-                                <View style={{
-                                    width: 56,
-                                    height: 56,
-                                    borderRadius: 28, // Circle
-                                    backgroundColor: action.color,
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    marginBottom: spacing.xs,
-                                    borderWidth: 1,
-                                    borderColor: 'rgba(255,255,255,0.1)', // Subtle glass border
-                                }}>
-                                    <Ionicons name={action.icon as any} size={24} color={action.iconColor} />
-                                </View>
-                                <Text style={{ fontSize: 11, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
-                                    {action.label}
-                                </Text>
-                            </TouchableOpacity>
-                        ))}
+                    <View style={{
+                        borderRadius: borderRadius['2xl'],
+                        borderWidth: 1,
+                        borderColor: 'rgba(255,255,255,0.12)',
+                        backgroundColor: 'rgba(255,255,255,0.02)', // Very subtle glass feel
+                        padding: spacing.md,
+                        paddingTop: spacing.lg,
+                    }}>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.lg }}>
+                            {quickActions.map((action, index) => (
+                                <TouchableOpacity
+                                    key={index}
+                                    onPress={action.action}
+                                    style={{
+                                        alignItems: 'center',
+                                        width: '33.33%',
+                                    }}
+                                >
+                                    <View style={{
+                                        width: 64,
+                                        height: 64,
+                                        borderRadius: 24, // Squaricle
+                                        backgroundColor: theme.bg, // Contrast against card
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        marginBottom: spacing.xs,
+                                        borderWidth: 1,
+                                        borderColor: theme.border,
+                                    }}>
+                                        <Ionicons name={action.icon as any} size={32} color={theme.primary} />
+                                    </View>
+                                    <Text
+                                        style={{ fontSize: 12, fontWeight: typography.fontWeight.medium, color: theme.text, textAlign: 'center' }}
+                                        numberOfLines={1}
+                                    >
+                                        {action.label}
+                                    </Text>
+                                </TouchableOpacity>
+                            ))}
+                        </View>
                     </View>
                 </View>
 
