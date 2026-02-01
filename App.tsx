@@ -146,6 +146,7 @@ const DashboardComponent = ({ navigation }: any) => (
         onViewAccount={() => navigation.navigate('AccountDetails')}
         onViewTransactions={() => navigation.navigate('TransactionHistory')}
         onShowQR={() => navigation.navigate('MyQR')}
+        onViewProfile={() => navigation.navigate('ProfileManagement')}
     />
 );
 

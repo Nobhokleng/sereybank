@@ -14,9 +14,10 @@ interface DashboardScreenProps {
     onViewAccount?: () => void;
     onViewTransactions?: () => void;
     onShowQR?: () => void;
+    onViewProfile?: () => void;
 }
 
-export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAccount, onViewTransactions, onShowQR }: DashboardScreenProps) => {
+export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAccount, onViewTransactions, onShowQR, onViewProfile }: DashboardScreenProps) => {
     const { theme } = useTheme();
     const [balanceVisible, setBalanceVisible] = useState(true);
 
@@ -72,7 +73,10 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                 >
                     {/* Top Bar */}
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.xl }}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                        <TouchableOpacity
+                            onPress={onViewProfile}
+                            style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+                        >
                             <View style={{
                                 width: 42,
                                 height: 42,
@@ -87,7 +91,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Good morning</Text>
                                 <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>Sokha Vann</Text>
                             </View>
-                        </View>
+                        </TouchableOpacity>
                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                             <TouchableOpacity
                                 onPress={onShowQR}
