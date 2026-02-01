@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
@@ -72,17 +73,19 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                 contentContainerStyle={{ padding: spacing.lg }}
             >
                 {/* Account Balance Card */}
-                <View style={{
-                    backgroundColor: theme.primary,
-                    borderRadius: borderRadius.xl,
-                    padding: spacing.xl,
-                    marginBottom: spacing.lg,
-                    shadowColor: theme.primary,
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.2,
-                    shadowRadius: 8,
-                    elevation: 4,
-                }}>
+                <LinearGradient
+                    colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                    style={{
+                        borderRadius: borderRadius.xl,
+                        padding: spacing.xl,
+                        marginBottom: spacing.lg,
+                        shadowColor: theme.primary,
+                        shadowOffset: { width: 0, height: 4 },
+                        shadowOpacity: 0.2,
+                        shadowRadius: 8,
+                        elevation: 4,
+                    }}
+                >
                     <Text style={{
                         fontSize: typography.fontSize.sm,
                         color: 'rgba(255,255,255,0.7)',
@@ -104,7 +107,7 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                     }}>
                         ≈ ៛{(accountInfo.availableBalance * 4080).toLocaleString()} KHR
                     </Text>
-                </View>
+                </LinearGradient>
 
                 {/* Account Information Card */}
                 <View style={{

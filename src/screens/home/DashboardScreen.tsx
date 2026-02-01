@@ -63,13 +63,11 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
         <View style={{ flex: 1, backgroundColor: theme.bg }}>
             <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
                 {/* Header Section */}
-                <LinearGradient
-                    colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                {/* Header Section */}
+                <View
                     style={{
                         padding: spacing.lg,
                         paddingTop: spacing['4xl'],
-                        borderBottomLeftRadius: borderRadius['3xl'],
-                        borderBottomRightRadius: borderRadius['3xl'],
                     }}
                 >
                     {/* Top Bar */}
@@ -121,13 +119,20 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     </View>
 
                     {/* Balance Card */}
-                    <View style={{
-                        backgroundColor: 'rgba(255,255,255,0.10)',
-                        borderRadius: borderRadius['2xl'],
-                        padding: spacing.lg,
-                        borderWidth: 1,
-                        borderColor: 'rgba(255,255,255,0.12)',
-                    }}>
+                    <LinearGradient
+                        colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                        style={{
+                            borderRadius: borderRadius['2xl'],
+                            padding: spacing.lg,
+                            borderWidth: 1,
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            shadowColor: theme.primary,
+                            shadowOffset: { width: 0, height: 4 },
+                            shadowOpacity: 0.2,
+                            shadowRadius: 8,
+                            elevation: 4,
+                        }}
+                    >
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.md }}>
                             <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Total Balance</Text>
                             <TouchableOpacity onPress={() => setBalanceVisible(!balanceVisible)}>
@@ -163,8 +168,8 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 </TouchableOpacity>
                             ))}
                         </View>
-                    </View>
-                </LinearGradient>
+                    </LinearGradient>
+                </View>
 
                 {/* Quick Actions */}
                 <View style={{ padding: spacing.lg }}>
