@@ -24,8 +24,8 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
         {
             label: 'Transfer',
             icon: 'arrow-forward',
-            color: 'rgba(96, 165, 250, 0.15)', // Blue 400 fade
-            iconColor: '#60A5FA', // Blue 400
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
             action: onTransfer,
         },
         {
@@ -38,15 +38,15 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
         {
             label: 'Bakong',
             icon: 'wallet',
-            color: 'rgba(129, 140, 248, 0.15)', // Indigo 400 fade
-            iconColor: '#818CF8', // Indigo 400
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
             action: onTransfer,
         },
         {
             label: 'Top Up',
             icon: 'phone-portrait',
-            color: 'rgba(251, 146, 60, 0.15)', // Orange 400 fade
-            iconColor: '#FB923C', // Orange 400
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
             action: onTopUp,
         },
     ];
@@ -183,27 +183,23 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 onPress={action.action}
                                 style={{
                                     alignItems: 'center',
-                                    width: '23%',
-                                    backgroundColor: theme.quickActionBg,
-                                    paddingVertical: spacing.md,
-                                    borderRadius: borderRadius.xl,
-                                    shadowColor: theme.shadow,
-                                    shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.1,
-                                    shadowRadius: 8,
-                                    elevation: 2,
+                                    width: '25%',
+                                    // Removed card background/shadow for floating look
+                                    paddingVertical: spacing.xs,
                                 }}
                             >
                                 <View style={{
-                                    width: 44,
-                                    height: 44,
-                                    borderRadius: borderRadius.md,
+                                    width: 56,
+                                    height: 56,
+                                    borderRadius: 28, // Circle
                                     backgroundColor: action.color,
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     marginBottom: spacing.xs,
+                                    borderWidth: 1,
+                                    borderColor: 'rgba(255,255,255,0.1)', // Subtle glass border
                                 }}>
-                                    <Ionicons name={action.icon as any} size={22} color={action.iconColor} />
+                                    <Ionicons name={action.icon as any} size={24} color={action.iconColor} />
                                 </View>
                                 <Text style={{ fontSize: 11, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
                                     {action.label}

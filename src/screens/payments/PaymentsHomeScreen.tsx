@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
 import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
@@ -12,12 +13,12 @@ export const PaymentsHomeScreen = ({ onSelectCategory }: PaymentsHomeScreenProps
     const { theme } = useTheme();
 
     const categories = [
-        { key: 'topup', icon: '📱', label: 'Mobile\nTop-up', color: 'rgba(245,124,0,.12)' },
-        { key: 'electricity', icon: '⚡', label: 'Electricity', color: 'rgba(245,158,11,.12)' },
-        { key: 'water', icon: '💧', label: 'Water', color: 'rgba(37,99,235,.12)' },
-        { key: 'internet', icon: '📡', label: 'Internet\n& TV', color: 'rgba(168,85,247,.12)' },
-        { key: 'gov', icon: '🏛️', label: 'Governance', color: 'rgba(99,102,241,.12)' },
-        { key: 're', icon: '🏠', label: 'Real Estate', color: 'rgba(20,184,166,.12)' },
+        { key: 'topup', icon: 'phone-portrait', label: 'Mobile\nTop-up' },
+        { key: 'electricity', icon: 'flash', label: 'Electricity' },
+        { key: 'water', icon: 'water', label: 'Water' },
+        { key: 'internet', icon: 'wifi', label: 'Internet\n& TV' },
+        { key: 'gov', icon: 'business', label: 'Governance' },
+        { key: 're', icon: 'home', label: 'Real Estate' },
     ];
 
     return (
@@ -29,40 +30,35 @@ export const PaymentsHomeScreen = ({ onSelectCategory }: PaymentsHomeScreenProps
                     Payment Categories
                 </Text>
 
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.lg }}>
                     {categories.map((cat, index) => (
                         <TouchableOpacity
                             key={index}
                             onPress={() => onSelectCategory(cat.key)}
                             style={{
                                 width: '30%',
-                                backgroundColor: theme.quickActionBg,
-                                paddingVertical: spacing.lg,
-                                borderRadius: borderRadius.xl,
                                 alignItems: 'center',
-                                gap: spacing.sm,
-                                shadowColor: theme.shadow,
-                                shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.1,
-                                shadowRadius: 8,
-                                elevation: 2,
+                                gap: spacing.xs,
                             }}
                         >
                             <View style={{
-                                width: 48,
-                                height: 48,
-                                borderRadius: borderRadius.lg,
-                                backgroundColor: cat.color,
+                                width: 56,
+                                height: 56,
+                                borderRadius: 28, // Circle
+                                backgroundColor: theme.primaryFaded,
                                 alignItems: 'center',
                                 justifyContent: 'center',
+                                borderWidth: 1,
+                                borderColor: 'rgba(255,255,255,0.1)', // Subtle glass border
                             }}>
-                                <Text style={{ fontSize: 24 }}>{cat.icon}</Text>
+                                <Ionicons name={cat.icon as any} size={24} color={theme.primaryLight} />
                             </View>
                             <Text style={{
                                 fontSize: 11,
                                 fontWeight: typography.fontWeight.semibold,
                                 color: theme.text,
                                 textAlign: 'center',
+                                lineHeight: 14,
                             }}>
                                 {cat.label}
                             </Text>
