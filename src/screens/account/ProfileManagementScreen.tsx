@@ -14,15 +14,15 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
     const [isEditing, setIsEditing] = useState(false);
 
     // User data (editable fields)
-    const [phone, setPhone] = useState('+855 12 345 678');
-    const [email, setEmail] = useState('sokha.vann@example.com');
+    const [phone, setPhone] = useState('+855 12 998 877');
+    const [email, setEmail] = useState('nob.hokleng@gmail.com');
     const [address, setAddress] = useState('St. 123, Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh');
 
     // Read-only data
     const profileData = {
-        fullName: 'Sokha Vann',
-        firstName: 'Sokha',
-        lastName: 'Vann',
+        fullName: 'Nob Hokleng',
+        firstName: 'Nob',
+        lastName: 'Hokleng',
         dateOfBirth: 'January 15, 1990',
         nationalId: '********1234',
         customerSince: 'January 2024',
@@ -36,8 +36,8 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
 
     const handleCancel = () => {
         // Reset to original values
-        setPhone('+855 12 345 678');
-        setEmail('sokha.vann@example.com');
+        setPhone('+855 12 998 877');
+        setEmail('nob.hokleng@gmail.com');
         setAddress('St. 123, Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh');
         setIsEditing(false);
     };
@@ -93,7 +93,7 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
             <Header
                 title="Profile"
                 onBack={onBack}
-                rightElement={
+                right={
                     !isEditing ? (
                         <TouchableOpacity onPress={() => setIsEditing(true)}>
                             <Text style={{
@@ -114,28 +114,15 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
             >
                 {/* Profile Photo Section */}
                 <View style={{ alignItems: 'center', marginBottom: spacing.xl }}>
-                    <View style={{
-                        width: 100,
-                        height: 100,
-                        borderRadius: 50,
-                        backgroundColor: theme.primary,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        marginBottom: spacing.md,
-                        shadowColor: theme.primary,
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.3,
-                        shadowRadius: 8,
-                        elevation: 4,
-                    }}>
-                        <Text style={{
-                            fontSize: 36,
-                            fontWeight: typography.fontWeight.bold,
-                            color: '#FFFFFF',
-                        }}>
-                            SV
-                        </Text>
-                    </View>
+                    <Image
+                        source={require('../../../assets/profile.png')}
+                        style={{
+                            width: 100,
+                            height: 100,
+                            borderRadius: 50,
+                            marginBottom: spacing.md,
+                        }}
+                    />
                     <Text style={{
                         fontSize: typography.fontSize['2xl'],
                         fontWeight: typography.fontWeight.bold,
@@ -250,7 +237,7 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                                 <Input
                                     value={phone}
                                     onChange={setPhone}
-                                    placeholder="+855 12 345 678"
+                                    placeholder="+855 12 998 877"
                                     keyboardType="phone-pad"
                                     icon={<Ionicons name="phone-portrait-outline" size={20} color={theme.textSecondary} />}
                                 />
@@ -292,7 +279,7 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                             label="Email Address"
                             value={email}
                             onChange={setEmail}
-                            placeholder="your.email@example.com"
+                            placeholder="nob.hokleng@gmail.com"
                             keyboardType="email-address"
                             icon={<Ionicons name="mail-outline" size={20} color={theme.textSecondary} />}
                         />

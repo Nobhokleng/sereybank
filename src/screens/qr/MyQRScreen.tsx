@@ -37,7 +37,7 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                     }}
                 >
                     <Text style={{ color: '#FFFFFF', fontSize: typography.fontSize['2xl'], fontWeight: typography.fontWeight.bold, marginBottom: 4 }}>
-                        Sokha Vann
+                        Nob Hokleng
                     </Text>
                     <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: typography.fontSize.lg, marginBottom: spacing.lg }}>
                         Savings •4821
@@ -45,7 +45,7 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
 
                     {/* QR Code */}
                     <View style={{ backgroundColor: '#FFFFFF', padding: spacing.lg, borderRadius: borderRadius.xl, marginBottom: spacing.md }}>
-                        <QRCode data={`KHQR:SokhaVann:4821:${amount || '0'}`} size={220} />
+                        <QRCode data={`KHQR:NobHokleng:4821:${amount || '0'}`} size={220} />
                     </View>
 
                     {/* Amount Display */}

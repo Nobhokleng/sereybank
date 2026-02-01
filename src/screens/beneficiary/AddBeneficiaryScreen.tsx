@@ -51,7 +51,7 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
         await new Promise(resolve => setTimeout(resolve, 1500));
 
         // Mock validation - in real app, would call API
-        const mockNames = ['Sokha Vann', 'Dara Chan', 'Sophea Kim', 'Bopha Rath', 'Veasna Ly'];
+        const mockNames = ['Nob Hokleng', 'Dara Chan', 'Sophea Kim', 'Bopha Rath', 'Veasna Ly'];
         const validatedName = mockNames[Math.floor(Math.random() * mockNames.length)];
 
         setName(validatedName);
@@ -84,8 +84,8 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                 bankCode: selectedBank.code,
                 nickname: nickname.trim() || undefined,
                 type: (selectedBank.code === 'OWN' ? 'own-bank' :
-                       selectedBank.code === 'BAKONG' ? 'bakong' :
-                       'other-bank') as 'own-bank' | 'other-bank' | 'bakong',
+                    selectedBank.code === 'BAKONG' ? 'bakong' :
+                        'other-bank') as 'own-bank' | 'other-bank' | 'bakong',
             };
 
             if (editBeneficiary) {

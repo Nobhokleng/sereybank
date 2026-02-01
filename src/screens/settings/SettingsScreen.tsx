@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { useTheme } from '../../theme';
 import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
@@ -79,29 +79,27 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                         elevation: 2,
                     }}
                 >
-                    <View style={{
-                        width: 52,
-                        height: 52,
-                        borderRadius: borderRadius.xl,
-                        backgroundColor: theme.primaryFaded,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    }}>
-                        <Ionicons name="person" size={24} color={theme.primary} />
-                    </View>
+                    <Image
+                        source={require('../../../assets/profile.png')}
+                        style={{
+                            width: 52,
+                            height: 52,
+                            borderRadius: 26,
+                        }}
+                    />
                     <View style={{ flex: 1 }}>
                         <Text style={{
                             fontSize: typography.fontSize.lg,
                             fontWeight: typography.fontWeight.bold,
                             color: theme.text,
                         }}>
-                            Sokha Vann
+                            Nob Hokleng
                         </Text>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
                             color: theme.textSecondary,
                         }}>
-                            +855 12 345 678
+                            +855 12 998 877
                         </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={20} color={theme.textLight} />

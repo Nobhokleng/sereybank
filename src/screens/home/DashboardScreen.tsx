@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
@@ -77,19 +77,17 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             onPress={onViewProfile}
                             style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
                         >
-                            <View style={{
-                                width: 42,
-                                height: 42,
-                                borderRadius: borderRadius.lg,
-                                backgroundColor: 'rgba(255,255,255,0.15)',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}>
-                                <Ionicons name="person" size={20} color="#FFFFFF" />
-                            </View>
+                            <Image
+                                source={require('../../../assets/profile.png')}
+                                style={{
+                                    width: 42,
+                                    height: 42,
+                                    borderRadius: 21,
+                                }}
+                            />
                             <View>
                                 <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Good morning</Text>
-                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>Sokha Vann</Text>
+                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>Nob Hokleng</Text>
                             </View>
                         </TouchableOpacity>
                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
