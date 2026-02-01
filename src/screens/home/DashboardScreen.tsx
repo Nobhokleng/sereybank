@@ -13,9 +13,10 @@ interface DashboardScreenProps {
     onPay: () => void;
     onViewAccount?: () => void;
     onViewTransactions?: () => void;
+    onShowQR?: () => void;
 }
 
-export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAccount, onViewTransactions }: DashboardScreenProps) => {
+export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAccount, onViewTransactions, onShowQR }: DashboardScreenProps) => {
     const { theme } = useTheme();
     const [balanceVisible, setBalanceVisible] = useState(true);
 
@@ -89,22 +90,34 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>Sokha Vann</Text>
                             </View>
                         </View>
-                        <TouchableOpacity style={{
-                            padding: spacing.sm,
-                            backgroundColor: 'rgba(255,255,255,0.15)',
-                            borderRadius: borderRadius.md,
-                        }}>
-                            <Ionicons name="notifications" size={22} color="#FFFFFF" />
-                            <View style={{
-                                position: 'absolute',
-                                top: 8,
-                                right: 8,
-                                width: 8,
-                                height: 8,
-                                borderRadius: 4,
-                                backgroundColor: theme.accent,
-                            }} />
-                        </TouchableOpacity>
+                        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+                            <TouchableOpacity
+                                onPress={onShowQR}
+                                style={{
+                                    padding: spacing.sm,
+                                    backgroundColor: 'rgba(255,255,255,0.15)',
+                                    borderRadius: borderRadius.md,
+                                }}
+                            >
+                                <Ionicons name="qr-code-outline" size={22} color="#FFFFFF" />
+                            </TouchableOpacity>
+                            <TouchableOpacity style={{
+                                padding: spacing.sm,
+                                backgroundColor: 'rgba(255,255,255,0.15)',
+                                borderRadius: borderRadius.md,
+                            }}>
+                                <Ionicons name="notifications" size={22} color="#FFFFFF" />
+                                <View style={{
+                                    position: 'absolute',
+                                    top: 8,
+                                    right: 8,
+                                    width: 8,
+                                    height: 8,
+                                    borderRadius: 4,
+                                    backgroundColor: theme.accent,
+                                }} />
+                            </TouchableOpacity>
+                        </View>
                     </View>
 
                     {/* Balance Card */}

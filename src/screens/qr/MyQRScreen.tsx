@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { Header, QRCode, Input } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
@@ -18,35 +19,39 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                 contentContainerStyle={{ padding: spacing.lg }}
             >
                 {/* QR Code Card */}
-                <View style={{
-                    backgroundColor: theme.primary,
-                    borderRadius: borderRadius['3xl'],
-                    padding: spacing['xl'],
-                    width: '100%',
-                    alignItems: 'center',
-                    marginBottom: spacing.xl,
-                    shadowColor: theme.primary,
-                    shadowOffset: { width: 0, height: 8 },
-                    shadowOpacity: 0.3,
-                    shadowRadius: 16,
-                    elevation: 8,
-                }}>
-                    <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: typography.fontSize.sm, marginBottom: 4 }}>
+                <LinearGradient
+                    colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                    style={{
+                        borderRadius: borderRadius['3xl'],
+                        borderWidth: 1,
+                        borderColor: 'rgba(255,255,255,0.12)',
+                        padding: spacing['xl'],
+                        width: '100%',
+                        alignItems: 'center',
+                        marginBottom: spacing.xl,
+                        shadowColor: theme.primary,
+                        shadowOffset: { width: 0, height: 8 },
+                        shadowOpacity: 0.3,
+                        shadowRadius: 16,
+                        elevation: 8,
+                    }}
+                >
+                    <Text style={{ color: '#FFFFFF', fontSize: typography.fontSize['2xl'], fontWeight: typography.fontWeight.bold, marginBottom: 4 }}>
                         Sokha Vann
                     </Text>
-                    <Text style={{ color: 'rgba(255,255,255,0.5)', fontSize: typography.fontSize.xs, marginBottom: spacing.lg }}>
+                    <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: typography.fontSize.lg, marginBottom: spacing.lg }}>
                         Savings •4821
                     </Text>
 
                     {/* QR Code */}
                     <View style={{ backgroundColor: '#FFFFFF', padding: spacing.lg, borderRadius: borderRadius.xl, marginBottom: spacing.md }}>
-                        <QRCode data={`KHQR:SokhaVann:4821:${amount || '0'}`} size={200} />
+                        <QRCode data={`KHQR:SokhaVann:4821:${amount || '0'}`} size={220} />
                     </View>
 
                     {/* Amount Display */}
                     {amount && parseFloat(amount) > 0 && (
                         <Text style={{
-                            fontSize: typography.fontSize['3xl'],
+                            fontSize: typography.fontSize['4xl'],
                             fontWeight: typography.fontWeight.extrabold,
                             color: '#FFFFFF',
                             marginBottom: spacing.sm,
@@ -59,14 +64,15 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                     <View style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        backgroundColor: 'rgba(255,255,255,0.15)',
-                        paddingVertical: 6,
-                        paddingHorizontal: 12,
-                        borderRadius: borderRadius.md
+                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        paddingVertical: 8,
+                        paddingHorizontal: 16,
+                        borderRadius: borderRadius.lg,
+                        marginTop: spacing.sm
                     }}>
-                        <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: 'bold' }}>KHQR Standard</Text>
+                        <Text style={{ color: '#FFFFFF', fontSize: typography.fontSize.sm, fontWeight: 'bold' }}>KHQR Standard</Text>
                     </View>
-                </View>
+                </LinearGradient>
 
                 {/* Amount Input */}
                 <View style={{ marginBottom: spacing.lg }}>

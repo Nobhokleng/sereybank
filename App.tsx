@@ -145,6 +145,7 @@ const DashboardComponent = ({ navigation }: any) => (
         onPay={() => navigation.navigate('Payments')}
         onViewAccount={() => navigation.navigate('AccountDetails')}
         onViewTransactions={() => navigation.navigate('TransactionHistory')}
+        onShowQR={() => navigation.navigate('MyQR')}
     />
 );
 
@@ -187,6 +188,12 @@ const TabNavigator = () => {
                 options={{ tabBarIcon: ({ color }) => <Ionicons name="paper-plane" size={24} color={color} /> }}
             />
             <Tab.Screen name="QR Pay" component={QRComponent}
+                listeners={({ navigation }) => ({
+                    tabPress: (e) => {
+                        e.preventDefault();
+                        navigation.navigate('QRScanPay');
+                    },
+                })}
                 options={{
                     tabBarIcon: () => <Ionicons name="qr-code" size={24} color="#FFFFFF" />,
                     tabBarButton: (props) => (
@@ -218,6 +225,9 @@ const AppNavigation = () => {
                 <Stack.Screen name="MainApp" component={TabNavigator} />
                 <Stack.Screen name="QRScanPay">
                     {(props) => <ScanPayScreen onBack={() => props.navigation.goBack()} onScan={(data) => props.navigation.navigate('QRPaymentDetails', { qrData: data })} />}
+                </Stack.Screen>
+                <Stack.Screen name="MyQR">
+                    {(props) => <MyQRScreen onBack={() => props.navigation.goBack()} />}
                 </Stack.Screen>
                 <Stack.Screen name="QRPaymentDetails">
                     {(props) => (
