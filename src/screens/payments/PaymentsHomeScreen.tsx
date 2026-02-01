@@ -12,12 +12,12 @@ export const PaymentsHomeScreen = ({ onSelectCategory }: PaymentsHomeScreenProps
     const { theme } = useTheme();
 
     const categories = [
-        { key: 'topup', icon: '📱', label: 'Mobile\nTop-up', color: theme.key === 'light' ? '#FFF3E0' : 'rgba(245,124,0,.12)' },
-        { key: 'electricity', icon: '⚡', label: 'Electricity', color: theme.key === 'light' ? '#FFF9C4' : 'rgba(245,158,11,.12)' },
-        { key: 'water', icon: '💧', label: 'Water', color: theme.key === 'light' ? '#E3F2FD' : 'rgba(37,99,235,.12)' },
-        { key: 'internet', icon: '📡', label: 'Internet\n& TV', color: theme.key === 'light' ? '#F3E5F5' : 'rgba(168,85,247,.12)' },
-        { key: 'gov', icon: '🏛️', label: 'Governance', color: theme.key === 'light' ? '#E8EAF6' : 'rgba(99,102,241,.12)' },
-        { key: 're', icon: '🏠', label: 'Real Estate', color: theme.key === 'light' ? '#E0F2F1' : 'rgba(20,184,166,.12)' },
+        { key: 'topup', icon: '📱', label: 'Mobile\nTop-up', color: 'rgba(245,124,0,.12)' },
+        { key: 'electricity', icon: '⚡', label: 'Electricity', color: 'rgba(245,158,11,.12)' },
+        { key: 'water', icon: '💧', label: 'Water', color: 'rgba(37,99,235,.12)' },
+        { key: 'internet', icon: '📡', label: 'Internet\n& TV', color: 'rgba(168,85,247,.12)' },
+        { key: 'gov', icon: '🏛️', label: 'Governance', color: 'rgba(99,102,241,.12)' },
+        { key: 're', icon: '🏠', label: 'Real Estate', color: 'rgba(20,184,166,.12)' },
     ];
 
     return (

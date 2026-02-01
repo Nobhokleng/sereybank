@@ -23,7 +23,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
         {
             label: 'Transfer',
             icon: 'arrow-forward',
-            color: theme.key === 'light' ? '#EBF5FF' : 'rgba(37,99,235,.12)',
+            color: 'rgba(37,99,235,.12)',
             iconColor: '#2563EB',
             action: onTransfer,
         },
@@ -37,14 +37,14 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
         {
             label: 'Bakong',
             icon: 'wallet',
-            color: theme.key === 'light' ? '#EEF0FF' : 'rgba(79,70,229,.12)',
+            color: 'rgba(79,70,229,.12)',
             iconColor: '#4F46E5',
             action: onTransfer,
         },
         {
             label: 'Top Up',
             icon: 'phone-portrait',
-            color: theme.key === 'light' ? '#FFF3E0' : 'rgba(245,124,0,.12)',
+            color: 'rgba(245,124,0,.12)',
             iconColor: '#F57C00',
             action: onTopUp,
         },
@@ -228,7 +228,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 <Ionicons name={tx.icon as any} size={20} color={theme.textSecondary} />
                             </View>
                             <View style={{ flex: 1 }}>
-                                <Text style={{ fontSize: typography.fontSize.text, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
+                                <Text style={{ fontSize: typography.fontSize.base, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
                                     {tx.title}
                                 </Text>
                                 <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>
@@ -237,7 +237,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             </View>
                             <View style={{ alignItems: 'flex-end' }}>
                                 <Text style={{
-                                    fontSize: typography.fontSize.text,
+                                    fontSize: typography.fontSize.base,
                                     fontWeight: typography.fontWeight.bold,
                                     color: tx.amount > 0 ? theme.success : theme.text,
                                 }}>

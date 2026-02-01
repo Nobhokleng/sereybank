@@ -13,7 +13,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = '@sereybank_theme';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-    const [themeKey, setThemeKey] = useState<ThemeKey>('light');
+    const [themeKey, setThemeKey] = useState<ThemeKey>('dynamic');
 
     React.useEffect(() => {
         loadTheme();
@@ -22,8 +22,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const loadTheme = async () => {
         try {
             const saved = await AsyncStorage.getItem(THEME_STORAGE_KEY);
-            if (saved && (saved === 'light' || saved === 'dark' || saved === 'midnight')) {
-                setThemeKey(saved);
+            if (saved && (saved === 'dynamic' || saved === 'modern' || saved === 'standard')) {
+                setThemeKey(saved as ThemeKey);
             }
         } catch (error) {
             console.log('Error loading theme:', error);

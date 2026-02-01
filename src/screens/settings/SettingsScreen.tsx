@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../theme';
-import { Header, ThemeSwitch } from '../../components';
+import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -10,9 +10,10 @@ interface SettingsScreenProps {
     onViewProfile?: () => void;
     onViewAccount?: () => void;
     onViewTransactions?: () => void;
+    onViewThemes?: () => void;
 }
 
-export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onViewTransactions }: SettingsScreenProps) => {
+export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onViewTransactions, onViewThemes }: SettingsScreenProps) => {
     const { theme, themeKey, setTheme } = useTheme();
 
     const sections = [
@@ -35,6 +36,7 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
         {
             title: 'Settings',
             items: [
+                { icon: 'color-palette-outline', label: 'Themes', action: onViewThemes },
                 { icon: 'globe-outline', label: 'Language (English)' },
                 { icon: 'notifications-outline', label: 'Notifications' },
                 { icon: 'cash-outline', label: 'Exchange Rate' },
@@ -105,32 +107,7 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                     <Ionicons name="chevron-forward" size={20} color={theme.textLight} />
                 </TouchableOpacity>
 
-                {/* Theme Switcher */}
-                <View style={{ marginBottom: spacing.lg }}>
-                    <Text style={{
-                        fontSize: typography.fontSize.xs,
-                        fontWeight: typography.fontWeight.bold,
-                        color: theme.textSecondary,
-                        textTransform: 'uppercase',
-                        letterSpacing: 1,
-                        marginBottom: spacing.sm,
-                        paddingLeft: 4,
-                    }}>
-                        Appearance
-                    </Text>
-                    <View style={{
-                        backgroundColor: theme.card,
-                        borderRadius: borderRadius.xl,
-                        padding: spacing.base,
-                        shadowColor: theme.shadow,
-                        shadowOffset: { width: 0, height: 2 },
-                        shadowOpacity: 0.1,
-                        shadowRadius: 8,
-                        elevation: 2,
-                    }}>
-                        <ThemeSwitch current={themeKey} onChange={setTheme} />
-                    </View>
-                </View>
+
 
                 {/* Settings Sections */}
                 {sections.map((section, sectionIndex) => (

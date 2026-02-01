@@ -32,6 +32,7 @@ import { TopUpScreen } from './src/screens/payments/TopUpScreen';
 import { BillPaymentScreen } from './src/screens/payments/BillPaymentScreen';
 import { SettingsScreen } from './src/screens/settings/SettingsScreen';
 import { AccountDetailsScreen, TransactionHistoryScreen, ProfileManagementScreen } from './src/screens/account';
+import { ThemeSelectionScreen } from './src/screens/settings/ThemeSelectionScreen';
 import { Success } from './src/components';
 
 const Stack = createStackNavigator();
@@ -155,6 +156,7 @@ const SettingsComponent = ({ navigation }: any) => (
         onViewProfile={() => navigation.navigate('ProfileManagement')}
         onViewAccount={() => navigation.navigate('AccountDetails')}
         onViewTransactions={() => navigation.navigate('TransactionHistory')}
+        onViewThemes={() => navigation.navigate('ThemeSelection')}
     />
 );
 
@@ -253,6 +255,9 @@ const AppNavigation = () => {
                 </Stack.Screen>
                 <Stack.Screen name="ProfileManagement">
                     {(props) => <ProfileManagementScreen onBack={() => props.navigation.goBack()} />}
+                </Stack.Screen>
+                <Stack.Screen name="ThemeSelection">
+                    {(props) => <ThemeSelectionScreen onBack={() => props.navigation.goBack()} />}
                 </Stack.Screen>
             </Stack.Navigator>
         </NavigationContainer>
