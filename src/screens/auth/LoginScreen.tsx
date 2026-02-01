@@ -1,0 +1,94 @@
+import React, { useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTheme } from '../../theme';
+import { PINPad } from '../../components';
+import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { Ionicons } from '@expo/vector-icons';
+
+interface LoginScreenProps {
+    onLogin: () => void;
+    onForgotPIN: () => void;
+}
+
+export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
+    const { theme } = useTheme();
+    const [pin, setPin] = useState('');
+
+    React.useEffect(() => {
+        if (pin.length === 6) {
+            // Simulate PIN verification
+            setTimeout(() => {
+                setPin('');
+                onLogin();
+            }, 500);
+        }
+    }, [pin]);
+
+    return (
+        <View style={{ flex: 1, backgroundColor: theme.card }}>
+            {/* Header */}
+            <LinearGradient
+                colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={{
+                    padding: spacing['2xl'],
+                    paddingTop: spacing['3xl'],
+                    paddingBottom: spacing['3xl'],
+                    alignItems: 'center',
+                    borderBottomLeftRadius: spacing['2xl'],
+                    borderBottomRightRadius: spacing['2xl'],
+                }}
+            >
+                {/* Icon */}
+                <View style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: borderRadius.xl,
+                    backgroundColor: 'rgba(255,255,255,0.12)',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: spacing.md,
+                }}>
+                    <Ionicons name="wallet" size={32} color="#FFFFFF" />
+                </View>
+
+                <Text style={{
+                    fontSize: typography.fontSize['3xl'],
+                    fontWeight: typography.fontWeight.bold,
+                    color: '#FFFFFF',
+                }}>
+                    Welcome Back
+                </Text>
+
+                <Text style={{
+                    fontSize: typography.fontSize.sm,
+                    color: 'rgba(255,255,255,0.6)',
+                    marginTop: 4,
+                }}>
+                    Enter PIN to continue
+                </Text>
+            </LinearGradient>
+
+            {/* PIN Pad */}
+            <View style={{ flex: 1, padding: spacing['2xl'], justifyContent: 'center' }}>
+                <PINPad value={pin} onChange={setPin} />
+            </View>
+
+            {/* Footer */}
+            <View style={{ paddingBottom: spacing['3xl'], alignItems: 'center' }}>
+                <Text
+                    onPress={onForgotPIN}
+                    style={{
+                        color: theme.primary,
+                        fontSize: typography.fontSize.base,
+                        fontWeight: typography.fontWeight.semibold,
+                    }}
+                >
+                    Forgot PIN?
+                </Text>
+            </View>
+        </View>
+    );
+};
