@@ -176,29 +176,32 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                         style={{
                             backgroundColor: '#13324F',
                             borderRadius: borderRadius['2xl'],
-                            padding: spacing.lg,
-                            borderWidth: 1,
-                            borderColor: 'rgba(255,255,255,0.12)',
-                            shadowColor: theme.primary,
-                            shadowOffset: { width: 0, height: 4 },
-                            shadowOpacity: 0.15,
-                            shadowRadius: 12,
-                            elevation: 3,
+                            padding: spacing.xl,
+                            borderWidth: 1.5,
+                            borderColor: 'rgba(255,255,255,0.15)',
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.25,
+                            shadowRadius: 16,
+                            elevation: 8,
                         }}
                     >
                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                             {/* Left: Balance Info */}
-                            <View style={{ flex: 1, marginRight: spacing.lg }}>
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs }}>
-                                    <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Total Balances</Text>
-                                    <TouchableOpacity onPress={() => setBalanceVisible(!balanceVisible)}>
-                                        <Ionicons name={balanceVisible ? "eye" : "eye-off"} size={20} color="rgba(255,255,255,0.7)" />
+                            <View style={{ flex: 1, marginRight: spacing.xl }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.sm }}>
+                                    <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)', letterSpacing: 0.3 }}>Total Balances</Text>
+                                    <TouchableOpacity
+                                        onPress={() => setBalanceVisible(!balanceVisible)}
+                                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                                    >
+                                        <Ionicons name={balanceVisible ? "eye" : "eye-off"} size={18} color="rgba(255,255,255,0.6)" />
                                     </TouchableOpacity>
                                 </View>
-                                <Text style={{ fontSize: typography.fontSize['4xl'], fontWeight: typography.fontWeight.extrabold, color: '#FFFFFF', marginBottom: 4 }}>
+                                <Text style={{ fontSize: typography.fontSize['4xl'], fontWeight: typography.fontWeight.extrabold, color: '#FFFFFF', marginBottom: 6, letterSpacing: -0.5 }}>
                                     {balanceVisible ? '$12,458.50' : '••••••••'}
                                 </Text>
-                                <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.5)' }}>
+                                <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.5)', letterSpacing: 0.2 }}>
                                     {balanceVisible ? '៛50,820,375 KHR' : '•••••••• KHR'}
                                 </Text>
                             </View>
@@ -206,19 +209,23 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             {/* Right: Wallet Circle */}
                             <View style={{ alignItems: 'center' }}>
                                 <View style={{
-                                    width: 90,
-                                    height: 90,
-                                    borderRadius: 45,
-                                    borderWidth: 3,
+                                    width: 88,
+                                    height: 88,
+                                    borderRadius: 44,
+                                    borderWidth: 2.5,
                                     borderColor: theme.primary,
-                                    backgroundColor: 'rgba(45,111,84,0.2)',
+                                    backgroundColor: 'rgba(45,111,84,0.15)',
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     marginBottom: spacing.xs,
+                                    shadowColor: theme.primary,
+                                    shadowOffset: { width: 0, height: 4 },
+                                    shadowOpacity: 0.3,
+                                    shadowRadius: 8,
                                 }}>
-                                    <Ionicons name="wallet-outline" size={40} color="#FFFFFF" />
+                                    <Ionicons name="wallet-outline" size={38} color="#FFFFFF" />
                                 </View>
-                                <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: '#FFFFFF' }}>
+                                <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: 'rgba(255,255,255,0.9)', letterSpacing: 0.2 }}>
                                     Accounts
                                 </Text>
                             </View>
@@ -226,7 +233,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     </View>
 
                     {/* Quick Actions */}
-                    <View style={{ marginTop: spacing.md }}>
+                    <View style={{ marginTop: spacing.lg }}>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
                             {quickActions.map((action, index) => (
                                 <TouchableOpacity
@@ -238,35 +245,37 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                     <View
                                         style={{
                                             backgroundColor: '#13324F',
-                                            borderRadius: borderRadius.lg,
-                                            padding: spacing.md,
+                                            borderRadius: borderRadius.xl,
+                                            paddingVertical: spacing.lg,
+                                            paddingHorizontal: spacing.sm,
                                             alignItems: 'center',
-                                            borderWidth: 1,
-                                            borderColor: 'rgba(255,255,255,0.12)',
-                                            shadowColor: theme.primary,
-                                            shadowOffset: { width: 0, height: 2 },
-                                            shadowOpacity: 0.1,
-                                            shadowRadius: 4,
-                                            elevation: 2,
+                                            borderWidth: 1.5,
+                                            borderColor: 'rgba(255,255,255,0.15)',
+                                            shadowColor: '#000',
+                                            shadowOffset: { width: 0, height: 4 },
+                                            shadowOpacity: 0.2,
+                                            shadowRadius: 8,
+                                            elevation: 4,
                                         }}
                                     >
                                         <View style={{
-                                            width: 52,
-                                            height: 52,
-                                            borderRadius: 16,
-                                            backgroundColor: 'rgba(255,255,255,0.15)',
+                                            width: 50,
+                                            height: 50,
+                                            borderRadius: 15,
+                                            backgroundColor: 'rgba(255,255,255,0.12)',
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             marginBottom: spacing.sm,
                                         }}>
-                                            <Ionicons name={action.icon as any} size={28} color="#FFFFFF" />
+                                            <Ionicons name={action.icon as any} size={26} color="#FFFFFF" />
                                         </View>
                                         <Text
                                             style={{
                                                 fontSize: 11,
                                                 fontWeight: typography.fontWeight.semibold,
-                                                color: theme.text,
-                                                textAlign: 'center'
+                                                color: 'rgba(255,255,255,0.9)',
+                                                textAlign: 'center',
+                                                letterSpacing: 0.2
                                             }}
                                             numberOfLines={2}
                                         >
