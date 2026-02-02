@@ -224,6 +224,102 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     </LinearGradient>
                 </View>
 
+                {/* Quick Actions */}
+                <View style={{ padding: spacing.lg }}>
+                    <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
+                        Quick Actions
+                    </Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
+                        {quickActions.map((action, index) => (
+                            <TouchableOpacity
+                                key={index}
+                                onPress={action.action}
+                                activeOpacity={0.7}
+                                style={{ width: '31.5%' }}
+                            >
+                                <LinearGradient
+                                    colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                                    style={{
+                                        borderRadius: borderRadius.lg,
+                                        padding: spacing.md,
+                                        alignItems: 'center',
+                                        borderWidth: 1,
+                                        borderColor: 'rgba(255,255,255,0.12)',
+                                        shadowColor: 'transparent',
+                                        shadowOpacity: 0,
+                                        elevation: 0,
+                                    }}
+                                >
+                                    <View style={{
+                                        width: 52,
+                                        height: 52,
+                                        borderRadius: 16,
+                                        backgroundColor: 'rgba(255,255,255,0.15)',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        marginBottom: spacing.sm,
+                                    }}>
+                                        <Ionicons name={action.icon as any} size={28} color="#FFFFFF" />
+                                    </View>
+                                    <Text
+                                        style={{
+                                            fontSize: 11,
+                                            fontWeight: typography.fontWeight.semibold,
+                                            color: theme.text,
+                                            textAlign: 'center'
+                                        }}
+                                        numberOfLines={2}
+                                    >
+                                        {action.label}
+                                    </Text>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                </View>
+
+                {/* Services */}
+                <View style={{ paddingLeft: spacing.lg, marginBottom: spacing.md }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.base, paddingRight: spacing.lg }}>
+                        <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text }}>
+                            Services
+                        </Text>
+                        <TouchableOpacity>
+                            <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.primary }}>
+                                See All
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: spacing.lg, gap: spacing.md }}>
+                        {services.map((service, index) => (
+                            <TouchableOpacity
+                                key={index}
+                                activeOpacity={0.8}
+                            >
+                                <LinearGradient
+                                    colors={service.gradient}
+                                    style={{
+                                        width: 120,
+                                        height: 100,
+                                        borderRadius: borderRadius.lg,
+                                        padding: spacing.md,
+                                        justifyContent: 'space-between',
+                                    }}
+                                >
+                                    <Ionicons name={service.icon as any} size={32} color="#FFFFFF" />
+                                    <Text style={{
+                                        fontSize: typography.fontSize.sm,
+                                        fontWeight: typography.fontWeight.bold,
+                                        color: '#FFFFFF',
+                                    }}>
+                                        {service.label}
+                                    </Text>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        ))}
+                    </ScrollView>
+                </View>
+
                 {/* Favorites */}
                 <View style={{ paddingLeft: spacing.lg, marginBottom: spacing.md }}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.base, paddingRight: spacing.lg }}>
@@ -275,94 +371,58 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     </ScrollView>
                 </View>
 
-                {/* Quick Actions */}
-                <View style={{ padding: spacing.lg }}>
-                    <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
-                        Quick Actions
+                {/* Promotions */}
+                <View style={{ paddingLeft: spacing.lg, marginBottom: spacing.lg }}>
+                    <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base, paddingRight: spacing.lg }}>
+                        Promotions & Offers
                     </Text>
-                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
-                        {quickActions.map((action, index) => (
-                            <TouchableOpacity
-                                key={index}
-                                onPress={action.action}
-                                activeOpacity={0.7}
-                                style={{
-                                    width: 'calc(33.33% - 8px)',
-                                    minWidth: 100,
-                                    backgroundColor: '#FFFFFF',
-                                    borderRadius: borderRadius.lg,
-                                    padding: spacing.md,
-                                    alignItems: 'center',
-                                    shadowColor: '#000',
-                                    shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.1,
-                                    shadowRadius: 4,
-                                    elevation: 3,
-                                }}
-                            >
-                                <View style={{
-                                    width: 52,
-                                    height: 52,
-                                    borderRadius: 16,
-                                    backgroundColor: theme.primarySurface,
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    marginBottom: spacing.sm,
-                                }}>
-                                    <Ionicons name={action.icon as any} size={28} color={theme.primary} />
-                                </View>
-                                <Text
-                                    style={{
-                                        fontSize: 11,
-                                        fontWeight: typography.fontWeight.semibold,
-                                        color: '#1F2937',
-                                        textAlign: 'center'
-                                    }}
-                                    numberOfLines={2}
-                                >
-                                    {action.label}
-                                </Text>
-                            </TouchableOpacity>
-                        ))}
-                    </View>
-                </View>
-
-                {/* Services */}
-                <View style={{ paddingLeft: spacing.lg, marginBottom: spacing.md }}>
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.base, paddingRight: spacing.lg }}>
-                        <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text }}>
-                            Services
-                        </Text>
-                        <TouchableOpacity>
-                            <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.primary }}>
-                                See All
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: spacing.lg, gap: spacing.md }}>
-                        {services.map((service, index) => (
+                        {promotions.map((promo, index) => (
                             <TouchableOpacity
                                 key={index}
                                 activeOpacity={0.8}
                             >
                                 <LinearGradient
-                                    colors={service.gradient}
+                                    colors={promo.gradient}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
                                     style={{
-                                        width: 120,
-                                        height: 100,
-                                        borderRadius: borderRadius.lg,
-                                        padding: spacing.md,
+                                        width: 280,
+                                        height: 120,
+                                        borderRadius: borderRadius.xl,
+                                        padding: spacing.lg,
                                         justifyContent: 'space-between',
                                     }}
                                 >
-                                    <Ionicons name={service.icon as any} size={32} color="#FFFFFF" />
-                                    <Text style={{
-                                        fontSize: typography.fontSize.sm,
-                                        fontWeight: typography.fontWeight.bold,
-                                        color: '#FFFFFF',
-                                    }}>
-                                        {service.label}
-                                    </Text>
+                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                        <View style={{ flex: 1 }}>
+                                            <Text style={{
+                                                fontSize: typography.fontSize.lg,
+                                                fontWeight: typography.fontWeight.bold,
+                                                color: '#FFFFFF',
+                                                marginBottom: spacing.xs,
+                                            }}>
+                                                {promo.title}
+                                            </Text>
+                                            <Text style={{
+                                                fontSize: typography.fontSize.sm,
+                                                color: 'rgba(255,255,255,0.9)',
+                                                lineHeight: 18,
+                                            }}>
+                                                {promo.subtitle}
+                                            </Text>
+                                        </View>
+                                        <View style={{
+                                            width: 48,
+                                            height: 48,
+                                            borderRadius: 24,
+                                            backgroundColor: 'rgba(255,255,255,0.2)',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}>
+                                            <Ionicons name={promo.icon as any} size={24} color="#FFFFFF" />
+                                        </View>
+                                    </View>
                                 </LinearGradient>
                             </TouchableOpacity>
                         ))}
