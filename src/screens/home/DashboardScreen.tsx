@@ -186,40 +186,42 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             elevation: 3,
                         }}
                     >
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.md }}>
-                            <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Total Balance</Text>
-                            <TouchableOpacity onPress={() => setBalanceVisible(!balanceVisible)}>
-                                <Ionicons name={balanceVisible ? "eye" : "eye-off"} size={20} color="rgba(255,255,255,0.7)" />
-                            </TouchableOpacity>
-                        </View>
-                        <Text style={{ fontSize: typography.fontSize['6xl'], fontWeight: typography.fontWeight.extrabold, color: '#FFFFFF', marginBottom: 4 }}>
-                            {balanceVisible ? '$12,458.50' : '••••••••'}
-                        </Text>
-                        <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.5)', marginBottom: spacing.lg }}>
-                            {balanceVisible ? '៛50,820,375 KHR' : '•••••••• KHR'}
-                        </Text>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                            {/* Left: Balance Info */}
+                            <View style={{ flex: 1, marginRight: spacing.lg }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs }}>
+                                    <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Total Balances</Text>
+                                    <TouchableOpacity onPress={() => setBalanceVisible(!balanceVisible)}>
+                                        <Ionicons name={balanceVisible ? "eye" : "eye-off"} size={20} color="rgba(255,255,255,0.7)" />
+                                    </TouchableOpacity>
+                                </View>
+                                <Text style={{ fontSize: typography.fontSize['4xl'], fontWeight: typography.fontWeight.extrabold, color: '#FFFFFF', marginBottom: 4 }}>
+                                    {balanceVisible ? '$12,458.50' : '••••••••'}
+                                </Text>
+                                <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.5)' }}>
+                                    {balanceVisible ? '៛50,820,375 KHR' : '•••••••• KHR'}
+                                </Text>
+                            </View>
 
-                        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                            {[
-                                { label: 'Savings ••4821', value: '$8,458.50' },
-                                { label: 'Current ••7392', value: '$4,000.00' }
-                            ].map((acc, i) => (
-                                <TouchableOpacity
-                                    key={i}
-                                    onPress={onViewAccount}
-                                    style={{
-                                        flex: 1,
-                                        backgroundColor: 'rgba(255,255,255,0.12)',
-                                        borderRadius: borderRadius.md,
-                                        padding: spacing.sm,
-                                    }}
-                                >
-                                    <Text style={{ fontSize: 10, color: 'rgba(255,255,255,0.5)', marginBottom: 2 }}>{acc.label}</Text>
-                                    <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>
-                                        {balanceVisible ? acc.value : '••••'}
-                                    </Text>
-                                </TouchableOpacity>
-                            ))}
+                            {/* Right: Wallet Circle */}
+                            <View style={{ alignItems: 'center' }}>
+                                <View style={{
+                                    width: 90,
+                                    height: 90,
+                                    borderRadius: 45,
+                                    borderWidth: 3,
+                                    borderColor: theme.primary,
+                                    backgroundColor: 'rgba(45,111,84,0.2)',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: spacing.xs,
+                                }}>
+                                    <Ionicons name="wallet-outline" size={40} color="#FFFFFF" />
+                                </View>
+                                <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: '#FFFFFF' }}>
+                                    Accounts
+                                </Text>
+                            </View>
                         </View>
                     </View>
 
