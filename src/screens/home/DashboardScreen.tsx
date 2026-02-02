@@ -172,18 +172,18 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     </View>
 
                     {/* Balance Card */}
-                    <LinearGradient
-                        colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                    <View
                         style={{
+                            backgroundColor: '#13324F',
                             borderRadius: borderRadius['2xl'],
                             padding: spacing.lg,
                             borderWidth: 1,
                             borderColor: 'rgba(255,255,255,0.12)',
                             shadowColor: theme.primary,
                             shadowOffset: { width: 0, height: 4 },
-                            shadowOpacity: 0.2,
-                            shadowRadius: 8,
-                            elevation: 4,
+                            shadowOpacity: 0.15,
+                            shadowRadius: 12,
+                            elevation: 3,
                         }}
                     >
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.md }}>
@@ -221,7 +221,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 </TouchableOpacity>
                             ))}
                         </View>
-                    </LinearGradient>
+                    </View>
                 </View>
 
                 {/* Quick Actions */}
@@ -237,17 +237,19 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                 activeOpacity={0.7}
                                 style={{ width: '31.5%' }}
                             >
-                                <LinearGradient
-                                    colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                                <View
                                     style={{
+                                        backgroundColor: '#13324F',
                                         borderRadius: borderRadius.lg,
                                         padding: spacing.md,
                                         alignItems: 'center',
                                         borderWidth: 1,
                                         borderColor: 'rgba(255,255,255,0.12)',
-                                        shadowColor: 'transparent',
-                                        shadowOpacity: 0,
-                                        elevation: 0,
+                                        shadowColor: theme.primary,
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.1,
+                                        shadowRadius: 4,
+                                        elevation: 2,
                                     }}
                                 >
                                     <View style={{
@@ -272,7 +274,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                     >
                                         {action.label}
                                     </Text>
-                                </LinearGradient>
+                                </View>
                             </TouchableOpacity>
                         ))}
                     </View>
