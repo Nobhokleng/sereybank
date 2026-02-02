@@ -222,61 +222,58 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             ))}
                         </View>
                     </View>
-                </View>
 
-                {/* Quick Actions */}
-                <View style={{ padding: spacing.lg }}>
-                    <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
-                        Quick Actions
-                    </Text>
-                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
-                        {quickActions.map((action, index) => (
-                            <TouchableOpacity
-                                key={index}
-                                onPress={action.action}
-                                activeOpacity={0.7}
-                                style={{ width: '31.5%' }}
-                            >
-                                <View
-                                    style={{
-                                        backgroundColor: '#13324F',
-                                        borderRadius: borderRadius.lg,
-                                        padding: spacing.md,
-                                        alignItems: 'center',
-                                        borderWidth: 1,
-                                        borderColor: 'rgba(255,255,255,0.12)',
-                                        shadowColor: theme.primary,
-                                        shadowOffset: { width: 0, height: 2 },
-                                        shadowOpacity: 0.1,
-                                        shadowRadius: 4,
-                                        elevation: 2,
-                                    }}
+                    {/* Quick Actions */}
+                    <View style={{ marginTop: spacing.md }}>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
+                            {quickActions.map((action, index) => (
+                                <TouchableOpacity
+                                    key={index}
+                                    onPress={action.action}
+                                    activeOpacity={0.7}
+                                    style={{ width: '31.5%' }}
                                 >
-                                    <View style={{
-                                        width: 52,
-                                        height: 52,
-                                        borderRadius: 16,
-                                        backgroundColor: 'rgba(255,255,255,0.15)',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        marginBottom: spacing.sm,
-                                    }}>
-                                        <Ionicons name={action.icon as any} size={28} color="#FFFFFF" />
-                                    </View>
-                                    <Text
+                                    <View
                                         style={{
-                                            fontSize: 11,
-                                            fontWeight: typography.fontWeight.semibold,
-                                            color: theme.text,
-                                            textAlign: 'center'
+                                            backgroundColor: '#13324F',
+                                            borderRadius: borderRadius.lg,
+                                            padding: spacing.md,
+                                            alignItems: 'center',
+                                            borderWidth: 1,
+                                            borderColor: 'rgba(255,255,255,0.12)',
+                                            shadowColor: theme.primary,
+                                            shadowOffset: { width: 0, height: 2 },
+                                            shadowOpacity: 0.1,
+                                            shadowRadius: 4,
+                                            elevation: 2,
                                         }}
-                                        numberOfLines={2}
                                     >
-                                        {action.label}
-                                    </Text>
-                                </View>
-                            </TouchableOpacity>
-                        ))}
+                                        <View style={{
+                                            width: 52,
+                                            height: 52,
+                                            borderRadius: 16,
+                                            backgroundColor: 'rgba(255,255,255,0.15)',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            marginBottom: spacing.sm,
+                                        }}>
+                                            <Ionicons name={action.icon as any} size={28} color="#FFFFFF" />
+                                        </View>
+                                        <Text
+                                            style={{
+                                                fontSize: 11,
+                                                fontWeight: typography.fontWeight.semibold,
+                                                color: theme.text,
+                                                textAlign: 'center'
+                                            }}
+                                            numberOfLines={2}
+                                        >
+                                            {action.label}
+                                        </Text>
+                                    </View>
+                                </TouchableOpacity>
+                            ))}
+                        </View>
                     </View>
                 </View>
 
