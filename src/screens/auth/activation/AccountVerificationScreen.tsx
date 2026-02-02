@@ -46,6 +46,7 @@ export const AccountVerificationScreen = ({ onContinue, onBack }: AccountVerific
                     onChange={setAccountNumber}
                     placeholder="Enter account number"
                     keyboardType="numeric"
+                    required
                 />
 
                 <Input
@@ -54,6 +55,7 @@ export const AccountVerificationScreen = ({ onContinue, onBack }: AccountVerific
                     onChange={setPhoneNumber}
                     placeholder="+855 XX XXX XXXX"
                     keyboardType="phone-pad"
+                    required
                 />
 
                 <View style={{ marginTop: spacing.xl }}>

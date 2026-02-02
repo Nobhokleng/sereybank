@@ -11,6 +11,8 @@ interface InputProps extends Omit<TextInputProps, 'style' | 'onChange'> {
     placeholder?: string;
     type?: 'text' | 'password';
     icon?: React.ReactNode;
+    required?: boolean;
+    error?: string;
 }
 
 export const Input = ({
@@ -20,32 +22,51 @@ export const Input = ({
     placeholder,
     type = 'text',
     icon,
+    required = false,
+    error,
     ...props
 }: InputProps) => {
     const { theme } = useTheme();
     const [showPassword, setShowPassword] = useState(false);
     const isPassword = type === 'password';
+    const hasError = !!error;
 
     return (
         <View style={{ marginBottom: spacing.base }}>
             {label && (
-                <Text style={{
-                    fontSize: typography.fontSize.sm,
-                    fontWeight: typography.fontWeight.semibold,
-                    color: theme.textSecondary,
-                    marginBottom: 6,
-                }}>
-                    {label}
-                </Text>
+                <View style={{ flexDirection: 'row', marginBottom: 6 }}>
+                    <Text style={{
+                        fontSize: typography.fontSize.sm,
+                        fontWeight: typography.fontWeight.semibold,
+                        color: theme.textSecondary,
+                    }}>
+                        {label}
+                    </Text>
+                    {required && (
+                        <Text style={{
+                            fontSize: typography.fontSize.sm,
+                            fontWeight: typography.fontWeight.semibold,
+                            color: theme.error,
+                            marginLeft: 2,
+                        }}>
+                            *
+                        </Text>
+                    )}
+                </View>
             )}
             <View style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 borderWidth: 1.5,
-                borderColor: theme.inputBorder,
+                borderColor: hasError ? theme.error : theme.inputBorder,
                 borderRadius: borderRadius.md,
                 paddingHorizontal: spacing.md,
                 backgroundColor: theme.inputBg,
+                shadowColor: theme.shadow,
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.05,
+                shadowRadius: 3,
+                elevation: 1,
             }}>
                 {icon && <View style={{ marginRight: spacing.sm }}>{icon}</View>}
                 <TextInput
@@ -72,6 +93,18 @@ export const Input = ({
                     </TouchableOpacity>
                 )}
             </View>
+            {hasError && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+                    <Ionicons name="alert-circle" size={14} color={theme.error} />
+                    <Text style={{
+                        fontSize: typography.fontSize.sm,
+                        color: theme.error,
+                        marginLeft: 4,
+                    }}>
+                        {error}
+                    </Text>
+                </View>
+            )}
         </View>
     );
 };

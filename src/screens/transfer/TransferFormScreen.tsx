@@ -35,6 +35,7 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
                     onChange={setDestination}
                     placeholder={placeholder}
                     keyboardType={isBakong ? 'phone-pad' : 'numeric'}
+                    required
                 />
 
                 {showRecipient && (
@@ -43,9 +44,14 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
                         alignItems: 'center',
                         backgroundColor: theme.primaryFaded,
                         padding: spacing.md,
-                        borderRadius: borderRadius.md,
+                        borderRadius: borderRadius.xl,
                         marginBottom: spacing.base,
                         gap: spacing.md,
+                        shadowColor: theme.primary,
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.1,
+                        shadowRadius: 6,
+                        elevation: 2,
                     }}>
                         <View style={{
                             width: 36,
@@ -73,6 +79,7 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
                     onChange={setAmount}
                     placeholder="0.00"
                     keyboardType="numeric"
+                    required
                 />
 
                 {amount ? (

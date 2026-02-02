@@ -27,6 +27,7 @@ export const TopUpScreen = ({ onBack, onContinue }: TopUpScreenProps) => {
                     onChange={setPhone}
                     placeholder="+855 XX XXX XXXX"
                     keyboardType="phone-pad"
+                    required
                 />
 
                 <Text style={{

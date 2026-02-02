@@ -81,6 +81,7 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
                     value={reference}
                     onChange={setReference}
                     placeholder="Enter reference number"
+                    required
                 />
 
                 {/* Bill Details (shown when reference is entered) */}
@@ -124,6 +125,7 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
                     onChange={setAmount}
                     placeholder="0.00"
                     keyboardType="decimal-pad"
+                    required
                 />
 
                 {/* Pay Button */}
