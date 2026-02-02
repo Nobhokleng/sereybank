@@ -21,7 +21,7 @@ export const TransferTypeScreen = ({ onSelectType }: TransferTypeScreenProps) =>
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.bg }}>
-            <Header title="Transfer" />
+            <Header title="Real Time Transfer" />
 
             <ScrollView contentContainerStyle={{ padding: spacing.lg }}>
                 <Text style={{
@@ -36,6 +36,7 @@ export const TransferTypeScreen = ({ onSelectType }: TransferTypeScreenProps) =>
                     <TouchableOpacity
                         key={index}
                         onPress={() => onSelectType(option.key)}
+                        activeOpacity={0.7}
                         style={{
                             flexDirection: 'row',
                             alignItems: 'center',
@@ -44,12 +45,12 @@ export const TransferTypeScreen = ({ onSelectType }: TransferTypeScreenProps) =>
                             borderRadius: borderRadius.xl,
                             borderWidth: 1,
                             borderColor: theme.cardBorder,
-                            marginBottom: spacing.sm,
+                            marginBottom: spacing.md,
                             shadowColor: theme.shadow,
-                            shadowOffset: { width: 0, height: 1 },
-                            shadowOpacity: 0.1,
-                            shadowRadius: 4,
-                            elevation: 2,
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 8,
+                            elevation: 3,
                         }}
                     >
                         <View style={{

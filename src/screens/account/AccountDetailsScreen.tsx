@@ -14,7 +14,7 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
     const { theme } = useTheme();
 
     const accountInfo = {
-        accountNumber: '001234567890',
+        accountNumber: '000014821',
         type: 'Savings Account',
         status: 'Active',
         availableBalance: 8458.50,

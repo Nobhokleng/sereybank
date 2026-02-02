@@ -15,9 +15,10 @@ export const ConfirmPINScreen = ({ originalPin, onConfirm, onBack }: ConfirmPINS
     const { theme } = useTheme();
     const [pin, setPin] = useState('');
     const [error, setError] = useState(false);
+    const pinLength = 4; // Match the length from CreatePINScreen
 
     React.useEffect(() => {
-        if (pin.length === 6) {
+        if (pin.length === pinLength) {
             if (pin === originalPin) {
                 setTimeout(onConfirm, 400);
             } else {
@@ -28,7 +29,7 @@ export const ConfirmPINScreen = ({ originalPin, onConfirm, onBack }: ConfirmPINS
                 }, 1000);
             }
         }
-    }, [pin]);
+    }, [pin, pinLength]);
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.bg }}>
@@ -48,7 +49,8 @@ export const ConfirmPINScreen = ({ originalPin, onConfirm, onBack }: ConfirmPINS
                 <PINPad
                     value={pin}
                     onChange={setPin}
-                    label={error ? "PINs don't match, try again" : "Re-enter your 6-digit PIN"}
+                    label={error ? "PINs don't match, try again" : "Re-enter your 4-digit PIN"}
+                    pinLength={pinLength}
                 />
 
                 {error && (

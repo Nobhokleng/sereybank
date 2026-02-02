@@ -30,14 +30,14 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             action: onTransfer,
         },
         {
-            label: 'Scan QR',
+            label: 'Scan & Pay',
             icon: 'qr-code',
             color: theme.primaryFaded,
             iconColor: theme.primaryLight, // Use lighter primary for better contrast
             action: onScan,
         },
         {
-            label: 'Top Up',
+            label: 'Mobile Top-up',
             icon: 'phone-portrait',
             color: theme.primaryFaded,
             iconColor: theme.primaryLight,
@@ -63,6 +63,43 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             color: theme.primaryFaded,
             iconColor: theme.primaryLight,
             action: () => { },
+        },
+    ];
+
+    const favorites = [
+        { name: 'Dara Sok', initials: 'DS', color: '#10B981' },
+        { name: 'Sophea Chan', initials: 'SC', color: '#3B82F6' },
+        { name: 'Pisey Lim', initials: 'PL', color: '#F59E0B' },
+        { name: 'Vanna Keo', initials: 'VK', color: '#EF4444' },
+        { name: 'Bopha Rath', initials: 'BR', color: '#8B5CF6' },
+    ];
+
+    const services = [
+        { label: 'Mini Apps', icon: 'apps', gradient: ['#667EEA', '#764BA2'] },
+        { label: 'Gift Zone', icon: 'gift', gradient: ['#F093FB', '#F5576C'] },
+        { label: 'Government', icon: 'shield-checkmark', gradient: ['#4FACFE', '#00F2FE'] },
+        { label: 'Utilities', icon: 'water', gradient: ['#43E97B', '#38F9D7'] },
+        { label: 'Insurance', icon: 'umbrella', gradient: ['#FA709A', '#FEE140'] },
+    ];
+
+    const promotions = [
+        {
+            title: 'Summer Cashback',
+            subtitle: 'Get up to 20% cashback on all payments',
+            gradient: ['#FF6B6B', '#FF8E53'],
+            icon: 'cash-outline'
+        },
+        {
+            title: 'Refer & Earn',
+            subtitle: 'Invite friends and earn $10 for each referral',
+            gradient: ['#4E54C8', '#8F94FB'],
+            icon: 'people-outline'
+        },
+        {
+            title: 'Travel Deals',
+            subtitle: 'Book flights and hotels with 15% discount',
+            gradient: ['#00B4DB', '#0083B0'],
+            icon: 'airplane-outline'
         },
     ];
 
@@ -164,8 +201,8 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
 
                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                             {[
-                                { label: 'Savings •4821', value: '$8,458.50' },
-                                { label: 'Current •7392', value: '$4,000.00' }
+                                { label: 'Savings ••4821', value: '$8,458.50' },
+                                { label: 'Current ••7392', value: '$4,000.00' }
                             ].map((acc, i) => (
                                 <TouchableOpacity
                                     key={i}
@@ -187,52 +224,149 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                     </LinearGradient>
                 </View>
 
+                {/* Favorites */}
+                <View style={{ paddingLeft: spacing.lg, marginBottom: spacing.md }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.base, paddingRight: spacing.lg }}>
+                        <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text }}>
+                            Favorites
+                        </Text>
+                        <TouchableOpacity>
+                            <Ionicons name="add-circle" size={24} color={theme.primary} />
+                        </TouchableOpacity>
+                    </View>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: spacing.lg, gap: spacing.md }}>
+                        {favorites.map((favorite, index) => (
+                            <TouchableOpacity
+                                key={index}
+                                style={{ alignItems: 'center', width: 68 }}
+                            >
+                                <View style={{
+                                    width: 56,
+                                    height: 56,
+                                    borderRadius: 28,
+                                    backgroundColor: favorite.color,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: spacing.xs,
+                                    borderWidth: 3,
+                                    borderColor: 'rgba(255,255,255,0.2)',
+                                }}>
+                                    <Text style={{
+                                        fontSize: typography.fontSize.lg,
+                                        fontWeight: typography.fontWeight.bold,
+                                        color: '#FFFFFF',
+                                    }}>
+                                        {favorite.initials}
+                                    </Text>
+                                </View>
+                                <Text
+                                    style={{
+                                        fontSize: 11,
+                                        fontWeight: typography.fontWeight.medium,
+                                        color: theme.textSecondary,
+                                        textAlign: 'center'
+                                    }}
+                                    numberOfLines={2}
+                                >
+                                    {favorite.name}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+                    </ScrollView>
+                </View>
+
                 {/* Quick Actions */}
                 <View style={{ padding: spacing.lg }}>
                     <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
                         Quick Actions
                     </Text>
-                    <View style={{
-                        borderRadius: borderRadius['2xl'],
-                        borderWidth: 1,
-                        borderColor: 'rgba(255,255,255,0.12)',
-                        backgroundColor: 'rgba(255,255,255,0.02)', // Very subtle glass feel
-                        padding: spacing.md,
-                        paddingTop: spacing.lg,
-                    }}>
-                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.lg }}>
-                            {quickActions.map((action, index) => (
-                                <TouchableOpacity
-                                    key={index}
-                                    onPress={action.action}
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+                        {quickActions.map((action, index) => (
+                            <TouchableOpacity
+                                key={index}
+                                onPress={action.action}
+                                activeOpacity={0.7}
+                                style={{
+                                    width: 'calc(33.33% - 8px)',
+                                    minWidth: 100,
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: borderRadius.lg,
+                                    padding: spacing.md,
+                                    alignItems: 'center',
+                                    shadowColor: '#000',
+                                    shadowOffset: { width: 0, height: 2 },
+                                    shadowOpacity: 0.1,
+                                    shadowRadius: 4,
+                                    elevation: 3,
+                                }}
+                            >
+                                <View style={{
+                                    width: 52,
+                                    height: 52,
+                                    borderRadius: 16,
+                                    backgroundColor: theme.primarySurface,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: spacing.sm,
+                                }}>
+                                    <Ionicons name={action.icon as any} size={28} color={theme.primary} />
+                                </View>
+                                <Text
                                     style={{
-                                        alignItems: 'center',
-                                        width: '33.33%',
+                                        fontSize: 11,
+                                        fontWeight: typography.fontWeight.semibold,
+                                        color: '#1F2937',
+                                        textAlign: 'center'
+                                    }}
+                                    numberOfLines={2}
+                                >
+                                    {action.label}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                </View>
+
+                {/* Services */}
+                <View style={{ paddingLeft: spacing.lg, marginBottom: spacing.md }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.base, paddingRight: spacing.lg }}>
+                        <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text }}>
+                            Services
+                        </Text>
+                        <TouchableOpacity>
+                            <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.primary }}>
+                                See All
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: spacing.lg, gap: spacing.md }}>
+                        {services.map((service, index) => (
+                            <TouchableOpacity
+                                key={index}
+                                activeOpacity={0.8}
+                            >
+                                <LinearGradient
+                                    colors={service.gradient}
+                                    style={{
+                                        width: 120,
+                                        height: 100,
+                                        borderRadius: borderRadius.lg,
+                                        padding: spacing.md,
+                                        justifyContent: 'space-between',
                                     }}
                                 >
-                                    <View style={{
-                                        width: 64,
-                                        height: 64,
-                                        borderRadius: 24, // Squaricle
-                                        backgroundColor: theme.bg, // Contrast against card
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        marginBottom: spacing.xs,
-                                        borderWidth: 1,
-                                        borderColor: theme.border,
+                                    <Ionicons name={service.icon as any} size={32} color="#FFFFFF" />
+                                    <Text style={{
+                                        fontSize: typography.fontSize.sm,
+                                        fontWeight: typography.fontWeight.bold,
+                                        color: '#FFFFFF',
                                     }}>
-                                        <Ionicons name={action.icon as any} size={32} color={theme.primary} />
-                                    </View>
-                                    <Text
-                                        style={{ fontSize: 12, fontWeight: typography.fontWeight.medium, color: theme.text, textAlign: 'center' }}
-                                        numberOfLines={1}
-                                    >
-                                        {action.label}
+                                        {service.label}
                                     </Text>
-                                </TouchableOpacity>
-                            ))}
-                        </View>
-                    </View>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        ))}
+                    </ScrollView>
                 </View>
 
                 {/* Recent Transactions */}

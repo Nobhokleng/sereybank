@@ -14,16 +14,17 @@ interface LoginScreenProps {
 export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
     const { theme } = useTheme();
     const [pin, setPin] = useState('');
+    const pinLength = 4; // Default to 4 digits
 
     React.useEffect(() => {
-        if (pin.length === 6) {
+        if (pin.length === pinLength) {
             // Simulate PIN verification
             setTimeout(() => {
                 setPin('');
                 onLogin();
             }, 500);
         }
-    }, [pin]);
+    }, [pin, pinLength]);
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.card }}>
@@ -73,7 +74,7 @@ export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
 
             {/* PIN Pad */}
             <View style={{ flex: 1, padding: spacing['2xl'], justifyContent: 'center' }}>
-                <PINPad value={pin} onChange={setPin} />
+                <PINPad value={pin} onChange={setPin} pinLength={pinLength} />
             </View>
 
             {/* Footer */}

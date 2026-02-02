@@ -24,11 +24,13 @@ export const TransferConfirmScreen = ({ onBack, onConfirm, amount, destination, 
                     backgroundColor: theme.card,
                     borderRadius: borderRadius['2xl'],
                     padding: spacing.xl,
+                    borderWidth: 1,
+                    borderColor: theme.cardBorder,
                     shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 12,
-                    elevation: 4,
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.12,
+                    shadowRadius: 16,
+                    elevation: 6,
                 }}>
                     <View style={{ alignItems: 'center', marginBottom: spacing.xl }}>
                         <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>You are sending</Text>
@@ -38,7 +40,7 @@ export const TransferConfirmScreen = ({ onBack, onConfirm, amount, destination, 
                     </View>
 
                     {[
-                        ['From', 'Savings •4821'],
+                        ['From', 'Savings ••4821'],
                         ['To', destination],
                         ['Recipient', 'Dara Sok'],
                         ['Channel', type.toUpperCase()],

@@ -40,7 +40,7 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                         Nob Hokleng
                     </Text>
                     <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: typography.fontSize.lg, marginBottom: spacing.lg }}>
-                        Savings •4821
+                        Savings ••4821
                     </Text>
 
                     {/* QR Code */}

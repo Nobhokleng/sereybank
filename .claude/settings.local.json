@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nEnhance form validation UX with required field indicators and password requirements\n\nAdd comprehensive form validation improvements:\n- Input component now supports required indicators \\(red asterisks\\) and error messages\n- Password requirements display with real-time validation feedback\n- Required fields clearly marked across all forms \\(Setup Login, Account Verification, Transfer, Payments\\)\n- Users see upfront what''s expected before typing\n- Error messages with visual feedback \\(red borders, alert icons\\)\n- Password strength requirements with checkmark indicators\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}

@@ -19,6 +19,7 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
     const [newPIN, setNewPIN] = useState('');
     const [confirmPIN, setConfirmPIN] = useState('');
     const [loading, setLoading] = useState(false);
+    const pinLength = 4; // Default to 4 digits
     const phoneNumber = '+855 12 *** 678'; // Masked phone number from user profile
 
     const handleSendOTP = async () => {
@@ -42,14 +43,14 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
     };
 
     const handleNewPIN = () => {
-        if (newPIN.length !== 6) {
+        if (newPIN.length !== pinLength) {
             return;
         }
         setStep('confirmPIN');
     };
 
     const handleConfirmPIN = async () => {
-        if (confirmPIN.length !== 6) {
+        if (confirmPIN.length !== pinLength) {
             return;
         }
         if (newPIN !== confirmPIN) {
@@ -219,15 +220,14 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
                     color: theme.textSecondary,
                     textAlign: 'center',
                 }}>
-                    Enter a 6-digit PIN for quick access to your account
+                    Enter a 4-digit PIN for quick access to your account
                 </Text>
             </View>
 
             <PINPad
-                length={6}
                 value={newPIN}
                 onChange={setNewPIN}
-                onComplete={handleNewPIN}
+                pinLength={pinLength}
             />
         </>
     );
@@ -253,13 +253,12 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
             </View>
 
             <PINPad
-                length={6}
                 value={confirmPIN}
                 onChange={setConfirmPIN}
-                onComplete={handleConfirmPIN}
+                pinLength={pinLength}
             />
 
-            {confirmPIN.length === 6 && newPIN !== confirmPIN && (
+            {confirmPIN.length === pinLength && newPIN !== confirmPIN && (
                 <View style={{
                     backgroundColor: theme.errorLight,
                     borderRadius: borderRadius.md,

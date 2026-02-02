@@ -13,12 +13,13 @@ interface CreatePINScreenProps {
 export const CreatePINScreen = ({ onContinue, onBack }: CreatePINScreenProps) => {
     const { theme } = useTheme();
     const [pin, setPin] = useState('');
+    const pinLength = 4; // Default to 4 digits for convenience
 
     React.useEffect(() => {
-        if (pin.length === 6) {
+        if (pin.length === pinLength) {
             setTimeout(() => onContinue(pin), 400);
         }
-    }, [pin]);
+    }, [pin, pinLength]);
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.bg }}>
@@ -38,7 +39,8 @@ export const CreatePINScreen = ({ onContinue, onBack }: CreatePINScreenProps) =>
                 <PINPad
                     value={pin}
                     onChange={setPin}
-                    label="Set a 6-digit PIN for quick access"
+                    label="Set a 4-digit PIN for quick access"
+                    pinLength={pinLength}
                 />
             </View>
         </View>

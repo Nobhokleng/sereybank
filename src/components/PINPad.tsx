@@ -7,9 +7,10 @@ interface PINPadProps {
     value: string;
     onChange: (pin: string) => void;
     label?: string;
+    pinLength?: 4 | 6; // Configurable PIN length: 4 or 6 digits
 }
 
-export const PINPad = ({ value, onChange, label = 'Enter your PIN' }: PINPadProps) => {
+export const PINPad = ({ value, onChange, label = 'Enter your PIN', pinLength = 4 }: PINPadProps) => {
     const { theme } = useTheme();
     const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'];
 
@@ -18,7 +19,7 @@ export const PINPad = ({ value, onChange, label = 'Enter your PIN' }: PINPadProp
 
         if (key === '⌫') {
             onChange(value.slice(0, -1));
-        } else if (value.length < 6) {
+        } else if (value.length < pinLength) {
             onChange(value + key);
         }
     };
@@ -40,7 +41,7 @@ export const PINPad = ({ value, onChange, label = 'Enter your PIN' }: PINPadProp
                 gap: spacing.md,
                 marginBottom: spacing['2xl'],
             }}>
-                {[0, 1, 2, 3, 4, 5].map((i) => (
+                {Array.from({ length: pinLength }).map((_, i) => (
                     <View
                         key={i}
                         style={{
@@ -73,8 +74,13 @@ export const PINPad = ({ value, onChange, label = 'Enter your PIN' }: PINPadProp
                             backgroundColor: key === '' ? 'transparent' : theme.keypadBg,
                             alignItems: 'center',
                             justifyContent: 'center',
+                            shadowColor: key === '' ? 'transparent' : theme.shadow,
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 4,
+                            elevation: key === '' ? 0 : 2,
                         }}
-                        activeOpacity={0.6}
+                        activeOpacity={0.7}
                     >
                         <Text style={{
                             fontSize: key === '⌫' ? 20 : typography.fontSize['5xl'],
