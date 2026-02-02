@@ -75,30 +75,30 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
     ];
 
     const services = [
-        { label: 'Mini Apps', icon: 'apps', gradient: ['#667EEA', '#764BA2'] },
-        { label: 'Gift Zone', icon: 'gift', gradient: ['#F093FB', '#F5576C'] },
-        { label: 'Government', icon: 'shield-checkmark', gradient: ['#4FACFE', '#00F2FE'] },
-        { label: 'Utilities', icon: 'water', gradient: ['#43E97B', '#38F9D7'] },
-        { label: 'Insurance', icon: 'umbrella', gradient: ['#FA709A', '#FEE140'] },
+        { label: 'Mini Apps', icon: 'apps', gradient: ['#2A5575', '#1E4A66'] },
+        { label: 'Gift Zone', icon: 'gift', gradient: ['#3A6585', '#2A5575'] },
+        { label: 'Government', icon: 'shield-checkmark', gradient: ['#2E5A7A', '#235270'] },
+        { label: 'Utilities', icon: 'water', gradient: ['#326080', '#27536F'] },
+        { label: 'Insurance', icon: 'umbrella', gradient: ['#2B5878', '#204B68'] },
     ];
 
     const promotions = [
         {
             title: 'Summer Cashback',
             subtitle: 'Get up to 20% cashback on all payments',
-            gradient: ['#FF6B6B', '#FF8E53'],
+            gradient: ['#3A6A8A', '#2A5575'],
             icon: 'cash-outline'
         },
         {
             title: 'Refer & Earn',
             subtitle: 'Invite friends and earn $10 for each referral',
-            gradient: ['#4E54C8', '#8F94FB'],
+            gradient: ['#2E5E7E', '#1E4A66'],
             icon: 'people-outline'
         },
         {
             title: 'Travel Deals',
             subtitle: 'Book flights and hotels with 15% discount',
-            gradient: ['#00B4DB', '#0083B0'],
+            gradient: ['#356888', '#255573'],
             icon: 'airplane-outline'
         },
     ];
@@ -305,15 +305,24 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             <TouchableOpacity
                                 key={index}
                                 activeOpacity={0.8}
+                                style={{
+                                    shadowColor: '#000',
+                                    shadowOffset: { width: 0, height: 4 },
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 8,
+                                    elevation: 4,
+                                }}
                             >
                                 <LinearGradient
                                     colors={service.gradient}
                                     style={{
                                         width: 120,
                                         height: 100,
-                                        borderRadius: borderRadius.lg,
+                                        borderRadius: borderRadius.xl,
                                         padding: spacing.md,
                                         justifyContent: 'space-between',
+                                        borderWidth: 1,
+                                        borderColor: 'rgba(255,255,255,0.3)',
                                     }}
                                 >
                                     <Ionicons name={service.icon as any} size={32} color="#FFFFFF" />
@@ -344,7 +353,15 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                         {favorites.map((favorite, index) => (
                             <TouchableOpacity
                                 key={index}
-                                style={{ alignItems: 'center', width: 68 }}
+                                style={{
+                                    alignItems: 'center',
+                                    width: 68,
+                                    shadowColor: '#000',
+                                    shadowOffset: { width: 0, height: 3 },
+                                    shadowOpacity: 0.15,
+                                    shadowRadius: 6,
+                                    elevation: 3,
+                                }}
                             >
                                 <View style={{
                                     width: 56,
@@ -355,7 +372,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                     justifyContent: 'center',
                                     marginBottom: spacing.xs,
                                     borderWidth: 3,
-                                    borderColor: 'rgba(255,255,255,0.2)',
+                                    borderColor: 'rgba(255,255,255,0.3)',
                                 }}>
                                     <Text style={{
                                         fontSize: typography.fontSize.lg,
@@ -391,6 +408,13 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             <TouchableOpacity
                                 key={index}
                                 activeOpacity={0.8}
+                                style={{
+                                    shadowColor: '#000',
+                                    shadowOffset: { width: 0, height: 4 },
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 8,
+                                    elevation: 4,
+                                }}
                             >
                                 <LinearGradient
                                     colors={promo.gradient}
@@ -402,6 +426,8 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                         borderRadius: borderRadius.xl,
                                         padding: spacing.lg,
                                         justifyContent: 'space-between',
+                                        borderWidth: 1,
+                                        borderColor: 'rgba(255,255,255,0.3)',
                                     }}
                                 >
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -416,7 +442,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                             </Text>
                                             <Text style={{
                                                 fontSize: typography.fontSize.sm,
-                                                color: 'rgba(255,255,255,0.9)',
+                                                color: 'rgba(255,255,255,0.95)',
                                                 lineHeight: 18,
                                             }}>
                                                 {promo.subtitle}
@@ -426,7 +452,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                                             width: 48,
                                             height: 48,
                                             borderRadius: 24,
-                                            backgroundColor: 'rgba(255,255,255,0.2)',
+                                            backgroundColor: 'rgba(255,255,255,0.25)',
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                         }}>
