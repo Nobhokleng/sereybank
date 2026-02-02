@@ -37,6 +37,13 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             action: onTransfer,
         },
         {
+            label: 'Card',
+            icon: 'card',
+            color: theme.primaryFaded,
+            iconColor: theme.primaryLight,
+            action: () => { },
+        },
+        {
             label: 'Payment',
             icon: 'logo-usd',
             color: theme.primaryFaded,
@@ -44,11 +51,11 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             action: onPay,
         },
         {
-            label: 'Deposits',
-            icon: 'trending-up',
+            label: 'Serey Scan',
+            icon: 'qr-code-outline',
             color: theme.primaryFaded,
             iconColor: theme.primaryLight,
-            action: () => { },
+            action: onScan,
         },
         {
             label: 'Loan',
@@ -58,8 +65,8 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             action: () => { },
         },
         {
-            label: 'Card',
-            icon: 'card',
+            label: 'Deposits',
+            icon: 'trending-up',
             color: theme.primaryFaded,
             iconColor: theme.primaryLight,
             action: () => { },
@@ -234,8 +241,63 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
 
                     {/* Quick Actions */}
                     <View style={{ marginTop: spacing.lg }}>
+                        {/* Transfer Card - Featured */}
+                        <TouchableOpacity
+                            onPress={onTransfer}
+                            activeOpacity={0.7}
+                            style={{
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                backgroundColor: '#13324F',
+                                padding: spacing.lg,
+                                borderRadius: borderRadius['2xl'],
+                                borderWidth: 1.5,
+                                borderColor: 'rgba(255,255,255,0.15)',
+                                marginBottom: spacing.md,
+                                shadowColor: '#000',
+                                shadowOffset: { width: 0, height: 6 },
+                                shadowOpacity: 0.25,
+                                shadowRadius: 12,
+                                elevation: 6,
+                            }}
+                        >
+                            <View style={{
+                                width: 56,
+                                height: 56,
+                                borderRadius: borderRadius.lg,
+                                backgroundColor: 'rgba(45,111,84,0.25)',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                marginRight: spacing.lg,
+                                borderWidth: 2,
+                                borderColor: theme.primary,
+                            }}>
+                                <Ionicons name="swap-horizontal" size={28} color="#FFFFFF" />
+                            </View>
+
+                            <View style={{ flex: 1 }}>
+                                <Text style={{
+                                    fontSize: typography.fontSize.lg,
+                                    fontWeight: typography.fontWeight.bold,
+                                    color: '#FFFFFF',
+                                    marginBottom: 4,
+                                }}>
+                                    Transfer Money
+                                </Text>
+                                <Text style={{
+                                    fontSize: typography.fontSize.sm,
+                                    color: 'rgba(255,255,255,0.7)',
+                                }}>
+                                    Send to any account instantly
+                                </Text>
+                            </View>
+
+                            <Ionicons name="chevron-forward" size={24} color="rgba(255,255,255,0.5)" />
+                        </TouchableOpacity>
+
+                        {/* Other Quick Actions */}
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
-                            {quickActions.map((action, index) => (
+                            {quickActions.filter(action => action.label !== 'Transfer').map((action, index) => (
                                 <TouchableOpacity
                                     key={index}
                                     onPress={action.action}
