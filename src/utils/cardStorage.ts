@@ -26,6 +26,7 @@ export interface CardTransaction {
 
 const CARDS_KEY = '@cards';
 const CARD_STATUS_KEY = '@card_status_';
+const CARD_PIN_KEY = '@card_pin_';
 
 export const CardStorage = {
     // Get all cards
@@ -68,6 +69,26 @@ export const CardStorage = {
             return (status as 'active' | 'blocked') || 'active';
         } catch (error) {
             return 'active';
+        }
+    },
+
+    // Get card PIN
+    async getCardPin(cardId: string): Promise<string> {
+        try {
+            const pin = await AsyncStorage.getItem(CARD_PIN_KEY + cardId);
+            return pin || '1234';
+        } catch (error) {
+            return '1234';
+        }
+    },
+
+    // Set card PIN
+    async setCardPin(cardId: string, pin: string): Promise<void> {
+        try {
+            await AsyncStorage.setItem(CARD_PIN_KEY + cardId, pin);
+        } catch (error) {
+            console.error('Error setting card PIN:', error);
+            throw error;
         }
     },
 
