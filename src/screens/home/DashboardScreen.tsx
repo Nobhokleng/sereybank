@@ -4,7 +4,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
-import { Button } from '../../components';
 import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
 interface DashboardScreenProps {
@@ -18,9 +17,10 @@ interface DashboardScreenProps {
     onShowQR?: () => void;
     onViewProfile?: () => void;
     onNotifications?: () => void;
+    onViewThemes?: () => void;
 }
 
-export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCard, onViewAccount, onShowQR, onViewProfile, onNotifications }: DashboardScreenProps) => {
+export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCard, onViewAccount, onShowQR, onViewProfile, onNotifications, onViewThemes }: DashboardScreenProps) => {
     const { theme } = useTheme();
     const [balanceVisible, setBalanceVisible] = useState(true);
 
@@ -512,6 +512,75 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             </TouchableOpacity>
                         ))}
                     </ScrollView>
+                </View>
+
+                {/* Appearance */}
+                <View style={{ padding: spacing.lg, paddingTop: 0 }}>
+                    <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
+                        Appearance
+                    </Text>
+                    <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        backgroundColor: theme.dashboardCard,
+                        borderRadius: borderRadius.xl,
+                        borderWidth: 1.5,
+                        borderColor: theme.dashboardCardBorder,
+                        padding: spacing.lg,
+                        shadowColor: theme.shadow,
+                        shadowOffset: { width: 0, height: 6 },
+                        shadowOpacity: 0.25,
+                        shadowRadius: 12,
+                        elevation: 5,
+                    }}>
+                        <View style={{
+                            width: 74,
+                            height: 74,
+                            marginRight: spacing.lg,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            shadowColor: theme.primary,
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.3,
+                            shadowRadius: 12,
+                            elevation: 6,
+                        }}>
+                            <Image
+                                source={require('../../../assets/appearance_icon.png')}
+                                style={{ width: 74, height: 74 }}
+                                resizeMode="contain"
+                            />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: theme.text }}>
+                                Make it yours
+                            </Text>
+                            <Text
+                                style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary, marginTop: spacing.xs }}
+                                numberOfLines={1}
+                                adjustsFontSizeToFit
+                                minimumFontScale={0.85}
+                            >
+                                Customize colors and style
+                            </Text>
+                        </View>
+                        <TouchableOpacity
+                            onPress={onViewThemes || (() => { })}
+                            activeOpacity={0.8}
+                            style={{
+                                paddingVertical: spacing.sm,
+                                paddingHorizontal: spacing.lg,
+                                borderRadius: borderRadius.lg,
+                                borderWidth: 1.5,
+                                borderColor: theme.primary,
+                                backgroundColor: 'transparent',
+                            }}
+                        >
+                            <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.primary }}>
+                                Customize
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
 
             </ScrollView>

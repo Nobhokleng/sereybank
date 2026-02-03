@@ -165,6 +165,7 @@ const DashboardComponent = ({ navigation }: any) => (
         onViewProfile={() => navigation.navigate('ProfileManagement')}
         onManageCard={() => navigation.navigate('CardManagement')}
         onNotifications={() => navigation.navigate('NotificationCenter')}
+        onViewThemes={() => navigation.navigate('ThemeSelection')}
     />
 );
 
