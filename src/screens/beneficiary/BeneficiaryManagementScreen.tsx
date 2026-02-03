@@ -138,7 +138,7 @@ export const BeneficiaryManagementScreen = ({
                                 <Text style={{
                                     fontSize: typography.fontSize.base,
                                     fontWeight: typography.fontWeight.semibold,
-                                    color: '#FFFFFF',
+                                    color: theme.featuredCardTitle,
                                 }}>
                                     Add Beneficiary
                                 </Text>

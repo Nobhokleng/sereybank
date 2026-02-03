@@ -61,7 +61,7 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
                             alignItems: 'center',
                             justifyContent: 'center',
                         }}>
-                            <Text style={{ color: '#FFFFFF', fontWeight: typography.fontWeight.bold }}>DS</Text>
+                            <Text style={{ color: theme.featuredCardTitle, fontWeight: typography.fontWeight.bold }}>DS</Text>
                         </View>
                         <View style={{ flex: 1 }}>
                             <Text style={{ fontWeight: typography.fontWeight.semibold, color: theme.text }}>Dara Sok</Text>

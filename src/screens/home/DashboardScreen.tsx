@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
@@ -77,19 +77,19 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
     ];
 
     const favorites = [
-        { name: 'Dara Sok', initials: 'DS', color: '#10B981' },
-        { name: 'Sophea Chan', initials: 'SC', color: '#3B82F6' },
-        { name: 'Pisey Lim', initials: 'PL', color: '#F59E0B' },
-        { name: 'Vanna Keo', initials: 'VK', color: '#EF4444' },
-        { name: 'Bopha Rath', initials: 'BR', color: '#8B5CF6' },
+        { name: 'Dara Sok', initials: 'DS', color: theme.success },
+        { name: 'Sophea Chan', initials: 'SC', color: theme.primary },
+        { name: 'Pisey Lim', initials: 'PL', color: theme.warning },
+        { name: 'Vanna Keo', initials: 'VK', color: theme.error },
+        { name: 'Bopha Rath', initials: 'BR', color: theme.accent },
     ];
 
     const services = [
-        { label: 'Mini Apps', image: require('../../../assets/services/service_mini_apps.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Gift Zone', image: require('../../../assets/services/service_gift_zone.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Government', image: require('../../../assets/services/service_government.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Utilities', image: require('../../../assets/services/service_utilities.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Insurance', image: require('../../../assets/services/service_insurance.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Mini Apps', image: require('../../../assets/services/service_mini_apps.png'), gradient: [theme.bgAlt, theme.bg] },
+        { label: 'Gift Zone', image: require('../../../assets/services/service_gift_zone.png'), gradient: [theme.bgAlt, theme.bg] },
+        { label: 'Government', image: require('../../../assets/services/service_government.png'), gradient: [theme.bgAlt, theme.bg] },
+        { label: 'Utilities', image: require('../../../assets/services/service_utilities.png'), gradient: [theme.bgAlt, theme.bg] },
+        { label: 'Insurance', image: require('../../../assets/services/service_insurance.png'), gradient: [theme.bgAlt, theme.bg] },
     ];
 
     const promotions = [
@@ -97,21 +97,21 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
             title: 'Summer Cashback',
             subtitle: 'Get up to 20% cashback on all payments',
             image: require('../../../assets/promotions/banner_cashback.png'),
-            gradient: ['#3A6A8A', '#2A5575'],
+            gradient: [theme.headerGradientEnd, theme.headerGradientStart],
             icon: 'cash-outline'
         },
         {
             title: 'Refer & Earn',
             subtitle: 'Invite friends and earn $10 for each referral',
             image: require('../../../assets/promotions/banner_referral.png'),
-            gradient: ['#2E5E7E', '#1E4A66'],
+            gradient: [theme.headerGradientEnd, theme.headerGradientStart],
             icon: 'people-outline'
         },
         {
             title: 'Travel Deals',
             subtitle: 'Book flights and hotels with 15% discount',
             image: require('../../../assets/promotions/banner_travel.png'),
-            gradient: ['#356888', '#255573'],
+            gradient: [theme.headerGradientEnd, theme.headerGradientStart],
             icon: 'airplane-outline'
         },
     ];
@@ -173,12 +173,12 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                     {/* Balance Card */}
                     <View
                         style={{
-                            backgroundColor: '#13324F',
+                            backgroundColor: theme.featuredCardBg,
                             borderRadius: borderRadius['2xl'],
                             padding: spacing.xl,
                             borderWidth: 1.5,
-                            borderColor: 'rgba(255,255,255,0.15)',
-                            shadowColor: '#000',
+                            borderColor: theme.featuredCardBorder,
+                            shadowColor: theme.featuredCardShadow,
                             shadowOffset: { width: 0, height: 8 },
                             shadowOpacity: 0.25,
                             shadowRadius: 16,
@@ -189,18 +189,18 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             {/* Left: Balance Info */}
                             <View style={{ flex: 1, marginRight: spacing.xl }}>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.sm }}>
-                                    <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)', letterSpacing: 0.3 }}>Total Balances</Text>
+                                    <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle, letterSpacing: 0.3 }}>Total Balances</Text>
                                     <TouchableOpacity
                                         onPress={() => setBalanceVisible(!balanceVisible)}
                                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                                     >
-                                        <Ionicons name={balanceVisible ? "eye" : "eye-off"} size={18} color="rgba(255,255,255,0.6)" />
+                                        <Ionicons name={balanceVisible ? "eye" : "eye-off"} size={18} color={theme.featuredCardChevron} />
                                     </TouchableOpacity>
                                 </View>
-                                <Text style={{ fontSize: typography.fontSize['4xl'], fontWeight: typography.fontWeight.extrabold, color: '#FFFFFF', marginBottom: 6, letterSpacing: -0.5 }}>
+                                <Text style={{ fontSize: typography.fontSize['4xl'], fontWeight: typography.fontWeight.extrabold, color: theme.featuredCardTitle, marginBottom: 6, letterSpacing: -0.5 }}>
                                     {balanceVisible ? '$12,458.50' : '••••••••'}
                                 </Text>
-                                <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.5)', letterSpacing: 0.2 }}>
+                                <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardChevron, letterSpacing: 0.2 }}>
                                     {balanceVisible ? '៛50,820,375 KHR' : '•••••••• KHR'}
                                 </Text>
                             </View>
@@ -213,7 +213,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     borderRadius: 44,
                                     borderWidth: 2.5,
                                     borderColor: theme.primary,
-                                    backgroundColor: 'rgba(45,111,84,0.15)',
+                                    backgroundColor: theme.primarySurface,
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     marginBottom: spacing.xs,
@@ -222,9 +222,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     shadowOpacity: 0.3,
                                     shadowRadius: 8,
                                 }}>
-                                    <Ionicons name="wallet-outline" size={38} color="#FFFFFF" />
+                                    <Ionicons name="wallet-outline" size={38} color={theme.featuredCardTitle} />
                                 </View>
-                                <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: 'rgba(255,255,255,0.9)', letterSpacing: 0.2 }}>
+                                <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.featuredCardTitle, letterSpacing: 0.2 }}>
                                     Accounts
                                 </Text>
                             </View>
@@ -298,14 +298,14 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 >
                                     <View
                                         style={{
-                                            backgroundColor: '#13324F',
+                                            backgroundColor: theme.featuredCardBg,
                                             borderRadius: borderRadius.xl,
                                             paddingVertical: spacing.lg,
                                             paddingHorizontal: spacing.sm,
                                             alignItems: 'center',
                                             borderWidth: 1.5,
-                                            borderColor: 'rgba(255,255,255,0.15)',
-                                            shadowColor: '#000',
+                                            borderColor: theme.featuredCardBorder,
+                                            shadowColor: theme.featuredCardShadow,
                                             shadowOffset: { width: 0, height: 4 },
                                             shadowOpacity: 0.2,
                                             shadowRadius: 8,
@@ -316,18 +316,18 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                             width: 50,
                                             height: 50,
                                             borderRadius: 15,
-                                            backgroundColor: 'rgba(255,255,255,0.12)',
+                                            backgroundColor: theme.dashboardCardAlt,
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             marginBottom: spacing.sm,
                                         }}>
-                                            <Ionicons name={action.icon as any} size={26} color="#FFFFFF" />
+                                            <Ionicons name={action.icon as any} size={26} color={theme.featuredCardTitle} />
                                         </View>
                                         <Text
                                             style={{
                                                 fontSize: 11,
                                                 fontWeight: typography.fontWeight.semibold,
-                                                color: 'rgba(255,255,255,0.9)',
+                                                color: theme.featuredCardTitle,
                                                 textAlign: 'center',
                                                 letterSpacing: 0.2
                                             }}
@@ -362,7 +362,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 style={{
                                     width: 120,
                                     height: 120,
-                                    shadowColor: '#000',
+                                    shadowColor: theme.featuredCardShadow,
                                     shadowOffset: { width: 0, height: 4 },
                                     shadowOpacity: 0.3,
                                     shadowRadius: 8,
@@ -374,9 +374,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         flex: 1,
                                         borderRadius: borderRadius.xl,
                                         overflow: 'hidden',
-                                        backgroundColor: '#0F1C24', // Fallback color matches image bg
+                                        backgroundColor: theme.bgAlt,
                                         borderWidth: 1,
-                                        borderColor: 'rgba(255,255,255,0.1)',
+                                        borderColor: theme.dashboardCardAlt,
                                     }}
                                 >
                                     <Image
@@ -386,7 +386,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     />
                                     {/* Gradient Overlay for Text Readability */}
                                     <LinearGradient
-                                        colors={['transparent', 'rgba(19, 50, 79, 0.95)']}
+                                        colors={['transparent', theme.overlay]}
                                         style={{
                                             position: 'absolute',
                                             left: 0,
@@ -400,9 +400,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         <Text style={{
                                             fontSize: typography.fontSize.sm,
                                             fontWeight: typography.fontWeight.bold,
-                                            color: '#FFFFFF',
+                                            color: theme.featuredCardTitle,
                                             textAlign: 'center',
-                                            textShadowColor: 'rgba(0,0,0,0.5)',
+                                            textShadowColor: theme.shadowMd,
                                             textShadowOffset: { width: 0, height: 1 },
                                             textShadowRadius: 2,
                                         }}>
@@ -432,7 +432,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 style={{
                                     alignItems: 'center',
                                     width: 68,
-                                    shadowColor: '#000',
+                                    shadowColor: theme.featuredCardShadow,
                                     shadowOffset: { width: 0, height: 3 },
                                     shadowOpacity: 0.15,
                                     shadowRadius: 6,
@@ -448,12 +448,12 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     justifyContent: 'center',
                                     marginBottom: spacing.xs,
                                     borderWidth: 3,
-                                    borderColor: 'rgba(255,255,255,0.3)',
+                                    borderColor: theme.featuredCardBorder,
                                 }}>
                                     <Text style={{
                                         fontSize: typography.fontSize.lg,
                                         fontWeight: typography.fontWeight.bold,
-                                        color: '#FFFFFF',
+                                        color: theme.featuredCardTitle,
                                     }}>
                                         {favorite.initials}
                                     </Text>
@@ -485,7 +485,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 key={index}
                                 activeOpacity={0.8}
                                 style={{
-                                    shadowColor: '#000',
+                                    shadowColor: theme.featuredCardShadow,
                                     shadowOffset: { width: 0, height: 4 },
                                     shadowOpacity: 0.2,
                                     shadowRadius: 8,
@@ -498,9 +498,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         height: 140,
                                         borderRadius: borderRadius.xl,
                                         overflow: 'hidden',
-                                        backgroundColor: '#13324F', // Fallback
+                                        backgroundColor: theme.featuredCardBg,
                                         borderWidth: 1,
-                                        borderColor: 'rgba(255,255,255,0.15)',
+                                        borderColor: theme.featuredCardBorder,
                                     }}
                                 >
                                     <Image

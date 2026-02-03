@@ -27,21 +27,21 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
                 width: 88,
                 height: 88,
                 borderRadius: 22,
-                backgroundColor: 'rgba(255,255,255,0.12)',
+                backgroundColor: theme.dashboardCardAlt,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.15)',
+                borderColor: theme.featuredCardBorder,
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: spacing.lg,
             }}>
-                <Ionicons name="wallet" size={44} color="#FFFFFF" />
+                <Ionicons name="wallet" size={44} color={theme.featuredCardTitle} />
             </View>
 
             {/* App Name */}
             <Text style={{
                 fontSize: typography.fontSize['5xl'],
                 fontWeight: typography.fontWeight.bold,
-                color: '#FFFFFF',
+                color: theme.featuredCardTitle,
                 letterSpacing: -0.5,
                 marginBottom: 4,
             }}>
@@ -50,7 +50,7 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
 
             <Text style={{
                 fontSize: typography.fontSize.sm,
-                color: 'rgba(255,255,255,0.5)',
+                color: theme.featuredCardChevron,
                 letterSpacing: 2,
                 fontWeight: typography.fontWeight.medium,
                 textTransform: 'uppercase',
@@ -60,7 +60,7 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
             </Text>
 
             {/* Loading Indicator */}
-            <ActivityIndicator size="large" color="#FFFFFF" />
+            <ActivityIndicator size="large" color={theme.featuredCardTitle} />
         </LinearGradient>
     );
 };

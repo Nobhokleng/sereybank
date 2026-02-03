@@ -101,7 +101,7 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
                 paddingVertical: spacing.sm,
                 paddingHorizontal: spacing.xs,
                 borderRadius: borderRadius.lg,
-                backgroundColor: filter === value ? '#00BCD4' : 'rgba(255,255,255,0.08)',
+                backgroundColor: filter === value ? theme.primaryFaded : theme.dashboardCardAlt,
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -110,7 +110,7 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
             <Text style={{
                 fontSize: typography.fontSize.sm,
                 fontWeight: typography.fontWeight.semibold,
-                color: filter === value ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
+                color: filter === value ? theme.primary : theme.featuredCardSubtitle,
             }}>
                 {label}
             </Text>

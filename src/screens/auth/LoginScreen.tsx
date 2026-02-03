@@ -47,25 +47,25 @@ export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
                     width: 64,
                     height: 64,
                     borderRadius: borderRadius.xl,
-                    backgroundColor: 'rgba(255,255,255,0.12)',
+                    backgroundColor: theme.dashboardCardAlt,
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginBottom: spacing.md,
                 }}>
-                    <Ionicons name="wallet" size={32} color="#FFFFFF" />
+                    <Ionicons name="wallet" size={32} color={theme.featuredCardTitle} />
                 </View>
 
                 <Text style={{
                     fontSize: typography.fontSize['3xl'],
                     fontWeight: typography.fontWeight.bold,
-                    color: '#FFFFFF',
+                    color: theme.featuredCardTitle,
                 }}>
                     Welcome Back
                 </Text>
 
                 <Text style={{
                     fontSize: typography.fontSize.sm,
-                    color: 'rgba(255,255,255,0.6)',
+                    color: theme.featuredCardSubtitle,
                     marginTop: 4,
                 }}>
                     Enter PIN to continue

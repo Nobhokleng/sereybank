@@ -28,9 +28,9 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                     height: 140,
                     borderRadius: 70,
                     marginBottom: spacing['2xl'],
-                    backgroundColor: 'rgba(255,255,255,0.06)',
+                    backgroundColor: theme.dashboardCardAlt,
                     borderWidth: 1,
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderColor: theme.featuredCardBorder,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}>
@@ -38,11 +38,11 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                         width: 100,
                         height: 100,
                         borderRadius: 50,
-                        backgroundColor: 'rgba(255,255,255,0.08)',
+                        backgroundColor: theme.dashboardCardAlt,
                         alignItems: 'center',
                         justifyContent: 'center',
                     }}>
-                        <Ionicons name="phone-portrait" size={50} color="#FFFFFF" />
+                        <Ionicons name="phone-portrait" size={50} color={theme.featuredCardTitle} />
                     </View>
                 </View>
 
@@ -50,7 +50,7 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                 <Text style={{
                     fontSize: typography.fontSize['4xl'],
                     fontWeight: typography.fontWeight.bold,
-                    color: '#FFFFFF',
+                    color: theme.featuredCardTitle,
                     textAlign: 'center',
                     marginBottom: spacing.md,
                     lineHeight: typography.lineHeight.tight * typography.fontSize['4xl'],
@@ -61,7 +61,7 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                 {/* Subtitle */}
                 <Text style={{
                     fontSize: typography.fontSize.base,
-                    color: 'rgba(255,255,255,0.6)',
+                    color: theme.featuredCardSubtitle,
                     textAlign: 'center',
                     lineHeight: typography.lineHeight.normal * typography.fontSize.base,
                     maxWidth: 300,
@@ -74,7 +74,7 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
             <View style={{ paddingHorizontal: spacing['5xl'], paddingBottom: spacing['4xl'] }}>
                 <Button
                     onPress={onActivate}
-                    style={{ backgroundColor: '#FFFFFF', marginBottom: spacing.md }}
+                    style={{ backgroundColor: theme.featuredCardTitle, marginBottom: spacing.md }}
                     textColor={theme.textInverse}
                 >
                     Activate Mobile Banking
@@ -82,15 +82,15 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
 
                 <SecondaryButton
                     onPress={onOpenAccount}
-                    style={{ borderColor: 'rgba(255,255,255,0.3)', marginBottom: spacing.base }}
+                    style={{ borderColor: theme.featuredCardBorder, marginBottom: spacing.base }}
                 >
                     Open New Account
                 </SecondaryButton>
 
                 {/* Sign In Link */}
                 <TouchableOpacity onPress={onSignIn} style={{ paddingVertical: spacing.sm, alignItems: 'center' }}>
-                    <Text style={{ fontSize: typography.fontSize.base, color: 'rgba(255,255,255,0.6)' }}>
-                        Already registered? <Text style={{ fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>Sign In</Text>
+                    <Text style={{ fontSize: typography.fontSize.base, color: theme.featuredCardSubtitle }}>
+                        Already registered? <Text style={{ fontWeight: typography.fontWeight.bold, color: theme.featuredCardTitle }}>Sign In</Text>
                     </Text>
                 </TouchableOpacity>
             </View>

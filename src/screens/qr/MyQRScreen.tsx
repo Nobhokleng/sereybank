@@ -25,7 +25,7 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                     style={{
                         borderRadius: borderRadius['3xl'],
                         borderWidth: 1,
-                        borderColor: 'rgba(255,255,255,0.12)',
+                        borderColor: theme.dashboardCardAlt,
                         padding: spacing['xl'],
                         width: '100%',
                         alignItems: 'center',
@@ -37,15 +37,15 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                         elevation: 8,
                     }}
                 >
-                    <Text style={{ color: '#FFFFFF', fontSize: typography.fontSize['2xl'], fontWeight: typography.fontWeight.bold, marginBottom: 4 }}>
+                    <Text style={{ color: theme.featuredCardTitle, fontSize: typography.fontSize['2xl'], fontWeight: typography.fontWeight.bold, marginBottom: 4 }}>
                         {ACCOUNT_PROFILE.fullName}
                     </Text>
-                    <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: typography.fontSize.lg, marginBottom: spacing.lg }}>
+                    <Text style={{ color: theme.featuredCardTitle, fontSize: typography.fontSize.lg, marginBottom: spacing.lg }}>
                         {ACCOUNT_INFO.display}
                     </Text>
 
                     {/* QR Code */}
-                    <View style={{ backgroundColor: '#FFFFFF', padding: spacing.lg, borderRadius: borderRadius.xl, marginBottom: spacing.md }}>
+                    <View style={{ backgroundColor: theme.featuredCardTitle, padding: spacing.lg, borderRadius: borderRadius.xl, marginBottom: spacing.md }}>
                         <QRCode data={`KHQR:${ACCOUNT_INFO.khqrName}:${ACCOUNT_INFO.shortNumber}:${amount || '0'}`} size={220} />
                     </View>
 
@@ -54,7 +54,7 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                         <Text style={{
                             fontSize: typography.fontSize['4xl'],
                             fontWeight: typography.fontWeight.extrabold,
-                            color: '#FFFFFF',
+                            color: theme.featuredCardTitle,
                             marginBottom: spacing.sm,
                         }}>
                             ${parseFloat(amount).toFixed(2)}
@@ -65,13 +65,13 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                     <View style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        backgroundColor: theme.featuredCardBorder,
                         paddingVertical: 8,
                         paddingHorizontal: 16,
                         borderRadius: borderRadius.lg,
                         marginTop: spacing.sm
                     }}>
-                        <Text style={{ color: '#FFFFFF', fontSize: typography.fontSize.sm, fontWeight: 'bold' }}>KHQR Standard</Text>
+                        <Text style={{ color: theme.featuredCardTitle, fontSize: typography.fontSize.sm, fontWeight: 'bold' }}>KHQR Standard</Text>
                     </View>
                 </LinearGradient>
 
@@ -127,8 +127,8 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                         shadowRadius: 8,
                         elevation: 4,
                     }}>
-                        <Ionicons name="share-social-outline" size={20} color="#FFFFFF" />
-                        <Text style={{ color: '#FFFFFF', fontWeight: '600', fontSize: typography.fontSize.base }}>
+                        <Ionicons name="share-social-outline" size={20} color={theme.featuredCardTitle} />
+                        <Text style={{ color: theme.featuredCardTitle, fontWeight: '600', fontSize: typography.fontSize.base }}>
                             Share
                         </Text>
                     </TouchableOpacity>

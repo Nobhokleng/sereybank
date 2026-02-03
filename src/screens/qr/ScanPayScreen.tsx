@@ -16,7 +16,7 @@ export const ScanPayScreen = ({ onBack, onScan }: { onBack: () => void, onScan: 
     };
 
     if (!permission) {
-        return <View style={{ flex: 1, backgroundColor: '#000' }} />;
+        return <View style={{ flex: 1, backgroundColor: theme.scannerBg }} />;
     }
 
     if (!permission.granted) {
@@ -27,14 +27,14 @@ export const ScanPayScreen = ({ onBack, onScan }: { onBack: () => void, onScan: 
                     onPress={requestPermission}
                     style={{ backgroundColor: theme.primary, padding: 12, borderRadius: 8 }}
                 >
-                    <Text style={{ color: '#FFFFFF', fontWeight: '600' }}>Grant Permission</Text>
+                    <Text style={{ color: theme.featuredCardTitle, fontWeight: '600' }}>Grant Permission</Text>
                 </TouchableOpacity>
             </View>
         );
     }
 
     return (
-        <View style={{ flex: 1, backgroundColor: '#000' }}>
+        <View style={{ flex: 1, backgroundColor: theme.scannerBg }}>
             <CameraView
                 onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
                 barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
@@ -44,9 +44,9 @@ export const ScanPayScreen = ({ onBack, onScan }: { onBack: () => void, onScan: 
             {/* Header Overlay */}
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: spacing.lg, paddingTop: spacing['4xl'] }}>
                 <TouchableOpacity onPress={onBack} style={{ padding: 4 }}>
-                    <Ionicons name="close" size={28} color="#FFFFFF" />
+                    <Ionicons name="close" size={28} color={theme.featuredCardTitle} />
                 </TouchableOpacity>
-                <Text style={{ color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' }}>Scan KHQR</Text>
+                <Text style={{ color: theme.featuredCardTitle, fontSize: 18, fontWeight: 'bold' }}>Scan KHQR</Text>
                 <View style={{ width: 32 }} />
             </View>
 
@@ -56,7 +56,7 @@ export const ScanPayScreen = ({ onBack, onScan }: { onBack: () => void, onScan: 
                     width: 260,
                     height: 260,
                     borderWidth: 2,
-                    borderColor: 'rgba(255,255,255,0.5)',
+                    borderColor: theme.featuredCardBorder,
                     borderRadius: 20
                 }}>
                     <View style={{ position: 'absolute', top: -2, left: -2, width: 30, height: 30, borderTopWidth: 4, borderLeftWidth: 4, borderColor: theme.accent, borderTopLeftRadius: 20 }} />
@@ -64,7 +64,7 @@ export const ScanPayScreen = ({ onBack, onScan }: { onBack: () => void, onScan: 
                     <View style={{ position: 'absolute', bottom: -2, left: -2, width: 30, height: 30, borderBottomWidth: 4, borderLeftWidth: 4, borderColor: theme.accent, borderBottomLeftRadius: 20 }} />
                     <View style={{ position: 'absolute', bottom: -2, right: -2, width: 30, height: 30, borderBottomWidth: 4, borderRightWidth: 4, borderColor: theme.accent, borderBottomRightRadius: 20 }} />
                 </View>
-                <Text style={{ color: 'rgba(255,255,255,0.7)', marginTop: spacing.xl }}>
+                <Text style={{ color: theme.featuredCardSubtitle, marginTop: spacing.xl }}>
                     Position KHQR within the frame
                 </Text>
             </View>
@@ -75,7 +75,7 @@ export const ScanPayScreen = ({ onBack, onScan }: { onBack: () => void, onScan: 
                     onPress={() => onScan('mock-khqr-data')}
                     style={{ backgroundColor: theme.accent, padding: 14, borderRadius: 12, alignItems: 'center' }}
                 >
-                    <Text style={{ fontWeight: 'bold', color: '#000' }}>Simulate Scan</Text>
+                    <Text style={{ fontWeight: 'bold', color: theme.textInverse }}>Simulate Scan</Text>
                 </TouchableOpacity>
             </View>
         </View>

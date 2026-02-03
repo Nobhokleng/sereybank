@@ -255,7 +255,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             <Button
                                 onPress={handleConfirmToggleStatus}
                                 style={{ backgroundColor: cardStatus === 'active' ? theme.error : theme.success }}
-                                textColor="#FFFFFF"
+                                textColor={theme.featuredCardTitle}
                             >
                                 {cardStatus === 'active' ? 'Freeze Card' : 'Unfreeze Card'}
                             </Button>
@@ -436,13 +436,13 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                         <View>
                             <Text style={{
                                 fontSize: typography.fontSize.sm,
-                                color: 'rgba(255,255,255,0.7)',
+                                color: theme.featuredCardSubtitle,
                                 marginBottom: 4,
                             }}>
                                 {selectedCard.cardType.charAt(0).toUpperCase() + selectedCard.cardType.slice(1)} Card
                             </Text>
                             <View style={{
-                                backgroundColor: cardStatus === 'blocked' ? theme.error : 'rgba(255,255,255,0.2)',
+                                backgroundColor: cardStatus === 'blocked' ? theme.error : theme.featuredCardBorder,
                                 paddingHorizontal: spacing.sm,
                                 paddingVertical: 4,
                                 borderRadius: borderRadius.sm,
@@ -450,13 +450,13 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                                 <Text style={{
                                     fontSize: typography.fontSize.xs,
                                     fontWeight: typography.fontWeight.bold,
-                                    color: '#FFFFFF',
+                                    color: theme.featuredCardTitle,
                                 }}>
                                     {cardStatus === 'active' ? 'ACTIVE' : 'FROZEN'}
                                 </Text>
                             </View>
                         </View>
-                        <Ionicons name={getCardNetworkIcon(selectedCard.cardNetwork) as any} size={40} color="#FFFFFF" />
+                        <Ionicons name={getCardNetworkIcon(selectedCard.cardNetwork) as any} size={40} color={theme.featuredCardTitle} />
                     </View>
 
                     {/* Card Number */}
@@ -468,7 +468,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             <Text style={{
                                 fontSize: typography.fontSize['2xl'],
                                 fontWeight: typography.fontWeight.bold,
-                                color: '#FFFFFF',
+                                color: theme.featuredCardTitle,
                                 letterSpacing: 2,
                             }}>
                                 {showCardNumber ? selectedCard.fullCardNumber : '**** **** **** ' + selectedCard.cardNumber}
@@ -481,7 +481,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                         <View>
                             <Text style={{
                                 fontSize: typography.fontSize.xs,
-                                color: 'rgba(255,255,255,0.6)',
+                                color: theme.featuredCardSubtitle,
                                 marginBottom: 4,
                             }}>
                                 CARDHOLDER
@@ -489,7 +489,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             <Text style={{
                                 fontSize: typography.fontSize.base,
                                 fontWeight: typography.fontWeight.semibold,
-                                color: '#FFFFFF',
+                                color: theme.featuredCardTitle,
                             }}>
                                 {selectedCard.cardholderName}
                             </Text>
@@ -497,7 +497,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                         <View>
                             <Text style={{
                                 fontSize: typography.fontSize.xs,
-                                color: 'rgba(255,255,255,0.6)',
+                                color: theme.featuredCardSubtitle,
                                 marginBottom: 4,
                             }}>
                                 EXPIRES
@@ -505,7 +505,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             <Text style={{
                                 fontSize: typography.fontSize.base,
                                 fontWeight: typography.fontWeight.semibold,
-                                color: '#FFFFFF',
+                                color: theme.featuredCardTitle,
                             }}>
                                 {selectedCard.expiryDate}
                             </Text>

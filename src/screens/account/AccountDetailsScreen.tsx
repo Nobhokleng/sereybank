@@ -88,7 +88,7 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                 >
                     <Text style={{
                         fontSize: typography.fontSize.sm,
-                        color: 'rgba(255,255,255,0.7)',
+                        color: theme.featuredCardSubtitle,
                         marginBottom: spacing.xs,
                     }}>
                         Available Balance
@@ -96,14 +96,14 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                     <Text style={{
                         fontSize: typography.fontSize['4xl'],
                         fontWeight: typography.fontWeight.extrabold,
-                        color: '#FFFFFF',
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.sm,
                     }}>
                         ${accountInfo.availableBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </Text>
                     <Text style={{
                         fontSize: typography.fontSize.sm,
-                        color: 'rgba(255,255,255,0.6)',
+                        color: theme.featuredCardSubtitle,
                     }}>
                         ≈ ៛{(accountInfo.availableBalance * 4080).toLocaleString()} KHR
                     </Text>
