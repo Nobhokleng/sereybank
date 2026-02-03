@@ -10,9 +10,8 @@ import { useNotifications } from '../../contexts/NotificationContext';
 interface NotificationPreferences {
     pushEnabled: boolean;
     transactionEnabled: boolean;
-    securityEnabled: boolean;
-    promotionalEnabled: boolean;
-    systemEnabled: boolean;
+    myAlertEnabled: boolean;
+    announcementsEnabled: boolean;
     soundEnabled: boolean;
     vibrationEnabled: boolean;
 }
@@ -22,9 +21,8 @@ const PREFERENCES_KEY = '@notification_preferences';
 const defaultPreferences: NotificationPreferences = {
     pushEnabled: true,
     transactionEnabled: true,
-    securityEnabled: true,
-    promotionalEnabled: true,
-    systemEnabled: true,
+    myAlertEnabled: true,
+    announcementsEnabled: true,
     soundEnabled: true,
     vibrationEnabled: true,
 };
@@ -47,7 +45,11 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
         try {
             const stored = await AsyncStorage.getItem(PREFERENCES_KEY);
             if (stored) {
-                setPreferences(JSON.parse(stored));
+                const parsed = JSON.parse(stored);
+                setPreferences({
+                    ...defaultPreferences,
+                    ...parsed,
+                });
             }
         } catch (error) {
             console.error('Error loading preferences:', error);
@@ -126,15 +128,20 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
     }) => (
         <View
             style={{
-                backgroundColor: theme.card,
-                borderRadius: borderRadius.lg,
-                padding: spacing.base,
+                backgroundColor: theme.featuredCardBg,
+                borderRadius: borderRadius.xl,
+                padding: spacing.lg,
                 marginBottom: spacing.sm,
                 flexDirection: 'row',
                 alignItems: 'center',
                 gap: spacing.md,
                 borderWidth: 1.5,
-                borderColor: theme.border,
+                borderColor: theme.featuredCardBorder,
+                shadowColor: theme.featuredCardShadow,
+                shadowOffset: { width: 0, height: 6 },
+                shadowOpacity: 0.25,
+                shadowRadius: 12,
+                elevation: 6,
                 opacity: disabled ? 0.5 : 1,
             }}
         >
@@ -143,19 +150,19 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
                     width: 44,
                     height: 44,
                     borderRadius: borderRadius.md,
-                    backgroundColor: theme.primaryFaded,
+                    backgroundColor: theme.featuredCardIconBg,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}
             >
-                <Ionicons name={icon as any} size={22} color={theme.primary} />
+                <Ionicons name={icon as any} size={22} color={theme.featuredCardIconColor} />
             </View>
             <View style={{ flex: 1 }}>
                 <Text
                     style={{
                         fontSize: typography.fontSize.base,
                         fontWeight: typography.fontWeight.semibold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: 2,
                     }}
                 >
@@ -164,7 +171,7 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
                 <Text
                     style={{
                         fontSize: typography.fontSize.sm,
-                        color: theme.textSecondary,
+                        color: theme.featuredCardSubtitle,
                     }}
                 >
                     {description}
@@ -229,6 +236,14 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
                     description="Choose which types of notifications you want to receive"
                 />
                 <PreferenceItem
+                    icon="shield-checkmark"
+                    title="My Alerts"
+                    description="Security alerts, system updates, and important notices"
+                    value={preferences.myAlertEnabled}
+                    onToggle={() => togglePreference('myAlertEnabled')}
+                    disabled={!preferences.pushEnabled}
+                />
+                <PreferenceItem
                     icon="cash"
                     title="Transactions"
                     description="Payments, transfers, and account activity"
@@ -237,27 +252,11 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
                     disabled={!preferences.pushEnabled}
                 />
                 <PreferenceItem
-                    icon="shield-checkmark"
-                    title="Security Alerts"
-                    description="Login attempts, password changes, and security updates"
-                    value={preferences.securityEnabled}
-                    onToggle={() => togglePreference('securityEnabled')}
-                    disabled={!preferences.pushEnabled}
-                />
-                <PreferenceItem
                     icon="megaphone"
-                    title="Promotions & Offers"
-                    description="Special deals and promotional campaigns"
-                    value={preferences.promotionalEnabled}
-                    onToggle={() => togglePreference('promotionalEnabled')}
-                    disabled={!preferences.pushEnabled}
-                />
-                <PreferenceItem
-                    icon="information-circle"
-                    title="System Updates"
-                    description="App updates and important announcements"
-                    value={preferences.systemEnabled}
-                    onToggle={() => togglePreference('systemEnabled')}
+                    title="Announcements"
+                    description="Promotions, offers, and news"
+                    value={preferences.announcementsEnabled}
+                    onToggle={() => togglePreference('announcementsEnabled')}
                     disabled={!preferences.pushEnabled}
                 />
 
@@ -286,27 +285,32 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
                 {/* Info Box */}
                 <View
                     style={{
-                        backgroundColor: theme.cardAlt,
-                        borderRadius: borderRadius.lg,
-                        padding: spacing.base,
+                        backgroundColor: theme.featuredCardBg,
+                        borderRadius: borderRadius.xl,
+                        padding: spacing.lg,
                         marginTop: spacing.xl,
                         flexDirection: 'row',
                         gap: spacing.md,
-                        borderWidth: 1,
-                        borderColor: theme.border,
+                        borderWidth: 1.5,
+                        borderColor: theme.featuredCardBorder,
+                        shadowColor: theme.featuredCardShadow,
+                        shadowOffset: { width: 0, height: 6 },
+                        shadowOpacity: 0.25,
+                        shadowRadius: 12,
+                        elevation: 6,
                     }}
                 >
                     <Ionicons
                         name="information-circle"
                         size={20}
-                        color={theme.primary}
+                        color={theme.featuredCardIconColor}
                         style={{ marginTop: 2 }}
                     />
                     <Text
                         style={{
                             flex: 1,
                             fontSize: typography.fontSize.sm,
-                            color: theme.textSecondary,
+                            color: theme.featuredCardSubtitle,
                             lineHeight: 20,
                         }}
                     >
