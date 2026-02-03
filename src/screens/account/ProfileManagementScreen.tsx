@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { useTheme } from '../../theme';
-import { Header, Input, Button } from '../../components';
+import { Badge, Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
@@ -71,16 +71,11 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                 }}>
                     {value}
                 </Text>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                    <Ionicons name="shield-checkmark" size={14} color={theme.success} />
-                    <Text style={{
-                        fontSize: typography.fontSize.xs,
-                        fontWeight: typography.fontWeight.semibold,
-                        color: theme.success,
-                    }}>
-                        Verified
-                    </Text>
-                </View>
+                <Badge
+                    label="Verified"
+                    tone="success"
+                    icon={<Ionicons name="shield-checkmark" size={14} color={theme.success} />}
+                />
             </View>
         </View>
     );

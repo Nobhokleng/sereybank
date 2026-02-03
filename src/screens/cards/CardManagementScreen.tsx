@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert, Modal } from 'react-native';
-import { Header, Button, PINPad, FeaturedCard } from '../../components';
+import { Header, Button, PINPad, FeaturedCard, Skeleton } from '../../components';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
@@ -150,11 +150,11 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
         return (
             <View style={{ flex: 1, backgroundColor: theme.bg }}>
                 <Header title="Card Management" onBack={onBack} />
-                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ fontSize: typography.fontSize.base, color: theme.textSecondary }}>
-                        Loading...
-                    </Text>
-                </View>
+                <ScrollView contentContainerStyle={{ padding: spacing.lg }}>
+                    <Skeleton height={200} style={{ marginBottom: spacing.lg }} />
+                    <Skeleton height={140} style={{ marginBottom: spacing.lg }} />
+                    <Skeleton height={180} />
+                </ScrollView>
             </View>
         );
     }
@@ -205,11 +205,11 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                 }}>
                     <View style={{
                         width: '100%',
-                        backgroundColor: theme.dashboardCard,
+                        backgroundColor: theme.featuredCardBg,
                         borderRadius: borderRadius.xl,
                         padding: spacing.lg,
                         borderWidth: 1.5,
-                        borderColor: theme.dashboardCardBorder,
+                        borderColor: theme.featuredCardBorder,
                         shadowColor: theme.shadow,
                         shadowOffset: { width: 0, height: 6 },
                         shadowOpacity: 0.25,
@@ -285,11 +285,11 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                 }}>
                     <View style={{
                         width: '100%',
-                        backgroundColor: theme.dashboardCard,
+                        backgroundColor: theme.featuredCardBg,
                         borderRadius: borderRadius.xl,
                         padding: spacing.lg,
                         borderWidth: 1.5,
-                        borderColor: theme.dashboardCardBorder,
+                        borderColor: theme.featuredCardBorder,
                         shadowColor: theme.shadow,
                         shadowOffset: { width: 0, height: 6 },
                         shadowOpacity: 0.25,
@@ -351,11 +351,11 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                 }}>
                     <View style={{
                         width: '100%',
-                        backgroundColor: theme.dashboardCard,
+                        backgroundColor: theme.featuredCardBg,
                         borderRadius: borderRadius.xl,
                         padding: spacing.lg,
                         borderWidth: 1.5,
-                        borderColor: theme.dashboardCardBorder,
+                        borderColor: theme.featuredCardBorder,
                         shadowColor: theme.shadow,
                         shadowOffset: { width: 0, height: 6 },
                         shadowOpacity: 0.25,
@@ -418,7 +418,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
             >
                 {/* Card Visual */}
                 <View style={{
-                    backgroundColor: theme.dashboardCard,
+                    backgroundColor: theme.featuredCardBg,
                     borderRadius: borderRadius.xl,
                     padding: spacing.xl,
                     marginBottom: spacing.lg,
@@ -429,7 +429,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                     elevation: 4,
                     minHeight: 200,
                     borderWidth: 1.5,
-                    borderColor: cardStatus === 'blocked' ? theme.error : theme.dashboardCardBorder,
+                    borderColor: cardStatus === 'blocked' ? theme.error : theme.featuredCardBorder,
                 }}>
                     {/* Card Header */}
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: spacing.lg }}>

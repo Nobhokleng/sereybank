@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { Header, Input, Button, FeaturedCard } from '../../components';
+import { Header, Input, Button, FeaturedCard, InfoCallout } from '../../components';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
@@ -232,25 +232,10 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                 />
 
                 {/* Info Box */}
-                <FeaturedCard
-                    style={{
-                        borderRadius: borderRadius.md,
-                        padding: spacing.md,
-                        marginTop: spacing.md,
-                        flexDirection: 'row',
-                        gap: spacing.sm,
-                    }}
-                >
-                    <Ionicons name="information-circle" size={20} color={theme.featuredCardIconColor} style={{ marginTop: 2 }} />
-                    <Text style={{
-                        flex: 1,
-                        fontSize: typography.fontSize.sm,
-                        color: theme.featuredCardSubtitle,
-                        lineHeight: 20,
-                    }}>
-                        Saved beneficiaries make transfers faster. You can quickly select them without entering account details every time.
-                    </Text>
-                </FeaturedCard>
+                <InfoCallout
+                    text="Saved beneficiaries make transfers faster. You can quickly select them without entering account details every time."
+                    style={{ marginTop: spacing.md }}
+                />
 
                 {/* Save Button */}
                 <View style={{ marginTop: spacing.xl }}>

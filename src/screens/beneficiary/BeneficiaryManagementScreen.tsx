@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { Header, FeaturedCard } from '../../components';
+import { Badge, FeaturedCard, Skeleton } from '../../components';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
@@ -100,10 +100,12 @@ export const BeneficiaryManagementScreen = ({
                 contentContainerStyle={{ padding: spacing.lg }}
             >
                 {loading ? (
-                    <View style={{ alignItems: 'center', paddingVertical: spacing['4xl'] }}>
-                        <Text style={{ fontSize: typography.fontSize.base, color: theme.textSecondary }}>
-                            Loading beneficiaries...
-                        </Text>
+                    <View style={{ paddingVertical: spacing.lg }}>
+                        {[0, 1, 2].map((item) => (
+                            <View key={item} style={{ marginBottom: spacing.md }}>
+                                <Skeleton height={80} />
+                            </View>
+                        ))}
                     </View>
                 ) : beneficiaries.length === 0 ? (
                     <View style={{ alignItems: 'center', paddingVertical: spacing['4xl'] }}>
@@ -214,20 +216,7 @@ export const BeneficiaryManagementScreen = ({
                                             marginTop: 4,
                                             gap: spacing.xs,
                                         }}>
-                                            <View style={{
-                                                backgroundColor: theme.featuredCardTagBg,
-                                                paddingHorizontal: spacing.sm,
-                                                paddingVertical: 2,
-                                                borderRadius: borderRadius.sm,
-                                            }}>
-                                                <Text style={{
-                                                    fontSize: typography.fontSize.xs,
-                                                    fontWeight: typography.fontWeight.semibold,
-                                                    color: theme.featuredCardTagText,
-                                                }}>
-                                                    {getBankLabel(beneficiary.type)}
-                                                </Text>
-                                            </View>
+                                            <Badge label={getBankLabel(beneficiary.type)} />
                                             <Text style={{
                                                 fontSize: typography.fontSize.xs,
                                                 color: theme.featuredCardSubtitle,

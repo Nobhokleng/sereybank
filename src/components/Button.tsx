@@ -1,5 +1,6 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
+import { TouchableOpacity, Text, ViewStyle, TextStyle } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme';
 import { typography, spacing, borderRadius } from '../theme/spacing';
 
@@ -10,9 +11,10 @@ interface ButtonProps {
     variant?: 'primary' | 'secondary';
     style?: ViewStyle;
     textColor?: string;
+    haptic?: boolean;
 }
 
-export const Button = ({ onPress, children, disabled = false, variant = 'primary', style, textColor }: ButtonProps) => {
+export const Button = ({ onPress, children, disabled = false, variant = 'primary', style, textColor, haptic = true }: ButtonProps) => {
     const { theme } = useTheme();
 
     const buttonStyle: ViewStyle = {
@@ -35,13 +37,18 @@ export const Button = ({ onPress, children, disabled = false, variant = 'primary
     const textStyle: TextStyle = {
         fontSize: typography.fontSize.lg,
         fontWeight: typography.fontWeight.semibold,
-        color: textColor || (variant === 'primary' ? '#FFFFFF' : theme.primary),
+        color: textColor || (variant === 'primary' ? theme.featuredCardTitle : theme.primary),
         letterSpacing: -0.2,
     };
 
     return (
         <TouchableOpacity
-            onPress={onPress}
+            onPress={() => {
+                if (haptic && variant === 'primary' && !disabled) {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => { });
+                }
+                onPress();
+            }}
             disabled={disabled}
             style={[buttonStyle, style]}
             activeOpacity={0.7}

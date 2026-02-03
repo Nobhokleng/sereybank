@@ -25,7 +25,7 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                     style={{
                         borderRadius: borderRadius['3xl'],
                         borderWidth: 1,
-                        borderColor: theme.dashboardCardAlt,
+                        borderColor: theme.glassBorder,
                         padding: spacing['xl'],
                         width: '100%',
                         alignItems: 'center',

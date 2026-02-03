@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { useTheme } from '../../theme';
-import { Header } from '../../components';
+import { FilterChip, Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -58,25 +58,11 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
     });
 
     const FilterButton = ({ label, value, isActive }: { label: string; value: TransactionType; isActive: boolean }) => (
-        <TouchableOpacity
+        <FilterChip
+            label={label}
+            selected={isActive}
             onPress={() => setFilterType(value)}
-            style={{
-                paddingVertical: spacing.sm,
-                paddingHorizontal: spacing.base,
-                borderRadius: borderRadius.md,
-                backgroundColor: isActive ? theme.primaryFaded : theme.cardAlt,
-                borderWidth: 1.5,
-                borderColor: isActive ? theme.primary : theme.border,
-            }}
-        >
-            <Text style={{
-                fontSize: typography.fontSize.sm,
-                fontWeight: typography.fontWeight.semibold,
-                color: isActive ? theme.primary : theme.text,
-            }}>
-                {label}
-            </Text>
-        </TouchableOpacity>
+        />
     );
 
     const getCategoryIcon = (category: string): string => {
@@ -133,63 +119,9 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                 {/* Date Range Filter */}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}>
                     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                        <TouchableOpacity
-                            onPress={() => setDateRange('last7')}
-                            style={{
-                                paddingVertical: spacing.sm,
-                                paddingHorizontal: spacing.base,
-                                borderRadius: borderRadius.md,
-                                backgroundColor: dateRange === 'last7' ? theme.primaryFaded : theme.cardAlt,
-                                borderWidth: 1.5,
-                                borderColor: dateRange === 'last7' ? theme.primary : theme.border,
-                            }}
-                        >
-                            <Text style={{
-                                fontSize: typography.fontSize.sm,
-                                fontWeight: typography.fontWeight.semibold,
-                                color: dateRange === 'last7' ? theme.primary : theme.text,
-                            }}>
-                                Last 7 Days
-                            </Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            onPress={() => setDateRange('last30')}
-                            style={{
-                                paddingVertical: spacing.sm,
-                                paddingHorizontal: spacing.base,
-                                borderRadius: borderRadius.md,
-                                backgroundColor: dateRange === 'last30' ? theme.primaryFaded : theme.cardAlt,
-                                borderWidth: 1.5,
-                                borderColor: dateRange === 'last30' ? theme.primary : theme.border,
-                            }}
-                        >
-                            <Text style={{
-                                fontSize: typography.fontSize.sm,
-                                fontWeight: typography.fontWeight.semibold,
-                                color: dateRange === 'last30' ? theme.primary : theme.text,
-                            }}>
-                                Last 30 Days
-                            </Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            onPress={() => setDateRange('last90')}
-                            style={{
-                                paddingVertical: spacing.sm,
-                                paddingHorizontal: spacing.base,
-                                borderRadius: borderRadius.md,
-                                backgroundColor: dateRange === 'last90' ? theme.primaryFaded : theme.cardAlt,
-                                borderWidth: 1.5,
-                                borderColor: dateRange === 'last90' ? theme.primary : theme.border,
-                            }}
-                        >
-                            <Text style={{
-                                fontSize: typography.fontSize.sm,
-                                fontWeight: typography.fontWeight.semibold,
-                                color: dateRange === 'last90' ? theme.primary : theme.text,
-                            }}>
-                                Last 90 Days
-                            </Text>
-                        </TouchableOpacity>
+                        <FilterChip label="Last 7 Days" selected={dateRange === 'last7'} onPress={() => setDateRange('last7')} />
+                        <FilterChip label="Last 30 Days" selected={dateRange === 'last30'} onPress={() => setDateRange('last30')} />
+                        <FilterChip label="Last 90 Days" selected={dateRange === 'last90'} onPress={() => setDateRange('last90')} />
                     </View>
                 </ScrollView>
 

@@ -3,7 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, Switch, Alert } from 'react-n
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
-import { Header } from '../../components';
+import { Header, InfoCallout } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { useNotifications } from '../../contexts/NotificationContext';
 
@@ -283,41 +283,10 @@ export const NotificationPreferencesScreen = ({ onBack }: NotificationPreference
                 />
 
                 {/* Info Box */}
-                <View
-                    style={{
-                        backgroundColor: theme.featuredCardBg,
-                        borderRadius: borderRadius.xl,
-                        padding: spacing.lg,
-                        marginTop: spacing.xl,
-                        flexDirection: 'row',
-                        gap: spacing.md,
-                        borderWidth: 1.5,
-                        borderColor: theme.featuredCardBorder,
-                        shadowColor: theme.featuredCardShadow,
-                        shadowOffset: { width: 0, height: 6 },
-                        shadowOpacity: 0.25,
-                        shadowRadius: 12,
-                        elevation: 6,
-                    }}
-                >
-                    <Ionicons
-                        name="information-circle"
-                        size={20}
-                        color={theme.featuredCardIconColor}
-                        style={{ marginTop: 2 }}
-                    />
-                    <Text
-                        style={{
-                            flex: 1,
-                            fontSize: typography.fontSize.sm,
-                            color: theme.featuredCardSubtitle,
-                            lineHeight: 20,
-                        }}
-                    >
-                        Security alerts are highly recommended and cannot be completely disabled for
-                        your account safety.
-                    </Text>
-                </View>
+                <InfoCallout
+                    text="Security alerts are highly recommended and cannot be completely disabled for your account safety."
+                    style={{ marginTop: spacing.xl }}
+                />
             </ScrollView>
         </View>
     );

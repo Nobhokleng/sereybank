@@ -49,7 +49,7 @@ export const PaymentsHomeScreen = ({ onSelectCategory }: PaymentsHomeScreenProps
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 borderWidth: 1,
-                                borderColor: theme.dashboardCardAlt, // Subtle glass border
+                                borderColor: theme.glassBorder, // Subtle glass border
                             }}>
                                 <Ionicons name={cat.icon as any} size={24} color={theme.primaryLight} />
                             </View>

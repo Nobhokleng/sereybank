@@ -316,7 +316,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                             width: 50,
                                             height: 50,
                                             borderRadius: 15,
-                                            backgroundColor: theme.dashboardCardAlt,
+                                            backgroundColor: theme.glassBg,
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             marginBottom: spacing.sm,
@@ -376,7 +376,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         overflow: 'hidden',
                                         backgroundColor: theme.bgAlt,
                                         borderWidth: 1,
-                                        borderColor: theme.dashboardCardAlt,
+                                        borderColor: theme.glassBorder,
                                     }}
                                 >
                                     <Image
@@ -386,7 +386,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     />
                                     {/* Gradient Overlay for Text Readability */}
                                     <LinearGradient
-                                        colors={['transparent', theme.overlay]}
+                                        colors={['transparent', theme.overlayStrong]}
                                         style={{
                                             position: 'absolute',
                                             left: 0,
@@ -522,10 +522,10 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                     <View style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        backgroundColor: theme.dashboardCard,
+                        backgroundColor: theme.featuredCardBg,
                         borderRadius: borderRadius.xl,
                         borderWidth: 1.5,
-                        borderColor: theme.dashboardCardBorder,
+                        borderColor: theme.featuredCardBorder,
                         padding: spacing.lg,
                         shadowColor: theme.shadow,
                         shadowOffset: { width: 0, height: 6 },

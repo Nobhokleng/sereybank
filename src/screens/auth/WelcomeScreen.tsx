@@ -28,9 +28,9 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                     height: 140,
                     borderRadius: 70,
                     marginBottom: spacing['2xl'],
-                    backgroundColor: theme.dashboardCardAlt,
+                    backgroundColor: theme.glassBg,
                     borderWidth: 1,
-                    borderColor: theme.featuredCardBorder,
+                    borderColor: theme.glassBorder,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}>
@@ -38,7 +38,7 @@ export const WelcomeScreen = ({ onActivate, onOpenAccount, onSignIn }: WelcomeSc
                         width: 100,
                         height: 100,
                         borderRadius: 50,
-                        backgroundColor: theme.dashboardCardAlt,
+                        backgroundColor: theme.glassBg,
                         alignItems: 'center',
                         justifyContent: 'center',
                     }}>

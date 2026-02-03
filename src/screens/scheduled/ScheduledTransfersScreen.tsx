@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { Header, FeaturedCard } from '../../components';
+import { Badge, FeaturedCard, FilterChip, Header, Skeleton } from '../../components';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
@@ -123,25 +123,11 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
     });
 
     const FilterButton = ({ label, value }: { label: string; value: typeof filter }) => (
-        <TouchableOpacity
+        <FilterChip
+            label={label}
+            selected={filter === value}
             onPress={() => setFilter(value)}
-            style={{
-                paddingVertical: spacing.sm,
-                paddingHorizontal: spacing.base,
-                borderRadius: borderRadius.md,
-                backgroundColor: filter === value ? theme.primaryFaded : theme.cardAlt,
-                borderWidth: 1.5,
-                borderColor: filter === value ? theme.primary : theme.border,
-            }}
-        >
-            <Text style={{
-                fontSize: typography.fontSize.sm,
-                fontWeight: typography.fontWeight.semibold,
-                color: filter === value ? theme.primary : theme.text,
-            }}>
-                {label}
-            </Text>
-        </TouchableOpacity>
+        />
     );
 
     return (
@@ -183,10 +169,12 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                 contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xl }}
             >
                 {loading ? (
-                    <View style={{ alignItems: 'center', paddingVertical: spacing['4xl'] }}>
-                        <Text style={{ fontSize: typography.fontSize.base, color: theme.textSecondary }}>
-                            Loading...
-                        </Text>
+                    <View style={{ paddingVertical: spacing.lg }}>
+                        {[0, 1, 2].map((item) => (
+                            <View key={item} style={{ marginBottom: spacing.md }}>
+                                <Skeleton height={90} />
+                            </View>
+                        ))}
                     </View>
                 ) : filteredTransfers.length === 0 ? (
                     <View style={{ alignItems: 'center', paddingVertical: spacing['4xl'] }}>
@@ -275,20 +263,7 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                     }}>
                                         ${transfer.amount.toFixed(2)}
                                     </Text>
-                                    <View style={{
-                                        backgroundColor: theme.featuredCardTagBg,
-                                        paddingHorizontal: spacing.sm,
-                                        paddingVertical: 2,
-                                        borderRadius: borderRadius.sm,
-                                    }}>
-                                        <Text style={{
-                                            fontSize: typography.fontSize.xs,
-                                            fontWeight: typography.fontWeight.semibold,
-                                            color: theme.featuredCardTagText,
-                                        }}>
-                                            {getFrequencyLabel(transfer.frequency)}
-                                        </Text>
-                                    </View>
+                                    <Badge label={getFrequencyLabel(transfer.frequency)} />
                                 </View>
                             </View>
 

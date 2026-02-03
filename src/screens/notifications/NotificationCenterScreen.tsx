@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../theme';
-import { Header } from '../../components';
+import { FilterChip, Header, Skeleton } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { NotificationType } from '../../utils/notificationStorage';
@@ -94,27 +94,12 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
             : notifications.filter(n => n.type === 'transaction');
 
     const FilterButton = ({ label, value }: { label: string; value: 'my-alert' | 'transaction' | 'announcements' }) => (
-        <TouchableOpacity
+        <FilterChip
+            label={label}
+            selected={filter === value}
             onPress={() => setFilter(value)}
-            style={{
-                flex: 1,
-                paddingVertical: spacing.sm,
-                paddingHorizontal: spacing.xs,
-                borderRadius: borderRadius.lg,
-                backgroundColor: filter === value ? theme.primaryFaded : theme.dashboardCardAlt,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
-            }}
-        >
-            <Text style={{
-                fontSize: typography.fontSize.sm,
-                fontWeight: typography.fontWeight.semibold,
-                color: filter === value ? theme.primary : theme.featuredCardSubtitle,
-            }}>
-                {label}
-            </Text>
-        </TouchableOpacity>
+            style={{ flex: 1, paddingHorizontal: spacing.xs }}
+        />
     );
 
     return (
@@ -160,10 +145,14 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
                 contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xl }}
             >
                 {loading ? (
-                    <View style={{ alignItems: 'center', paddingVertical: spacing['4xl'] }}>
-                        <Text style={{ fontSize: typography.fontSize.base, color: theme.textSecondary }}>
-                            Loading notifications...
-                        </Text>
+                    <View style={{ paddingVertical: spacing.lg }}>
+                        {[0, 1, 2].map((item) => (
+                            <View key={item} style={{ marginBottom: spacing.lg }}>
+                                <Skeleton width="30%" height={14} style={{ marginBottom: spacing.sm }} />
+                                <Skeleton width="100%" height={80} style={{ marginBottom: spacing.sm }} />
+                                <Skeleton width="70%" height={12} />
+                            </View>
+                        ))}
                     </View>
                 ) : filteredNotifications.length === 0 ? (
                     <View style={{ alignItems: 'center', paddingVertical: spacing['4xl'] }}>

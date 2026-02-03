@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../theme';
-import { Header } from '../../components';
+import { Badge, FeaturedCardRow, Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -33,65 +33,22 @@ export const TransferTypeScreen = ({ onSelectType }: TransferTypeScreenProps) =>
                 </Text>
 
                 {transferOptions.map((option, index) => (
-                    <TouchableOpacity
+                    <FeaturedCardRow
                         key={index}
+                        title={option.title}
+                        subtitle={option.subtitle}
                         onPress={() => onSelectType(option.key)}
-                        activeOpacity={0.7}
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            backgroundColor: theme.featuredCardBg,
-                            padding: spacing.lg,
-                            borderRadius: borderRadius['2xl'],
-                            borderWidth: 1.5,
-                            borderColor: theme.featuredCardBorder,
-                            marginBottom: spacing.md,
-                            shadowColor: theme.featuredCardShadow,
-                            shadowOffset: { width: 0, height: 6 },
-                            shadowOpacity: 0.25,
-                            shadowRadius: 12,
-                            elevation: 6,
-                        }}
-                    >
-                        <View style={{
-                            width: 56,
-                            height: 56,
-                            borderRadius: borderRadius.lg,
-                            backgroundColor: theme.featuredCardIconBg,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            marginRight: spacing.lg,
-                            borderWidth: 2,
-                            borderColor: theme.primary,
-                        }}>
-                            <Ionicons name={option.icon as any} size={28} color={theme.featuredCardIconColor} />
-                        </View>
-
-                        <View style={{ flex: 1 }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: theme.featuredCardTitle }}>
-                                    {option.title}
-                                </Text>
-                                {option.tag && (
-                                    <View style={{
-                                        backgroundColor: theme.featuredCardTagBg,
-                                        paddingHorizontal: 8,
-                                        paddingVertical: 2,
-                                        borderRadius: 6,
-                                    }}>
-                                        <Text style={{ fontSize: 10, fontWeight: typography.fontWeight.bold, color: theme.featuredCardTagText, textTransform: 'uppercase', letterSpacing: 0.4 }}>
-                                            {option.tag}
-                                        </Text>
-                                    </View>
-                                )}
+                        icon={<Ionicons name={option.icon as any} size={28} color={theme.featuredCardIconColor} />}
+                        iconBg={theme.featuredCardIconBg}
+                        showChevron={false}
+                        right={(
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                                {option.tag ? <Badge label={option.tag} /> : null}
+                                <Ionicons name="chevron-forward" size={24} color={theme.featuredCardChevron} />
                             </View>
-                            <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle, marginTop: 4 }}>
-                                {option.subtitle}
-                            </Text>
-                        </View>
-
-                        <Ionicons name="chevron-forward" size={24} color={theme.featuredCardChevron} />
-                    </TouchableOpacity>
+                        )}
+                        style={{ marginBottom: spacing.md, padding: spacing.lg, borderRadius: borderRadius['2xl'] }}
+                    />
                 ))}
             </ScrollView>
         </View>

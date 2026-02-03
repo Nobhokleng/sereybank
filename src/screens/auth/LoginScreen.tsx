@@ -47,7 +47,7 @@ export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
                     width: 64,
                     height: 64,
                     borderRadius: borderRadius.xl,
-                    backgroundColor: theme.dashboardCardAlt,
+                    backgroundColor: theme.glassBg,
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginBottom: spacing.md,
