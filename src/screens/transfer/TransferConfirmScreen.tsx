@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { useTheme } from '../../theme';
 import { Header, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { ACCOUNT_INFO } from '../../utils/accountConfig';
 
 interface TransferConfirmScreenProps {
     onBack: () => void;
@@ -40,7 +41,7 @@ export const TransferConfirmScreen = ({ onBack, onConfirm, amount, destination, 
                     </View>
 
                     {[
-                        ['From', 'Savings ••4821'],
+                        ['From', ACCOUNT_INFO.display],
                         ['To', destination],
                         ['Recipient', 'Dara Sok'],
                         ['Channel', type.toUpperCase()],

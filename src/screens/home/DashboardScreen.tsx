@@ -1,25 +1,34 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '../../components';
+import { useNotifications } from '../../contexts/NotificationContext';
+import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
 interface DashboardScreenProps {
     onScan: () => void;
     onTransfer: () => void;
     onTopUp: () => void;
     onPay: () => void;
+    onManageCard?: () => void;
     onViewAccount?: () => void;
     onViewTransactions?: () => void;
     onShowQR?: () => void;
     onViewProfile?: () => void;
+    onNotifications?: () => void;
 }
 
-export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAccount, onViewTransactions, onShowQR, onViewProfile }: DashboardScreenProps) => {
+export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCard, onViewAccount, onViewTransactions, onShowQR, onViewProfile, onNotifications }: DashboardScreenProps) => {
     const { theme } = useTheme();
+    const { unreadCount, refreshNotifications } = useNotifications();
     const [balanceVisible, setBalanceVisible] = useState(true);
+
+    useEffect(() => {
+        refreshNotifications();
+    }, []);
 
     const quickActions = [
         {
@@ -41,7 +50,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
             icon: 'card',
             color: theme.primaryFaded,
             iconColor: theme.primaryLight,
-            action: () => { },
+            action: onManageCard || (() => { }),
         },
         {
             label: 'Payment',
@@ -145,7 +154,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             />
                             <View>
                                 <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Good morning</Text>
-                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>Nob Hokleng</Text>
+                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>{ACCOUNT_PROFILE.fullName}</Text>
                             </View>
                         </TouchableOpacity>
                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
@@ -159,21 +168,45 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onViewAcco
                             >
                                 <Ionicons name="qr-code-outline" size={22} color="#FFFFFF" />
                             </TouchableOpacity>
-                            <TouchableOpacity style={{
-                                padding: spacing.sm,
-                                backgroundColor: 'rgba(255,255,255,0.15)',
-                                borderRadius: borderRadius.md,
-                            }}>
-                                <Ionicons name="notifications" size={22} color="#FFFFFF" />
-                                <View style={{
-                                    position: 'absolute',
-                                    top: 8,
-                                    right: 8,
-                                    width: 8,
-                                    height: 8,
-                                    borderRadius: 4,
-                                    backgroundColor: theme.accent,
-                                }} />
+                            <TouchableOpacity
+                                onPress={onNotifications}
+                                style={{
+                                    padding: spacing.sm,
+                                    backgroundColor: 'rgba(255,255,255,0.15)',
+                                    borderRadius: borderRadius.md,
+                                    position: 'relative',
+                                }}
+                            >
+                                <Ionicons name="notifications-outline" size={22} color="#FFFFFF" />
+                                {unreadCount > 0 && (
+                                    <View style={{
+                                        position: 'absolute',
+                                        top: 6,
+                                        right: 6,
+                                        backgroundColor: theme.accent,
+                                        borderRadius: 10,
+                                        minWidth: 18,
+                                        height: 18,
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        paddingHorizontal: 5,
+                                        borderWidth: 2,
+                                        borderColor: '#FFFFFF',
+                                        shadowColor: theme.accent,
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.5,
+                                        shadowRadius: 4,
+                                        elevation: 3,
+                                    }}>
+                                        <Text style={{
+                                            fontSize: 10,
+                                            fontWeight: typography.fontWeight.bold,
+                                            color: '#FFFFFF',
+                                        }}>
+                                            {unreadCount > 9 ? '9+' : unreadCount}
+                                        </Text>
+                                    </View>
+                                )}
                             </TouchableOpacity>
                         </View>
                     </View>

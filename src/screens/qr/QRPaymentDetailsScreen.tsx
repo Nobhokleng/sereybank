@@ -4,6 +4,7 @@ import { useTheme } from '../../theme';
 import { Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
+import { ACCOUNT_INFO } from '../../utils/accountConfig';
 
 interface QRPaymentDetailsScreenProps {
     onBack: () => void;
@@ -141,7 +142,7 @@ export const QRPaymentDetailsScreen = ({
                                 fontWeight: typography.fontWeight.semibold,
                                 color: theme.text,
                             }}>
-                                Savings •4821
+                                {ACCOUNT_INFO.displayCompact}
                             </Text>
                             <Text style={{
                                 fontSize: typography.fontSize.sm,

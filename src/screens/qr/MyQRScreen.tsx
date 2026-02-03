@@ -5,6 +5,7 @@ import { useTheme } from '../../theme';
 import { Header, QRCode, Input } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
+import { ACCOUNT_INFO, ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
 export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
     const { theme } = useTheme();
@@ -37,15 +38,15 @@ export const MyQRScreen = ({ onBack }: { onBack: () => void }) => {
                     }}
                 >
                     <Text style={{ color: '#FFFFFF', fontSize: typography.fontSize['2xl'], fontWeight: typography.fontWeight.bold, marginBottom: 4 }}>
-                        Nob Hokleng
+                        {ACCOUNT_PROFILE.fullName}
                     </Text>
                     <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: typography.fontSize.lg, marginBottom: spacing.lg }}>
-                        Savings ••4821
+                        {ACCOUNT_INFO.display}
                     </Text>
 
                     {/* QR Code */}
                     <View style={{ backgroundColor: '#FFFFFF', padding: spacing.lg, borderRadius: borderRadius.xl, marginBottom: spacing.md }}>
-                        <QRCode data={`KHQR:NobHokleng:4821:${amount || '0'}`} size={220} />
+                        <QRCode data={`KHQR:${ACCOUNT_INFO.khqrName}:${ACCOUNT_INFO.shortNumber}:${amount || '0'}`} size={220} />
                     </View>
 
                     {/* Amount Display */}

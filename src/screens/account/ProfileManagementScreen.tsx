@@ -4,6 +4,7 @@ import { useTheme } from '../../theme';
 import { Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
+import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
 interface ProfileManagementScreenProps {
     onBack: () => void;
@@ -14,18 +15,18 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
     const [isEditing, setIsEditing] = useState(false);
 
     // User data (editable fields)
-    const [phone, setPhone] = useState('+855 12 998 877');
-    const [email, setEmail] = useState('nob.hokleng@gmail.com');
-    const [address, setAddress] = useState('St. 123, Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh');
+    const [phone, setPhone] = useState<string>(ACCOUNT_PROFILE.phone);
+    const [email, setEmail] = useState<string>(ACCOUNT_PROFILE.email);
+    const [address, setAddress] = useState<string>(ACCOUNT_PROFILE.address);
 
     // Read-only data
     const profileData = {
-        fullName: 'Nob Hokleng',
-        firstName: 'Nob',
-        lastName: 'Hokleng',
-        dateOfBirth: 'January 15, 1990',
-        nationalId: '********1234',
-        customerSince: 'January 2024',
+        fullName: ACCOUNT_PROFILE.fullName,
+        firstName: ACCOUNT_PROFILE.firstName,
+        lastName: ACCOUNT_PROFILE.lastName,
+        dateOfBirth: ACCOUNT_PROFILE.dateOfBirth,
+        nationalId: ACCOUNT_PROFILE.nationalId,
+        customerSince: ACCOUNT_PROFILE.customerSince,
     };
 
     const handleSave = () => {
@@ -36,9 +37,9 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
 
     const handleCancel = () => {
         // Reset to original values
-        setPhone('+855 12 998 877');
-        setEmail('nob.hokleng@gmail.com');
-        setAddress('St. 123, Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh');
+        setPhone(ACCOUNT_PROFILE.phone);
+        setEmail(ACCOUNT_PROFILE.email);
+        setAddress(ACCOUNT_PROFILE.address);
         setIsEditing(false);
     };
 

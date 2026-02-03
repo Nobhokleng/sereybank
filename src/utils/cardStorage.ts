@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ACCOUNT_CARDHOLDER, ACCOUNT_INFO } from './accountConfig';
 
 export interface Card {
     id: string;
@@ -54,10 +55,10 @@ export const CardStorage = {
                 cardType: 'debit',
                 cardNetwork: 'VISA',
                 expiryDate: '12/28',
-                cardholderName: 'SOKHA VANN',
+                cardholderName: ACCOUNT_CARDHOLDER,
                 status: 'active',
                 isVirtual: false,
-                linkedAccountNumber: '001234567890',
+                linkedAccountNumber: ACCOUNT_INFO.number,
             },
         ];
     },

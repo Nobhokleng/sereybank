@@ -4,6 +4,7 @@ import { useTheme } from '../../theme';
 import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
+import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
 interface SettingsScreenProps {
     onSignOut?: () => void;
@@ -11,9 +12,10 @@ interface SettingsScreenProps {
     onViewAccount?: () => void;
     onViewTransactions?: () => void;
     onViewThemes?: () => void;
+    onNotifications?: () => void;
 }
 
-export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onViewTransactions, onViewThemes }: SettingsScreenProps) => {
+export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onViewTransactions, onViewThemes, onNotifications }: SettingsScreenProps) => {
     const { theme, themeKey, setTheme } = useTheme();
 
     const sections = [
@@ -38,7 +40,7 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
             items: [
                 { icon: 'color-palette-outline', label: 'Themes', action: onViewThemes },
                 { icon: 'globe-outline', label: 'Language (English)' },
-                { icon: 'notifications-outline', label: 'Notifications' },
+                { icon: 'notifications-outline', label: 'Notifications', action: onNotifications },
                 { icon: 'cash-outline', label: 'Exchange Rate' },
             ],
         },
@@ -93,13 +95,13 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                             fontWeight: typography.fontWeight.bold,
                             color: theme.text,
                         }}>
-                            Nob Hokleng
+                            {ACCOUNT_PROFILE.fullName}
                         </Text>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
                             color: theme.textSecondary,
                         }}>
-                            +855 12 998 877
+                            {ACCOUNT_PROFILE.phone}
                         </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={20} color={theme.textLight} />
