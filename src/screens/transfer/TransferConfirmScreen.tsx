@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text } from 'react-native';
+import { Header, Button, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Button } from '../../components';
-import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { typography, spacing } from '../../theme/spacing';
 import { ACCOUNT_INFO } from '../../utils/accountConfig';
 
 interface TransferConfirmScreenProps {
@@ -21,20 +21,9 @@ export const TransferConfirmScreen = ({ onBack, onConfirm, amount, destination, 
             <Header title="Confirm Transfer" onBack={onBack} />
 
             <View style={{ flex: 1, padding: spacing.lg }}>
-                <View style={{
-                    backgroundColor: theme.card,
-                    borderRadius: borderRadius['2xl'],
-                    padding: spacing.xl,
-                    borderWidth: 1,
-                    borderColor: theme.cardBorder,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 6 },
-                    shadowOpacity: 0.12,
-                    shadowRadius: 16,
-                    elevation: 6,
-                }}>
+                <FeaturedCard style={{ padding: spacing.xl }}>
                     <View style={{ alignItems: 'center', marginBottom: spacing.xl }}>
-                        <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>You are sending</Text>
+                        <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle }}>You are sending</Text>
                         <Text style={{ fontSize: typography.fontSize['6xl'], fontWeight: typography.fontWeight.extrabold, color: theme.primary, marginTop: 4 }}>
                             ${parseFloat(amount).toFixed(2)}
                         </Text>
@@ -52,13 +41,13 @@ export const TransferConfirmScreen = ({ onBack, onConfirm, amount, destination, 
                             justifyContent: 'space-between',
                             paddingVertical: spacing.md,
                             borderTopWidth: 1,
-                            borderTopColor: theme.divider,
+                            borderTopColor: theme.featuredCardBorder,
                         }}>
-                            <Text style={{ color: theme.textSecondary }}>{label}</Text>
-                            <Text style={{ fontWeight: typography.fontWeight.semibold, color: theme.text }}>{value}</Text>
+                            <Text style={{ color: theme.featuredCardSubtitle }}>{label}</Text>
+                            <Text style={{ fontWeight: typography.fontWeight.semibold, color: theme.featuredCardTitle }}>{value}</Text>
                         </View>
                     ))}
-                </View>
+                </FeaturedCard>
 
                 <View style={{ marginTop: spacing.xl }}>
                     <Button onPress={onConfirm}>

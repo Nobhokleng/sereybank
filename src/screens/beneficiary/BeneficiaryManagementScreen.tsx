@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { Header, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Beneficiary, BeneficiaryStorage } from '../../utils/beneficiaryStorage';
@@ -157,19 +157,13 @@ export const BeneficiaryManagementScreen = ({
                         </View>
 
                         {beneficiaries.map((beneficiary) => (
-                            <TouchableOpacity
+                            <FeaturedCard
                                 key={beneficiary.id}
-                                onPress={() => onSelectMode && onSelectBeneficiary ? onSelectBeneficiary(beneficiary) : null}
+                                onPress={() => onSelectMode && onSelectBeneficiary ? onSelectBeneficiary(beneficiary) : undefined}
                                 style={{
-                                    backgroundColor: theme.card,
-                                    borderRadius: borderRadius.lg,
+                                    borderRadius: borderRadius.xl,
                                     padding: spacing.base,
                                     marginBottom: spacing.md,
-                                    shadowColor: theme.shadow,
-                                    shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.1,
-                                    shadowRadius: 4,
-                                    elevation: 2,
                                 }}
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -178,14 +172,14 @@ export const BeneficiaryManagementScreen = ({
                                         width: 48,
                                         height: 48,
                                         borderRadius: borderRadius.md,
-                                        backgroundColor: theme.primaryFaded,
+                                        backgroundColor: theme.featuredCardIconBg,
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                     }}>
                                         <Ionicons
                                             name={getBankIcon(beneficiary.type)}
                                             size={24}
-                                            color={theme.primary}
+                                            color={theme.featuredCardIconColor}
                                         />
                                     </View>
 
@@ -194,7 +188,7 @@ export const BeneficiaryManagementScreen = ({
                                         <Text style={{
                                             fontSize: typography.fontSize.base,
                                             fontWeight: typography.fontWeight.bold,
-                                            color: theme.text,
+                                            color: theme.featuredCardTitle,
                                             marginBottom: 2,
                                         }}>
                                             {beneficiary.nickname || beneficiary.name}
@@ -202,7 +196,7 @@ export const BeneficiaryManagementScreen = ({
                                         {beneficiary.nickname && (
                                             <Text style={{
                                                 fontSize: typography.fontSize.sm,
-                                                color: theme.textSecondary,
+                                                color: theme.featuredCardSubtitle,
                                                 marginBottom: 2,
                                             }}>
                                                 {beneficiary.name}
@@ -210,7 +204,7 @@ export const BeneficiaryManagementScreen = ({
                                         )}
                                         <Text style={{
                                             fontSize: typography.fontSize.sm,
-                                            color: theme.textLight,
+                                            color: theme.featuredCardSubtitle,
                                         }}>
                                             {beneficiary.accountNumber}
                                         </Text>
@@ -221,7 +215,7 @@ export const BeneficiaryManagementScreen = ({
                                             gap: spacing.xs,
                                         }}>
                                             <View style={{
-                                                backgroundColor: theme.tagBg,
+                                                backgroundColor: theme.featuredCardTagBg,
                                                 paddingHorizontal: spacing.sm,
                                                 paddingVertical: 2,
                                                 borderRadius: borderRadius.sm,
@@ -229,14 +223,14 @@ export const BeneficiaryManagementScreen = ({
                                                 <Text style={{
                                                     fontSize: typography.fontSize.xs,
                                                     fontWeight: typography.fontWeight.semibold,
-                                                    color: theme.tagText,
+                                                    color: theme.featuredCardTagText,
                                                 }}>
                                                     {getBankLabel(beneficiary.type)}
                                                 </Text>
                                             </View>
                                             <Text style={{
                                                 fontSize: typography.fontSize.xs,
-                                                color: theme.textLight,
+                                                color: theme.featuredCardSubtitle,
                                             }}>
                                                 {beneficiary.bankName}
                                             </Text>
@@ -250,7 +244,7 @@ export const BeneficiaryManagementScreen = ({
                                                 onPress={() => onEditBeneficiary(beneficiary)}
                                                 style={{
                                                     padding: spacing.sm,
-                                                    backgroundColor: theme.cardAlt,
+                                                    backgroundColor: theme.featuredCardIconBg,
                                                     borderRadius: borderRadius.md,
                                                 }}
                                             >
@@ -260,7 +254,7 @@ export const BeneficiaryManagementScreen = ({
                                                 onPress={() => handleDelete(beneficiary)}
                                                 style={{
                                                     padding: spacing.sm,
-                                                    backgroundColor: theme.cardAlt,
+                                                    backgroundColor: theme.featuredCardIconBg,
                                                     borderRadius: borderRadius.md,
                                                 }}
                                             >
@@ -270,10 +264,10 @@ export const BeneficiaryManagementScreen = ({
                                     )}
 
                                     {onSelectMode && (
-                                        <Ionicons name="chevron-forward" size={24} color={theme.textLight} />
+                                        <Ionicons name="chevron-forward" size={24} color={theme.featuredCardChevron} />
                                     )}
                                 </View>
-                            </TouchableOpacity>
+                            </FeaturedCard>
                         ))}
                     </>
                 )}

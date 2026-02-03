@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { Header, Button, OTPInput, PINPad, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Button, OTPInput, PINPad } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -97,27 +97,22 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
                 </Text>
             </View>
 
-            <View style={{
-                backgroundColor: theme.card,
-                borderRadius: borderRadius.lg,
-                padding: spacing.base,
-                marginBottom: spacing.xl,
-            }}>
+            <FeaturedCard style={{ borderRadius: borderRadius.lg, padding: spacing.base, marginBottom: spacing.xl }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md }}>
                     <View style={{
                         width: 40,
                         height: 40,
                         borderRadius: borderRadius.md,
-                        backgroundColor: theme.primaryFaded,
+                        backgroundColor: theme.featuredCardIconBg,
                         alignItems: 'center',
                         justifyContent: 'center',
                     }}>
-                        <Ionicons name="phone-portrait-outline" size={20} color={theme.primary} />
+                        <Ionicons name="phone-portrait-outline" size={20} color={theme.featuredCardIconColor} />
                     </View>
                     <View style={{ flex: 1 }}>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
-                            color: theme.textSecondary,
+                            color: theme.featuredCardSubtitle,
                             marginBottom: 2,
                         }}>
                             Verification via SMS
@@ -125,7 +120,7 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
                         <Text style={{
                             fontSize: typography.fontSize.base,
                             fontWeight: typography.fontWeight.semibold,
-                            color: theme.text,
+                            color: theme.featuredCardTitle,
                         }}>
                             {phoneNumber}
                         </Text>
@@ -133,11 +128,11 @@ export const ForgotPINScreen = ({ onBack, onSuccess }: ForgotPINScreenProps) => 
                 </View>
                 <Text style={{
                     fontSize: typography.fontSize.xs,
-                    color: theme.textLight,
+                    color: theme.featuredCardSubtitle,
                 }}>
                     A verification code will be sent to your registered phone number
                 </Text>
-            </View>
+            </FeaturedCard>
 
             <View style={{ marginTop: spacing.md }}>
                 <Button onPress={handleSendOTP} disabled={loading}>

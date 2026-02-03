@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert, Modal } from 'react-native';
+import { Header, Button, PINPad, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Button, PINPad } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Card, CardTransaction, CardStorage } from '../../utils/cardStorage';
@@ -514,32 +514,21 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                 </View>
 
                 {/* Card Actions */}
-                <View style={{
-                    backgroundColor: theme.dashboardCard,
-                    borderRadius: borderRadius.xl,
-                    padding: spacing.base,
-                    marginBottom: spacing.lg,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
-                }}>
+                <FeaturedCard style={{ borderRadius: borderRadius.xl, padding: spacing.base, marginBottom: spacing.lg }}>
                     <Text style={{
                         fontSize: typography.fontSize.lg,
                         fontWeight: typography.fontWeight.bold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.base,
                     }}>
                         Card Controls
                     </Text>
 
-                    <TouchableOpacity
+                    <FeaturedCard
                         onPress={handleToggleCardStatus}
                         style={{
                             flexDirection: 'row',
                             alignItems: 'center',
-                            backgroundColor: theme.dashboardCardAlt,
                             borderRadius: borderRadius.lg,
                             padding: spacing.base,
                             marginBottom: spacing.sm,
@@ -564,27 +553,26 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             <Text style={{
                                 fontSize: typography.fontSize.base,
                                 fontWeight: typography.fontWeight.semibold,
-                                color: theme.text,
+                                color: theme.featuredCardTitle,
                                 marginBottom: 2,
                             }}>
                                 {cardStatus === 'active' ? 'Freeze Card' : 'Unfreeze Card'}
                             </Text>
                             <Text style={{
                                 fontSize: typography.fontSize.sm,
-                                color: theme.textSecondary,
+                                color: theme.featuredCardSubtitle,
                             }}>
                                 {cardStatus === 'active' ? 'Block all transactions temporarily' : 'Enable card transactions'}
                             </Text>
                         </View>
-                        <Ionicons name="chevron-forward" size={20} color={theme.textLight} />
-                    </TouchableOpacity>
+                        <Ionicons name="chevron-forward" size={20} color={theme.featuredCardChevron} />
+                    </FeaturedCard>
 
-                    <TouchableOpacity
+                    <FeaturedCard
                         onPress={handleChangePinPress}
                         style={{
                             flexDirection: 'row',
                             alignItems: 'center',
-                            backgroundColor: theme.dashboardCardAlt,
                             borderRadius: borderRadius.lg,
                             padding: spacing.base,
                             marginBottom: spacing.sm,
@@ -594,49 +582,40 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             width: 44,
                             height: 44,
                             borderRadius: borderRadius.md,
-                            backgroundColor: theme.primaryFaded,
+                            backgroundColor: theme.featuredCardIconBg,
                             alignItems: 'center',
                             justifyContent: 'center',
                             marginRight: spacing.md,
                         }}>
-                            <Ionicons name="key-outline" size={24} color={theme.primary} />
+                            <Ionicons name="key-outline" size={24} color={theme.featuredCardIconColor} />
                         </View>
                         <View style={{ flex: 1 }}>
                             <Text style={{
                                 fontSize: typography.fontSize.base,
                                 fontWeight: typography.fontWeight.semibold,
-                                color: theme.text,
+                                color: theme.featuredCardTitle,
                                 marginBottom: 2,
                             }}>
                                 Change PIN
                             </Text>
                             <Text style={{
                                 fontSize: typography.fontSize.sm,
-                                color: theme.textSecondary,
+                                color: theme.featuredCardSubtitle,
                             }}>
                                 Update your card PIN
                             </Text>
                         </View>
-                        <Ionicons name="chevron-forward" size={20} color={theme.textLight} />
-                    </TouchableOpacity>
+                        <Ionicons name="chevron-forward" size={20} color={theme.featuredCardChevron} />
+                    </FeaturedCard>
 
-                </View>
+                </FeaturedCard>
 
                 {/* Recent Transactions */}
-                <View style={{
-                    backgroundColor: theme.dashboardCard,
-                    borderRadius: borderRadius.xl,
-                    padding: spacing.base,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
-                }}>
+                <FeaturedCard style={{ borderRadius: borderRadius.xl, padding: spacing.base }}>
                     <Text style={{
                         fontSize: typography.fontSize.lg,
                         fontWeight: typography.fontWeight.bold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.base,
                     }}>
                         Recent Transactions
@@ -650,7 +629,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             <Ionicons name="receipt-outline" size={40} color={theme.textLight} />
                             <Text style={{
                                 fontSize: typography.fontSize.sm,
-                                color: theme.textSecondary,
+                                color: theme.featuredCardSubtitle,
                                 marginTop: spacing.sm,
                             }}>
                                 No transactions found for this card
@@ -672,7 +651,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                                     width: 40,
                                     height: 40,
                                     borderRadius: borderRadius.md,
-                                    backgroundColor: theme.dashboardCardAlt,
+                                    backgroundColor: theme.featuredCardIconBg,
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     marginRight: spacing.md,
@@ -680,21 +659,21 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                                     <Ionicons
                                         name={getTransactionIcon(txn.type) as any}
                                         size={20}
-                                        color={theme.textSecondary}
+                                        color={theme.featuredCardIconColor}
                                     />
                                 </View>
                                 <View style={{ flex: 1 }}>
                                     <Text style={{
                                         fontSize: typography.fontSize.base,
                                         fontWeight: typography.fontWeight.semibold,
-                                        color: theme.text,
+                                        color: theme.featuredCardTitle,
                                         marginBottom: 2,
                                     }}>
                                         {txn.merchant}
                                     </Text>
                                     <Text style={{
                                         fontSize: typography.fontSize.sm,
-                                        color: theme.textSecondary,
+                                        color: theme.featuredCardSubtitle,
                                     }}>
                                         {txn.date}
                                     </Text>
@@ -702,7 +681,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                                 <Text style={{
                                     fontSize: typography.fontSize.base,
                                     fontWeight: typography.fontWeight.bold,
-                                    color: txn.type === 'refund' ? theme.success : theme.text,
+                                    color: txn.type === 'refund' ? theme.success : theme.featuredCardTitle,
                                 }}>
                                     {txn.amount > 0 ? '+' : ''}{txn.currency} {Math.abs(txn.amount).toFixed(2)}
                                 </Text>
@@ -728,7 +707,7 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                             </Text>
                         </TouchableOpacity>
                     )}
-                </View>
+                </FeaturedCard>
             </ScrollView>
         </View>
     );

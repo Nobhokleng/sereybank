@@ -40,55 +40,57 @@ export const TransferTypeScreen = ({ onSelectType }: TransferTypeScreenProps) =>
                         style={{
                             flexDirection: 'row',
                             alignItems: 'center',
-                            backgroundColor: theme.card,
-                            padding: spacing.base,
-                            borderRadius: borderRadius.xl,
-                            borderWidth: 1,
-                            borderColor: theme.cardBorder,
+                            backgroundColor: theme.featuredCardBg,
+                            padding: spacing.lg,
+                            borderRadius: borderRadius['2xl'],
+                            borderWidth: 1.5,
+                            borderColor: theme.featuredCardBorder,
                             marginBottom: spacing.md,
-                            shadowColor: theme.shadow,
-                            shadowOffset: { width: 0, height: 2 },
-                            shadowOpacity: 0.08,
-                            shadowRadius: 8,
-                            elevation: 3,
+                            shadowColor: theme.featuredCardShadow,
+                            shadowOffset: { width: 0, height: 6 },
+                            shadowOpacity: 0.25,
+                            shadowRadius: 12,
+                            elevation: 6,
                         }}
                     >
                         <View style={{
-                            width: 48,
-                            height: 48,
+                            width: 56,
+                            height: 56,
                             borderRadius: borderRadius.lg,
-                            backgroundColor: theme.tabBg,
+                            backgroundColor: theme.featuredCardIconBg,
                             alignItems: 'center',
                             justifyContent: 'center',
-                            marginRight: spacing.md,
+                            marginRight: spacing.lg,
+                            borderWidth: 2,
+                            borderColor: theme.primary,
                         }}>
-                            <Ionicons name={option.icon as any} size={24} color={theme.text} />
+                            <Ionicons name={option.icon as any} size={28} color={theme.featuredCardIconColor} />
                         </View>
 
                         <View style={{ flex: 1 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                                <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
+                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: theme.featuredCardTitle }}>
                                     {option.title}
                                 </Text>
                                 {option.tag && (
                                     <View style={{
-                                        backgroundColor: theme.tagBg,
-                                        paddingHorizontal: 6,
+                                        backgroundColor: theme.featuredCardTagBg,
+                                        paddingHorizontal: 8,
                                         paddingVertical: 2,
-                                        borderRadius: 4,
+                                        borderRadius: 6,
                                     }}>
-                                        <Text style={{ fontSize: 10, fontWeight: typography.fontWeight.bold, color: theme.tagText, textTransform: 'uppercase' }}>
+                                        <Text style={{ fontSize: 10, fontWeight: typography.fontWeight.bold, color: theme.featuredCardTagText, textTransform: 'uppercase', letterSpacing: 0.4 }}>
                                             {option.tag}
                                         </Text>
                                     </View>
                                 )}
                             </View>
-                            <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary, marginTop: 2 }}>
+                            <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle, marginTop: 4 }}>
                                 {option.subtitle}
                             </Text>
                         </View>
 
-                        <Ionicons name="chevron-forward" size={20} color={theme.textSecondary} />
+                        <Ionicons name="chevron-forward" size={24} color={theme.featuredCardChevron} />
                     </TouchableOpacity>
                 ))}
             </ScrollView>

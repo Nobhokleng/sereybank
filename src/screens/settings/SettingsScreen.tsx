@@ -71,14 +71,16 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                         alignItems: 'center',
                         gap: spacing.base,
                         padding: spacing.lg,
-                        borderRadius: borderRadius.xl,
-                        backgroundColor: theme.card,
+                        borderRadius: borderRadius['2xl'],
+                        backgroundColor: theme.featuredCardBg,
+                        borderWidth: 1.5,
+                        borderColor: theme.featuredCardBorder,
                         marginBottom: spacing.lg,
-                        shadowColor: theme.shadow,
-                        shadowOffset: { width: 0, height: 2 },
-                        shadowOpacity: 0.1,
-                        shadowRadius: 8,
-                        elevation: 2,
+                        shadowColor: theme.featuredCardShadow,
+                        shadowOffset: { width: 0, height: 6 },
+                        shadowOpacity: 0.25,
+                        shadowRadius: 12,
+                        elevation: 6,
                     }}
                 >
                     <Image
@@ -93,18 +95,18 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                         <Text style={{
                             fontSize: typography.fontSize.lg,
                             fontWeight: typography.fontWeight.bold,
-                            color: theme.text,
+                            color: theme.featuredCardTitle,
                         }}>
                             {ACCOUNT_PROFILE.fullName}
                         </Text>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
-                            color: theme.textSecondary,
+                            color: theme.featuredCardSubtitle,
                         }}>
                             {ACCOUNT_PROFILE.phone}
                         </Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={20} color={theme.textLight} />
+                    <Ionicons name="chevron-forward" size={20} color={theme.featuredCardChevron} />
                 </TouchableOpacity>
 
 
@@ -124,14 +126,16 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                             {section.title}
                         </Text>
                         <View style={{
-                            backgroundColor: theme.card,
-                            borderRadius: borderRadius.xl,
+                            backgroundColor: theme.featuredCardBg,
+                            borderRadius: borderRadius['2xl'],
                             overflow: 'hidden',
-                            shadowColor: theme.shadow,
-                            shadowOffset: { width: 0, height: 2 },
-                            shadowOpacity: 0.1,
-                            shadowRadius: 8,
-                            elevation: 2,
+                            borderWidth: 1.5,
+                            borderColor: theme.featuredCardBorder,
+                            shadowColor: theme.featuredCardShadow,
+                            shadowOffset: { width: 0, height: 6 },
+                            shadowOpacity: 0.25,
+                            shadowRadius: 12,
+                            elevation: 6,
                         }}>
                             {section.items.map((item, itemIndex) => (
                                 <TouchableOpacity
@@ -144,19 +148,19 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                                         padding: spacing.base,
                                         paddingHorizontal: spacing.lg,
                                         borderBottomWidth: itemIndex < section.items.length - 1 ? 1 : 0,
-                                        borderBottomColor: theme.divider,
+                                        borderBottomColor: theme.featuredCardBorder,
                                     }}
                                 >
-                                    <Ionicons name={item.icon as any} size={20} color={theme.textSecondary} />
+                                    <Ionicons name={item.icon as any} size={20} color={theme.featuredCardSubtitle} />
                                     <Text style={{
                                         flex: 1,
                                         fontSize: typography.fontSize.base,
                                         fontWeight: typography.fontWeight.medium,
-                                        color: theme.text,
+                                        color: theme.featuredCardTitle,
                                     }}>
                                         {item.label}
                                     </Text>
-                                    <Ionicons name="chevron-forward" size={16} color={theme.textLight} />
+                                    <Ionicons name="chevron-forward" size={16} color={theme.featuredCardChevron} />
                                 </TouchableOpacity>
                             ))}
                         </View>

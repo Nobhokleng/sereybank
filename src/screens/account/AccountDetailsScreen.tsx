@@ -40,13 +40,13 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
             alignItems: 'center',
             paddingVertical: spacing.base,
             borderBottomWidth: 1,
-            borderBottomColor: theme.divider,
+            borderBottomColor: theme.featuredCardBorder,
         }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                {icon && <Ionicons name={icon as any} size={20} color={theme.textSecondary} />}
+                {icon && <Ionicons name={icon as any} size={20} color={theme.featuredCardSubtitle} />}
                 <Text style={{
                     fontSize: typography.fontSize.sm,
-                    color: theme.textSecondary,
+                    color: theme.featuredCardSubtitle,
                 }}>
                     {label}
                 </Text>
@@ -54,7 +54,7 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
             <Text style={{
                 fontSize: typography.fontSize.base,
                 fontWeight: typography.fontWeight.semibold,
-                color: theme.text,
+                color: theme.featuredCardTitle,
                 textAlign: 'right',
                 flex: 1,
                 marginLeft: spacing.md,
@@ -111,20 +111,22 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
 
                 {/* Account Information Card */}
                 <View style={{
-                    backgroundColor: theme.card,
-                    borderRadius: borderRadius.xl,
+                    backgroundColor: theme.featuredCardBg,
+                    borderRadius: borderRadius['2xl'],
                     padding: spacing.base,
                     marginBottom: spacing.lg,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
+                    borderWidth: 1.5,
+                    borderColor: theme.featuredCardBorder,
+                    shadowColor: theme.featuredCardShadow,
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 12,
+                    elevation: 6,
                 }}>
                     <Text style={{
                         fontSize: typography.fontSize.lg,
                         fontWeight: typography.fontWeight.bold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.base,
                         paddingHorizontal: spacing.sm,
                     }}>
@@ -144,20 +146,22 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
 
                 {/* Balance Details Card */}
                 <View style={{
-                    backgroundColor: theme.card,
-                    borderRadius: borderRadius.xl,
+                    backgroundColor: theme.featuredCardBg,
+                    borderRadius: borderRadius['2xl'],
                     padding: spacing.base,
                     marginBottom: spacing.lg,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
+                    borderWidth: 1.5,
+                    borderColor: theme.featuredCardBorder,
+                    shadowColor: theme.featuredCardShadow,
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 12,
+                    elevation: 6,
                 }}>
                     <Text style={{
                         fontSize: typography.fontSize.lg,
                         fontWeight: typography.fontWeight.bold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.base,
                         paddingHorizontal: spacing.sm,
                     }}>
@@ -173,14 +177,16 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
 
                 {/* Recent Transactions */}
                 <View style={{
-                    backgroundColor: theme.card,
-                    borderRadius: borderRadius.xl,
+                    backgroundColor: theme.featuredCardBg,
+                    borderRadius: borderRadius['2xl'],
                     padding: spacing.base,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
+                    borderWidth: 1.5,
+                    borderColor: theme.featuredCardBorder,
+                    shadowColor: theme.featuredCardShadow,
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 12,
+                    elevation: 6,
                 }}>
                     <View style={{
                         flexDirection: 'row',
@@ -192,13 +198,13 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                         <Text style={{
                             fontSize: typography.fontSize.lg,
                             fontWeight: typography.fontWeight.bold,
-                            color: theme.text,
+                            color: theme.featuredCardTitle,
                         }}>
                             Recent Transactions
                         </Text>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
-                            color: theme.primary,
+                            color: theme.featuredCardSubtitle,
                             fontWeight: typography.fontWeight.semibold,
                         }}>
                             View All
@@ -222,14 +228,14 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                                 <Text style={{
                                     fontSize: typography.fontSize.base,
                                     fontWeight: typography.fontWeight.semibold,
-                                    color: theme.text,
+                                    color: theme.featuredCardTitle,
                                     marginBottom: 2,
                                 }}>
                                     {txn.description}
                                 </Text>
                                 <Text style={{
                                     fontSize: typography.fontSize.sm,
-                                    color: theme.textSecondary,
+                                    color: theme.featuredCardSubtitle,
                                 }}>
                                     {txn.date}
                                 </Text>
@@ -237,7 +243,7 @@ export const AccountDetailsScreen = ({ onBack }: AccountDetailsScreenProps) => {
                             <Text style={{
                                 fontSize: typography.fontSize.base,
                                 fontWeight: typography.fontWeight.bold,
-                                color: txn.type === 'credit' ? theme.success : theme.text,
+                                color: txn.type === 'credit' ? theme.success : theme.featuredCardTitle,
                             }}>
                                 {txn.type === 'credit' ? '+' : ''}{txn.amount > 0 ? txn.amount.toFixed(2) : txn.amount.toFixed(2).replace('-', '-$')}
                             </Text>

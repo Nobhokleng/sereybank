@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text } from 'react-native';
+import { Header, Input, Button, FeaturedCard } from '../../../components';
 import { useTheme } from '../../../theme';
-import { Header, Input, Button } from '../../../components';
 import { typography } from '../../../theme/typography';
 import { spacing, borderRadius } from '../../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
@@ -69,19 +69,11 @@ export const CreateCredentialsScreen = ({ onContinue, onBack }: CreateCredential
 
                 {/* Password Requirements */}
                 {password.length > 0 && (
-                    <View style={{
-                        backgroundColor: theme.cardAlt,
-                        borderRadius: borderRadius.md,
-                        padding: spacing.md,
-                        marginTop: -spacing.sm,
-                        marginBottom: spacing.base,
-                        borderWidth: 1,
-                        borderColor: theme.border,
-                    }}>
+                    <FeaturedCard style={{ borderRadius: borderRadius.md, padding: spacing.md, marginTop: -spacing.sm, marginBottom: spacing.base }}>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
                             fontWeight: typography.fontWeight.semibold,
-                            color: theme.textSecondary,
+                            color: theme.featuredCardSubtitle,
                             marginBottom: spacing.sm,
                         }}>
                             Password Requirements:
@@ -90,7 +82,7 @@ export const CreateCredentialsScreen = ({ onContinue, onBack }: CreateCredential
                         <PasswordRequirement met={hasUpperCase} text="One uppercase letter (A-Z)" theme={theme} />
                         <PasswordRequirement met={hasLowerCase} text="One lowercase letter (a-z)" theme={theme} />
                         <PasswordRequirement met={hasNumber} text="One number (0-9)" theme={theme} />
-                    </View>
+                    </FeaturedCard>
                 )}
 
                 <Input
@@ -123,7 +115,7 @@ const PasswordRequirement = ({ met, text, theme }: { met: boolean; text: string;
         />
         <Text style={{
             fontSize: typography.fontSize.sm,
-            color: met ? theme.success : theme.textSecondary,
+            color: met ? theme.success : theme.featuredCardSubtitle,
             marginLeft: spacing.xs,
         }}>
             {text}

@@ -218,15 +218,17 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                     <TouchableOpacity
                         key={txn.id}
                         style={{
-                            backgroundColor: theme.card,
+                            backgroundColor: theme.featuredCardBg,
                             borderRadius: borderRadius.lg,
                             padding: spacing.base,
                             marginBottom: spacing.sm,
-                            shadowColor: theme.shadow,
-                            shadowOffset: { width: 0, height: 1 },
-                            shadowOpacity: 0.1,
-                            shadowRadius: 4,
-                            elevation: 2,
+                            borderWidth: 1.5,
+                            borderColor: theme.featuredCardBorder,
+                            shadowColor: theme.featuredCardShadow,
+                            shadowOffset: { width: 0, height: 6 },
+                            shadowOpacity: 0.25,
+                            shadowRadius: 12,
+                            elevation: 6,
                         }}
                     >
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -235,14 +237,14 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                                 width: 44,
                                 height: 44,
                                 borderRadius: borderRadius.md,
-                                backgroundColor: txn.type === 'credit' ? theme.successLight : theme.cardAlt,
+                                backgroundColor: txn.type === 'credit' ? theme.successLight : theme.featuredCardIconBg,
                                 alignItems: 'center',
                                 justifyContent: 'center',
                             }}>
                                 <Ionicons
                                     name={getCategoryIcon(txn.category)}
                                     size={24}
-                                    color={txn.type === 'credit' ? theme.success : theme.textSecondary}
+                                    color={txn.type === 'credit' ? theme.success : theme.featuredCardIconColor}
                                 />
                             </View>
 
@@ -251,7 +253,7 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                                 <Text style={{
                                     fontSize: typography.fontSize.base,
                                     fontWeight: typography.fontWeight.semibold,
-                                    color: theme.text,
+                                    color: theme.featuredCardTitle,
                                     marginBottom: 2,
                                 }}>
                                     {txn.description}
@@ -259,19 +261,19 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                                 <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
                                     <Text style={{
                                         fontSize: typography.fontSize.sm,
-                                        color: theme.textSecondary,
+                                        color: theme.featuredCardSubtitle,
                                     }}>
                                         {txn.date}
                                     </Text>
                                     <Text style={{
                                         fontSize: typography.fontSize.xs,
-                                        color: theme.textLight,
+                                        color: theme.featuredCardSubtitle,
                                     }}>
                                         •
                                     </Text>
                                     <Text style={{
                                         fontSize: typography.fontSize.xs,
-                                        color: theme.textLight,
+                                        color: theme.featuredCardSubtitle,
                                     }}>
                                         {txn.id}
                                     </Text>
@@ -283,14 +285,14 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                                 <Text style={{
                                     fontSize: typography.fontSize.lg,
                                     fontWeight: typography.fontWeight.bold,
-                                    color: txn.type === 'credit' ? theme.success : theme.text,
+                                    color: txn.type === 'credit' ? theme.success : theme.featuredCardTitle,
                                     marginBottom: 2,
                                 }}>
                                     {txn.type === 'credit' ? '+' : '-'}${Math.abs(txn.amount).toFixed(2)}
                                 </Text>
                                 <Text style={{
                                     fontSize: typography.fontSize.xs,
-                                    color: theme.textSecondary,
+                                    color: theme.featuredCardSubtitle,
                                 }}>
                                     Bal: ${txn.runningBalance.toFixed(2)}
                                 </Text>

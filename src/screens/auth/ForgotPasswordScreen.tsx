@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { Header, Input, Button, OTPInput, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Input, Button, OTPInput } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -237,16 +237,11 @@ export const ForgotPasswordScreen = ({ onBack, onSuccess }: ForgotPasswordScreen
             />
 
             {/* Password Requirements */}
-            <View style={{
-                backgroundColor: theme.cardAlt,
-                borderRadius: borderRadius.md,
-                padding: spacing.md,
-                marginTop: spacing.md,
-            }}>
+            <FeaturedCard style={{ borderRadius: borderRadius.md, padding: spacing.md, marginTop: spacing.md }}>
                 <Text style={{
                     fontSize: typography.fontSize.xs,
                     fontWeight: typography.fontWeight.semibold,
-                    color: theme.textSecondary,
+                    color: theme.featuredCardSubtitle,
                     marginBottom: spacing.xs,
                 }}>
                     Password Requirements:
@@ -258,7 +253,7 @@ export const ForgotPasswordScreen = ({ onBack, onSuccess }: ForgotPasswordScreen
                             size={16}
                             color={newPassword.length >= 8 ? theme.success : theme.textLight}
                         />
-                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.textSecondary }}>
+                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.featuredCardSubtitle }}>
                             At least 8 characters
                         </Text>
                     </View>
@@ -268,7 +263,7 @@ export const ForgotPasswordScreen = ({ onBack, onSuccess }: ForgotPasswordScreen
                             size={16}
                             color={/[A-Z]/.test(newPassword) ? theme.success : theme.textLight}
                         />
-                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.textSecondary }}>
+                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.featuredCardSubtitle }}>
                             One uppercase letter
                         </Text>
                     </View>
@@ -278,7 +273,7 @@ export const ForgotPasswordScreen = ({ onBack, onSuccess }: ForgotPasswordScreen
                             size={16}
                             color={/[a-z]/.test(newPassword) ? theme.success : theme.textLight}
                         />
-                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.textSecondary }}>
+                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.featuredCardSubtitle }}>
                             One lowercase letter
                         </Text>
                     </View>
@@ -288,7 +283,7 @@ export const ForgotPasswordScreen = ({ onBack, onSuccess }: ForgotPasswordScreen
                             size={16}
                             color={/[0-9]/.test(newPassword) ? theme.success : theme.textLight}
                         />
-                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.textSecondary }}>
+                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.featuredCardSubtitle }}>
                             One number
                         </Text>
                     </View>
@@ -298,12 +293,12 @@ export const ForgotPasswordScreen = ({ onBack, onSuccess }: ForgotPasswordScreen
                             size={16}
                             color={/[!@#$%^&*]/.test(newPassword) ? theme.success : theme.textLight}
                         />
-                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.textSecondary }}>
+                        <Text style={{ fontSize: typography.fontSize.xs, color: theme.featuredCardSubtitle }}>
                             One special character (!@#$%^&*)
                         </Text>
                     </View>
                 </View>
-            </View>
+            </FeaturedCard>
 
             <View style={{ marginTop: spacing.xl }}>
                 <Button

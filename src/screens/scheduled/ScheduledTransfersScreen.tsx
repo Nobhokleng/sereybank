@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { Header, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { ScheduledTransfer, ScheduledTransferStorage } from '../../utils/scheduledTransferStorage';
@@ -210,18 +210,12 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                     </View>
                 ) : (
                     filteredTransfers.map((transfer) => (
-                        <View
+                        <FeaturedCard
                             key={transfer.id}
                             style={{
-                                backgroundColor: theme.card,
-                                borderRadius: borderRadius.lg,
+                                borderRadius: borderRadius.xl,
                                 padding: spacing.base,
                                 marginBottom: spacing.md,
-                                shadowColor: theme.shadow,
-                                shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.1,
-                                shadowRadius: 4,
-                                elevation: 2,
                                 borderLeftWidth: 4,
                                 borderLeftColor: transfer.status === 'active' ? theme.primary :
                                                  transfer.status === 'paused' ? theme.warning :
@@ -234,7 +228,7 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                     width: 44,
                                     height: 44,
                                     borderRadius: borderRadius.md,
-                                    backgroundColor: theme.primaryFaded,
+                                    backgroundColor: theme.featuredCardIconBg,
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     marginRight: spacing.md,
@@ -242,7 +236,7 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                     <Ionicons
                                         name={getTransferTypeIcon(transfer.transferType) as any}
                                         size={24}
-                                        color={theme.primary}
+                                        color={theme.featuredCardIconColor}
                                     />
                                 </View>
 
@@ -250,21 +244,21 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                     <Text style={{
                                         fontSize: typography.fontSize.base,
                                         fontWeight: typography.fontWeight.bold,
-                                        color: theme.text,
+                                        color: theme.featuredCardTitle,
                                         marginBottom: 2,
                                     }}>
                                         {transfer.toAccountName}
                                     </Text>
                                     <Text style={{
                                         fontSize: typography.fontSize.sm,
-                                        color: theme.textSecondary,
+                                        color: theme.featuredCardSubtitle,
                                     }}>
                                         {transfer.toAccount}
                                     </Text>
                                     {transfer.note && (
                                         <Text style={{
                                             fontSize: typography.fontSize.sm,
-                                            color: theme.textLight,
+                                            color: theme.featuredCardSubtitle,
                                             marginTop: 2,
                                         }}>
                                             {transfer.note}
@@ -276,13 +270,13 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                     <Text style={{
                                         fontSize: typography.fontSize.lg,
                                         fontWeight: typography.fontWeight.bold,
-                                        color: theme.text,
+                                        color: theme.featuredCardTitle,
                                         marginBottom: 2,
                                     }}>
                                         ${transfer.amount.toFixed(2)}
                                     </Text>
                                     <View style={{
-                                        backgroundColor: theme.tagBg,
+                                        backgroundColor: theme.featuredCardTagBg,
                                         paddingHorizontal: spacing.sm,
                                         paddingVertical: 2,
                                         borderRadius: borderRadius.sm,
@@ -290,7 +284,7 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                         <Text style={{
                                             fontSize: typography.fontSize.xs,
                                             fontWeight: typography.fontWeight.semibold,
-                                            color: theme.tagText,
+                                            color: theme.featuredCardTagText,
                                         }}>
                                             {getFrequencyLabel(transfer.frequency)}
                                         </Text>
@@ -300,21 +294,21 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
 
                             {/* Details */}
                             <View style={{
-                                backgroundColor: theme.cardAlt,
+                                backgroundColor: theme.featuredCardIconBg,
                                 borderRadius: borderRadius.md,
                                 padding: spacing.md,
                                 marginBottom: spacing.md,
                             }}>
                                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: spacing.xs }}>
-                                    <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>
+                                    <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle }}>
                                         From:
                                     </Text>
-                                    <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
+                                    <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.featuredCardTitle }}>
                                         {transfer.fromAccountName}
                                     </Text>
                                 </View>
                                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: spacing.xs }}>
-                                    <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>
+                                    <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle }}>
                                         Next Payment:
                                     </Text>
                                     <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.primary }}>
@@ -323,10 +317,10 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                 </View>
                                 {transfer.lastExecutionDate && (
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                                        <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>
+                                        <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle }}>
                                             Last Payment:
                                         </Text>
-                                        <Text style={{ fontSize: typography.fontSize.sm, color: theme.textLight }}>
+                                        <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle }}>
                                             {formatDate(transfer.lastExecutionDate)}
                                         </Text>
                                     </View>
@@ -343,11 +337,11 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                             flexDirection: 'row',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            backgroundColor: theme.cardAlt,
+                                            backgroundColor: theme.featuredCardIconBg,
                                             borderRadius: borderRadius.md,
                                             paddingVertical: spacing.sm,
                                             borderWidth: 1,
-                                            borderColor: theme.border,
+                                            borderColor: theme.featuredCardBorder,
                                         }}
                                     >
                                         <Ionicons name="pause-outline" size={16} color={theme.warning} style={{ marginRight: spacing.xs }} />
@@ -368,11 +362,11 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                             flexDirection: 'row',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            backgroundColor: theme.cardAlt,
+                                            backgroundColor: theme.featuredCardIconBg,
                                             borderRadius: borderRadius.md,
                                             paddingVertical: spacing.sm,
                                             borderWidth: 1,
-                                            borderColor: theme.border,
+                                            borderColor: theme.featuredCardBorder,
                                         }}
                                     >
                                         <Ionicons name="play-outline" size={16} color={theme.success} style={{ marginRight: spacing.xs }} />
@@ -393,11 +387,11 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                             flexDirection: 'row',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            backgroundColor: theme.cardAlt,
+                                            backgroundColor: theme.featuredCardIconBg,
                                             borderRadius: borderRadius.md,
                                             paddingVertical: spacing.sm,
                                             borderWidth: 1,
-                                            borderColor: theme.border,
+                                            borderColor: theme.featuredCardBorder,
                                         }}
                                     >
                                         <Ionicons name="close-circle-outline" size={16} color={theme.error} style={{ marginRight: spacing.xs }} />
@@ -411,7 +405,7 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                     </TouchableOpacity>
                                 )}
                             </View>
-                        </View>
+                        </FeaturedCard>
                     ))
                 )}
             </ScrollView>

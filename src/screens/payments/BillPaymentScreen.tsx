@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { Header, Input, Button, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 
 interface BillPaymentScreenProps {
@@ -57,14 +57,14 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
                                         padding: spacing.md,
                                         borderRadius: borderRadius.md,
                                         borderWidth: 2,
-                                        borderColor: isActive ? theme.primary : theme.border,
-                                        backgroundColor: isActive ? theme.primaryFaded : theme.card,
+                                        borderColor: isActive ? theme.primary : theme.featuredCardBorder,
+                                        backgroundColor: isActive ? theme.primaryFaded : theme.featuredCardBg,
                                     }}
                                 >
                                     <Text style={{
                                         fontSize: typography.fontSize.sm,
                                         fontWeight: typography.fontWeight.semibold,
-                                        color: isActive ? theme.primary : theme.text,
+                                        color: isActive ? theme.primary : theme.featuredCardTitle,
                                         textAlign: 'center',
                                     }}>
                                         {p}
@@ -86,17 +86,10 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
 
                 {/* Bill Details (shown when reference is entered) */}
                 {showBillDetails && (
-                    <View style={{
-                        backgroundColor: theme.cardAlt,
-                        borderRadius: borderRadius.md,
-                        padding: spacing.base,
-                        marginBottom: spacing.lg,
-                        borderWidth: 1,
-                        borderColor: theme.border,
-                    }}>
+                    <FeaturedCard style={{ borderRadius: borderRadius.md, padding: spacing.base, marginBottom: spacing.lg }}>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
-                            color: theme.textSecondary,
+                            color: theme.featuredCardSubtitle,
                             marginBottom: 4,
                         }}>
                             Outstanding
@@ -104,18 +97,18 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
                         <Text style={{
                             fontSize: typography.fontSize['4xl'],
                             fontWeight: typography.fontWeight.extrabold,
-                            color: theme.text,
+                            color: theme.featuredCardTitle,
                             marginBottom: 4,
                         }}>
                             ${outstandingAmount.toFixed(2)}
                         </Text>
                         <Text style={{
                             fontSize: typography.fontSize.sm,
-                            color: theme.textSecondary,
+                            color: theme.featuredCardSubtitle,
                         }}>
                             Due: {dueDate}
                         </Text>
-                    </View>
+                    </FeaturedCard>
                 )}
 
                 {/* Amount Input */}

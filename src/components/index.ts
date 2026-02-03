@@ -1,4 +1,5 @@
 export { Button, SecondaryButton } from './Button';
+export { FeaturedCard } from './FeaturedCard';
 export { Input } from './Input';
 export { OTPInput } from './OTPInput';
 export { PINPad } from './PINPad';

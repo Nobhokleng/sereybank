@@ -48,7 +48,7 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
             <Text style={{
                 fontSize: typography.fontSize.sm,
                 fontWeight: typography.fontWeight.semibold,
-                color: theme.textSecondary,
+                color: theme.featuredCardSubtitle,
                 marginBottom: 6,
             }}>
                 {label}
@@ -56,12 +56,12 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
             <View style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                backgroundColor: theme.cardAlt,
+                backgroundColor: theme.inputBg,
                 borderRadius: borderRadius.md,
                 paddingHorizontal: spacing.md,
                 paddingVertical: spacing.md,
                 borderWidth: 1.5,
-                borderColor: theme.border,
+                borderColor: theme.inputBorder,
             }}>
                 <Ionicons name={icon as any} size={20} color={theme.textSecondary} style={{ marginRight: spacing.sm }} />
                 <Text style={{
@@ -71,16 +71,12 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                 }}>
                     {value}
                 </Text>
-                <View style={{
-                    backgroundColor: theme.tagBg,
-                    paddingHorizontal: spacing.sm,
-                    paddingVertical: 4,
-                    borderRadius: borderRadius.sm,
-                }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                    <Ionicons name="shield-checkmark" size={14} color={theme.success} />
                     <Text style={{
                         fontSize: typography.fontSize.xs,
                         fontWeight: typography.fontWeight.semibold,
-                        color: theme.tagText,
+                        color: theme.success,
                     }}>
                         Verified
                     </Text>
@@ -156,20 +152,22 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
 
                 {/* Personal Information (Read-Only) */}
                 <View style={{
-                    backgroundColor: theme.card,
-                    borderRadius: borderRadius.xl,
+                    backgroundColor: theme.featuredCardBg,
+                    borderRadius: borderRadius['2xl'],
                     padding: spacing.base,
                     marginBottom: spacing.lg,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
+                    borderWidth: 1.5,
+                    borderColor: theme.featuredCardBorder,
+                    shadowColor: theme.featuredCardShadow,
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 12,
+                    elevation: 6,
                 }}>
                     <Text style={{
                         fontSize: typography.fontSize.lg,
                         fontWeight: typography.fontWeight.bold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.base,
                     }}>
                         Personal Information
@@ -182,20 +180,22 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
 
                 {/* Contact Information (Editable) */}
                 <View style={{
-                    backgroundColor: theme.card,
-                    borderRadius: borderRadius.xl,
+                    backgroundColor: theme.featuredCardBg,
+                    borderRadius: borderRadius['2xl'],
                     padding: spacing.base,
                     marginBottom: spacing.lg,
-                    shadowColor: theme.shadow,
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.1,
-                    shadowRadius: 8,
-                    elevation: 2,
+                    borderWidth: 1.5,
+                    borderColor: theme.featuredCardBorder,
+                    shadowColor: theme.featuredCardShadow,
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 12,
+                    elevation: 6,
                 }}>
                     <Text style={{
                         fontSize: typography.fontSize.lg,
                         fontWeight: typography.fontWeight.bold,
-                        color: theme.text,
+                        color: theme.featuredCardTitle,
                         marginBottom: spacing.base,
                     }}>
                         Contact Information

@@ -204,10 +204,17 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
                                 <View
                                     key={notification.id}
                                     style={{
-                                        backgroundColor: 'rgba(255,255,255,0.05)',
-                                        borderRadius: borderRadius.lg,
-                                        padding: spacing.md,
+                                        backgroundColor: theme.featuredCardBg,
+                                        borderRadius: borderRadius.xl,
+                                        padding: spacing.lg,
                                         marginBottom: spacing.sm,
+                                        borderWidth: 1.5,
+                                        borderColor: theme.featuredCardBorder,
+                                        shadowColor: theme.featuredCardShadow,
+                                        shadowOffset: { width: 0, height: 6 },
+                                        shadowOpacity: 0.25,
+                                        shadowRadius: 12,
+                                        elevation: 6,
                                     }}
                                 >
                                     <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
@@ -234,21 +241,21 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
                                                     flex: 1,
                                                     fontSize: typography.fontSize.base,
                                                     fontWeight: typography.fontWeight.bold,
-                                                    color: theme.text,
+                                                    color: theme.featuredCardTitle,
                                                     marginRight: spacing.sm,
                                                 }}>
                                                     {notification.title}
                                                 </Text>
                                                 <Text style={{
                                                     fontSize: typography.fontSize.xs,
-                                                    color: theme.textLight,
+                                                    color: theme.featuredCardSubtitle,
                                                 }}>
                                                     {formatTimeOnly(notification.timestamp)}
                                                 </Text>
                                             </View>
                                             <Text style={{
                                                 fontSize: typography.fontSize.sm,
-                                                color: theme.textSecondary,
+                                                color: theme.featuredCardSubtitle,
                                                 lineHeight: 18,
                                             }}>
                                                 {notification.message}

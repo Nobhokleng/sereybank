@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { Header, Input, Button, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Beneficiary, BeneficiaryStorage } from '../../utils/beneficiaryStorage';
@@ -154,13 +154,7 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
 
                 {/* Bank Picker */}
                 {showBankPicker && (
-                    <View style={{
-                        backgroundColor: theme.card,
-                        borderRadius: borderRadius.md,
-                        marginBottom: spacing.base,
-                        borderWidth: 1,
-                        borderColor: theme.border,
-                    }}>
+                    <FeaturedCard style={{ borderRadius: borderRadius.md, padding: 0, marginBottom: spacing.base }}>
                         {CAMBODIAN_BANKS.map((bank, index) => (
                             <TouchableOpacity
                                 key={bank.code}
@@ -171,20 +165,20 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                                 style={{
                                     padding: spacing.md,
                                     borderBottomWidth: index < CAMBODIAN_BANKS.length - 1 ? 1 : 0,
-                                    borderBottomColor: theme.divider,
+                                    borderBottomColor: theme.featuredCardBorder,
                                     backgroundColor: selectedBank?.code === bank.code ? theme.primaryFaded : 'transparent',
                                 }}
                             >
                                 <Text style={{
                                     fontSize: typography.fontSize.base,
-                                    color: selectedBank?.code === bank.code ? theme.primary : theme.text,
+                                    color: selectedBank?.code === bank.code ? theme.primary : theme.featuredCardTitle,
                                     fontWeight: selectedBank?.code === bank.code ? typography.fontWeight.semibold : typography.fontWeight.regular,
                                 }}>
                                     {bank.name}
                                 </Text>
                             </TouchableOpacity>
                         ))}
-                    </View>
+                    </FeaturedCard>
                 )}
 
                 {/* Account Number */}
@@ -238,24 +232,25 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                 />
 
                 {/* Info Box */}
-                <View style={{
-                    backgroundColor: theme.primaryFaded,
-                    borderRadius: borderRadius.md,
-                    padding: spacing.md,
-                    marginTop: spacing.md,
-                    flexDirection: 'row',
-                    gap: spacing.sm,
-                }}>
-                    <Ionicons name="information-circle" size={20} color={theme.primary} style={{ marginTop: 2 }} />
+                <FeaturedCard
+                    style={{
+                        borderRadius: borderRadius.md,
+                        padding: spacing.md,
+                        marginTop: spacing.md,
+                        flexDirection: 'row',
+                        gap: spacing.sm,
+                    }}
+                >
+                    <Ionicons name="information-circle" size={20} color={theme.featuredCardIconColor} style={{ marginTop: 2 }} />
                     <Text style={{
                         flex: 1,
                         fontSize: typography.fontSize.sm,
-                        color: theme.text,
+                        color: theme.featuredCardSubtitle,
                         lineHeight: 20,
                     }}>
                         Saved beneficiaries make transfers faster. You can quickly select them without entering account details every time.
                     </Text>
-                </View>
+                </FeaturedCard>
 
                 {/* Save Button */}
                 <View style={{ marginTop: spacing.xl }}>

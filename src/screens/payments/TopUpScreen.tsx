@@ -50,14 +50,14 @@ export const TopUpScreen = ({ onBack, onContinue }: TopUpScreenProps) => {
                                 paddingVertical: spacing.md,
                                 borderRadius: borderRadius.md,
                                 borderWidth: 2,
-                                borderColor: amount === val ? theme.primary : theme.border,
-                                backgroundColor: amount === val ? theme.primaryFaded : theme.card,
+                                borderColor: amount === val ? theme.primary : theme.featuredCardBorder,
+                                backgroundColor: amount === val ? theme.primaryFaded : theme.featuredCardBg,
                                 alignItems: 'center',
                             }}
                         >
                             <Text style={{
                                 fontWeight: typography.fontWeight.bold,
-                                color: amount === val ? theme.primary : theme.text,
+                                color: amount === val ? theme.primary : theme.featuredCardTitle,
                                 fontSize: typography.fontSize.lg,
                             }}>
                                 ${val}

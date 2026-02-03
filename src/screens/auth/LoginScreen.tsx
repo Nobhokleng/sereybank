@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, Text } from 'react-native';
+import { PINPad, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { PINPad } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
 interface LoginScreenProps {
@@ -27,7 +27,7 @@ export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
     }, [pin, pinLength]);
 
     return (
-        <View style={{ flex: 1, backgroundColor: theme.card }}>
+        <View style={{ flex: 1, backgroundColor: theme.bg }}>
             {/* Header */}
             <LinearGradient
                 colors={[theme.headerGradientStart, theme.headerGradientEnd]}
@@ -74,7 +74,9 @@ export const LoginScreen = ({ onLogin, onForgotPIN }: LoginScreenProps) => {
 
             {/* PIN Pad */}
             <View style={{ flex: 1, padding: spacing['2xl'], justifyContent: 'center' }}>
-                <PINPad value={pin} onChange={setPin} pinLength={pinLength} />
+                <FeaturedCard>
+                    <PINPad value={pin} onChange={setPin} pinLength={pinLength} />
+                </FeaturedCard>
             </View>
 
             {/* Footer */}

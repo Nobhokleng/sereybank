@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { Header, Input, Button, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
-import { Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { ACCOUNT_INFO } from '../../utils/accountConfig';
@@ -116,43 +116,37 @@ export const QRPaymentDetailsScreen = ({
                     }}>
                         Pay From
                     </Text>
-                    <View style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        padding: spacing.base,
-                        borderRadius: borderRadius.md,
-                        backgroundColor: theme.cardAlt,
-                        borderWidth: 1.5,
-                        borderColor: theme.border,
-                    }}>
-                        <View style={{
-                            width: 36,
-                            height: 36,
-                            borderRadius: borderRadius.md,
-                            backgroundColor: theme.primaryFaded,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            marginRight: spacing.md,
-                        }}>
-                            <Ionicons name="wallet" size={20} color={theme.primary} />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                            <Text style={{
-                                fontSize: typography.fontSize.base,
-                                fontWeight: typography.fontWeight.semibold,
-                                color: theme.text,
+                    <FeaturedCard style={{ borderRadius: borderRadius.md, padding: spacing.base }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                            <View style={{
+                                width: 36,
+                                height: 36,
+                                borderRadius: borderRadius.md,
+                                backgroundColor: theme.featuredCardIconBg,
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                marginRight: spacing.md,
                             }}>
-                                {ACCOUNT_INFO.displayCompact}
-                            </Text>
-                            <Text style={{
-                                fontSize: typography.fontSize.sm,
-                                color: theme.textSecondary,
-                            }}>
-                                $8,458.50
-                            </Text>
+                                <Ionicons name="wallet" size={20} color={theme.featuredCardIconColor} />
+                            </View>
+                            <View style={{ flex: 1 }}>
+                                <Text style={{
+                                    fontSize: typography.fontSize.base,
+                                    fontWeight: typography.fontWeight.semibold,
+                                    color: theme.featuredCardTitle,
+                                }}>
+                                    {ACCOUNT_INFO.displayCompact}
+                                </Text>
+                                <Text style={{
+                                    fontSize: typography.fontSize.sm,
+                                    color: theme.featuredCardSubtitle,
+                                }}>
+                                    $8,458.50
+                                </Text>
+                            </View>
+                            <Ionicons name="checkmark-circle" size={24} color={theme.primary} />
                         </View>
-                        <Ionicons name="checkmark-circle" size={24} color={theme.primary} />
-                    </View>
+                    </FeaturedCard>
                 </View>
 
                 {/* Pay Button */}
