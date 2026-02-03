@@ -20,7 +20,7 @@ interface DashboardScreenProps {
     onNotifications?: () => void;
 }
 
-export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCard, onViewAccount, onViewTransactions, onShowQR, onViewProfile, onNotifications }: DashboardScreenProps) => {
+export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCard, onViewAccount, onShowQR, onViewProfile, onNotifications }: DashboardScreenProps) => {
     const { theme } = useTheme();
     const [balanceVisible, setBalanceVisible] = useState(true);
 
@@ -85,40 +85,35 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
     ];
 
     const services = [
-        { label: 'Mini Apps', icon: 'apps', gradient: ['#2A5575', '#1E4A66'] },
-        { label: 'Gift Zone', icon: 'gift', gradient: ['#3A6585', '#2A5575'] },
-        { label: 'Government', icon: 'shield-checkmark', gradient: ['#2E5A7A', '#235270'] },
-        { label: 'Utilities', icon: 'water', gradient: ['#326080', '#27536F'] },
-        { label: 'Insurance', icon: 'umbrella', gradient: ['#2B5878', '#204B68'] },
+        { label: 'Mini Apps', image: require('../../../assets/services/tile_miniapps.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Gift Zone', image: require('../../../assets/services/tile_giftzone.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Government', image: require('../../../assets/services/tile_government.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Utilities', image: require('../../../assets/services/tile_utilities.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Insurance', image: require('../../../assets/services/tile_insurance.png'), gradient: ['#1A2C38', '#0F1C24'] },
     ];
 
     const promotions = [
         {
             title: 'Summer Cashback',
             subtitle: 'Get up to 20% cashback on all payments',
+            image: require('../../../assets/promotions/banner_cashback.png'),
             gradient: ['#3A6A8A', '#2A5575'],
             icon: 'cash-outline'
         },
         {
             title: 'Refer & Earn',
             subtitle: 'Invite friends and earn $10 for each referral',
+            image: require('../../../assets/promotions/banner_referral.png'),
             gradient: ['#2E5E7E', '#1E4A66'],
             icon: 'people-outline'
         },
         {
             title: 'Travel Deals',
             subtitle: 'Book flights and hotels with 15% discount',
+            image: require('../../../assets/promotions/banner_travel.png'),
             gradient: ['#356888', '#255573'],
             icon: 'airplane-outline'
         },
-    ];
-
-    const transactions = [
-        { title: 'KHQR Payment', subtitle: 'Brown Coffee', amount: -4.50, date: 'Today, 9:12 AM', icon: 'cafe', color: '#FFF' },
-        { title: 'Bakong Transfer', subtitle: 'To Dara Sok', amount: -150.00, date: 'Today, 8:30 AM', icon: 'arrow-forward', color: '#FFF' },
-        { title: 'Salary Received', subtitle: 'From ABC Co', amount: 1850.00, date: 'Yesterday', icon: 'cash', color: '#FFF' },
-        { title: 'EDC Electricity', subtitle: 'Bill Payment', amount: -42.30, date: 'Jan 28', icon: 'flash', color: '#FFF' },
-        { title: 'Cellcard Top-up', subtitle: 'Mobile Recharge', amount: -5.00, date: 'Jan 27', icon: 'phone-portrait', color: '#FFF' },
     ];
 
     return (
@@ -365,34 +360,56 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 key={index}
                                 activeOpacity={0.8}
                                 style={{
+                                    width: 120,
+                                    height: 120,
                                     shadowColor: '#000',
                                     shadowOffset: { width: 0, height: 4 },
-                                    shadowOpacity: 0.2,
+                                    shadowOpacity: 0.3,
                                     shadowRadius: 8,
-                                    elevation: 4,
+                                    elevation: 5,
                                 }}
                             >
-                                <LinearGradient
-                                    colors={service.gradient}
+                                <View
                                     style={{
-                                        width: 120,
-                                        height: 100,
+                                        flex: 1,
                                         borderRadius: borderRadius.xl,
-                                        padding: spacing.md,
-                                        justifyContent: 'space-between',
+                                        overflow: 'hidden',
+                                        backgroundColor: '#0F1C24', // Fallback color matches image bg
                                         borderWidth: 1,
-                                        borderColor: 'rgba(255,255,255,0.3)',
+                                        borderColor: 'rgba(255,255,255,0.1)',
                                     }}
                                 >
-                                    <Ionicons name={service.icon as any} size={32} color="#FFFFFF" />
-                                    <Text style={{
-                                        fontSize: typography.fontSize.sm,
-                                        fontWeight: typography.fontWeight.bold,
-                                        color: '#FFFFFF',
-                                    }}>
-                                        {service.label}
-                                    </Text>
-                                </LinearGradient>
+                                    <Image
+                                        source={service.image}
+                                        style={{ width: '100%', height: '100%' }}
+                                        resizeMode="cover"
+                                    />
+                                    {/* Gradient Overlay for Text Readability */}
+                                    <LinearGradient
+                                        colors={['transparent', 'rgba(19, 50, 79, 0.95)']}
+                                        style={{
+                                            position: 'absolute',
+                                            left: 0,
+                                            right: 0,
+                                            bottom: 0,
+                                            height: '50%',
+                                            justifyContent: 'flex-end',
+                                            padding: spacing.sm,
+                                        }}
+                                    >
+                                        <Text style={{
+                                            fontSize: typography.fontSize.sm,
+                                            fontWeight: typography.fontWeight.bold,
+                                            color: '#FFFFFF',
+                                            textAlign: 'center',
+                                            textShadowColor: 'rgba(0,0,0,0.5)',
+                                            textShadowOffset: { width: 0, height: 1 },
+                                            textShadowRadius: 2,
+                                        }}>
+                                            {service.label}
+                                        </Text>
+                                    </LinearGradient>
+                                </View>
                             </TouchableOpacity>
                         ))}
                     </ScrollView>
@@ -475,110 +492,28 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     elevation: 4,
                                 }}
                             >
-                                <LinearGradient
-                                    colors={promo.gradient}
-                                    start={{ x: 0, y: 0 }}
-                                    end={{ x: 1, y: 1 }}
+                                <View
                                     style={{
                                         width: 280,
-                                        height: 120,
+                                        height: 140,
                                         borderRadius: borderRadius.xl,
-                                        padding: spacing.lg,
-                                        justifyContent: 'space-between',
+                                        overflow: 'hidden',
+                                        backgroundColor: '#13324F', // Fallback
                                         borderWidth: 1,
-                                        borderColor: 'rgba(255,255,255,0.3)',
+                                        borderColor: 'rgba(255,255,255,0.15)',
                                     }}
                                 >
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                                        <View style={{ flex: 1 }}>
-                                            <Text style={{
-                                                fontSize: typography.fontSize.lg,
-                                                fontWeight: typography.fontWeight.bold,
-                                                color: '#FFFFFF',
-                                                marginBottom: spacing.xs,
-                                            }}>
-                                                {promo.title}
-                                            </Text>
-                                            <Text style={{
-                                                fontSize: typography.fontSize.sm,
-                                                color: 'rgba(255,255,255,0.95)',
-                                                lineHeight: 18,
-                                            }}>
-                                                {promo.subtitle}
-                                            </Text>
-                                        </View>
-                                        <View style={{
-                                            width: 48,
-                                            height: 48,
-                                            borderRadius: 24,
-                                            backgroundColor: 'rgba(255,255,255,0.25)',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                        }}>
-                                            <Ionicons name={promo.icon as any} size={24} color="#FFFFFF" />
-                                        </View>
-                                    </View>
-                                </LinearGradient>
+                                    <Image
+                                        source={promo.image}
+                                        style={{ width: '100%', height: '100%' }}
+                                        resizeMode="cover"
+                                    />
+                                </View>
                             </TouchableOpacity>
                         ))}
                     </ScrollView>
                 </View>
 
-                {/* Recent Transactions */}
-                <View style={{ padding: spacing.lg, paddingTop: 0 }}>
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.base }}>
-                        <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text }}>
-                            Recent Transactions
-                        </Text>
-                        <TouchableOpacity onPress={onViewTransactions}>
-                            <Text style={{ fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.primary }}>
-                                See All
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    {transactions.map((tx, index) => (
-                        <View key={index} style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingVertical: spacing.base,
-                            borderBottomWidth: index < transactions.length - 1 ? 1 : 0,
-                            borderBottomColor: theme.divider,
-                        }}>
-                            <View style={{
-                                width: 44,
-                                height: 44,
-                                borderRadius: borderRadius.md,
-                                backgroundColor: theme.tabBg,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                marginRight: spacing.md,
-                            }}>
-                                <Ionicons name={tx.icon as any} size={20} color={theme.textSecondary} />
-                            </View>
-                            <View style={{ flex: 1 }}>
-                                <Text style={{ fontSize: typography.fontSize.base, fontWeight: typography.fontWeight.semibold, color: theme.text }}>
-                                    {tx.title}
-                                </Text>
-                                <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary }}>
-                                    {tx.subtitle}
-                                </Text>
-                            </View>
-                            <View style={{ alignItems: 'flex-end' }}>
-                                <Text style={{
-                                    fontSize: typography.fontSize.base,
-                                    fontWeight: typography.fontWeight.bold,
-                                    color: tx.amount > 0 ? theme.success : theme.text,
-                                }}>
-                                    {tx.amount > 0 ? '+' : ''}${Math.abs(tx.amount).toFixed(2)}
-                                </Text>
-                                <Text style={{ fontSize: 11, color: theme.textLight }}>
-                                    {tx.date}
-                                </Text>
-                            </View>
-                        </View>
-                    ))}
-                </View>
             </ScrollView>
         </View>
     );
