@@ -5,6 +5,7 @@ import { Badge, Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface ProfileManagementScreenProps {
     onBack: () => void;
@@ -87,7 +88,10 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                 onBack={onBack}
                 right={
                     !isEditing ? (
-                        <TouchableOpacity onPress={() => setIsEditing(true)}>
+                        <TouchableOpacity onPress={() => {
+                            triggerLightHaptic();
+                            setIsEditing(true);
+                        }}>
                             <Text style={{
                                 fontSize: typography.fontSize.base,
                                 fontWeight: typography.fontWeight.semibold,
@@ -368,7 +372,10 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                             Save Changes
                         </Button>
                         <TouchableOpacity
-                            onPress={handleCancel}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                handleCancel();
+                            }}
                             style={{
                                 padding: spacing.base,
                                 borderRadius: borderRadius.lg,

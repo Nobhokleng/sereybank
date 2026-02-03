@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../theme';
 import { Header, Input, Button } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface TopUpScreenProps {
     onBack: () => void;
@@ -44,7 +45,10 @@ export const TopUpScreen = ({ onBack, onContinue }: TopUpScreenProps) => {
                     {amounts.map((val) => (
                         <TouchableOpacity
                             key={val}
-                            onPress={() => setAmount(val)}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                setAmount(val);
+                            }}
                             style={{
                                 width: '30%',
                                 paddingVertical: spacing.md,

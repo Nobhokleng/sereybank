@@ -4,6 +4,7 @@ import { useTheme } from '../../theme';
 import { FilterChip, Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface TransactionHistoryScreenProps {
     onBack: () => void;
@@ -61,7 +62,10 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
         <FilterChip
             label={label}
             selected={isActive}
-            onPress={() => setFilterType(value)}
+            onPress={() => {
+                triggerLightHaptic();
+                setFilterType(value);
+            }}
         />
     );
 
@@ -119,9 +123,30 @@ export const TransactionHistoryScreen = ({ onBack }: TransactionHistoryScreenPro
                 {/* Date Range Filter */}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}>
                     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                        <FilterChip label="Last 7 Days" selected={dateRange === 'last7'} onPress={() => setDateRange('last7')} />
-                        <FilterChip label="Last 30 Days" selected={dateRange === 'last30'} onPress={() => setDateRange('last30')} />
-                        <FilterChip label="Last 90 Days" selected={dateRange === 'last90'} onPress={() => setDateRange('last90')} />
+                        <FilterChip
+                            label="Last 7 Days"
+                            selected={dateRange === 'last7'}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                setDateRange('last7');
+                            }}
+                        />
+                        <FilterChip
+                            label="Last 30 Days"
+                            selected={dateRange === 'last30'}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                setDateRange('last30');
+                            }}
+                        />
+                        <FilterChip
+                            label="Last 90 Days"
+                            selected={dateRange === 'last90'}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                setDateRange('last90');
+                            }}
+                        />
                     </View>
                 </ScrollView>
 

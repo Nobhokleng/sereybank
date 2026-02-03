@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Header, Input, Button, FeaturedCard } from '../../components';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface BillPaymentScreenProps {
     onBack?: () => void;
@@ -51,7 +52,10 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
                             return (
                                 <TouchableOpacity
                                     key={p}
-                                    onPress={() => setProvider(p)}
+                                    onPress={() => {
+                                        triggerLightHaptic();
+                                        setProvider(p);
+                                    }}
                                     style={{
                                         flex: 1,
                                         padding: spacing.md,
@@ -123,10 +127,7 @@ export const BillPaymentScreen = ({ onBack, onPaymentSuccess }: BillPaymentScree
 
                 {/* Pay Button */}
                 <View style={{ marginTop: spacing.xl }}>
-                    <Button
-                        onPress={() => onPaymentSuccess?.()}
-                        disabled={!amount && !showBillDetails}
-                    >
+                    <Button onPress={() => onPaymentSuccess?.()} disabled={!amount && !showBillDetails}>
                         Pay Now
                     </Button>
                 </View>

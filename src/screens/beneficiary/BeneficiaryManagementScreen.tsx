@@ -5,6 +5,7 @@ import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Beneficiary, BeneficiaryStorage } from '../../utils/beneficiaryStorage';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface BeneficiaryManagementScreenProps {
     onBack: () => void;
@@ -161,7 +162,12 @@ export const BeneficiaryManagementScreen = ({
                         {beneficiaries.map((beneficiary) => (
                             <FeaturedCard
                                 key={beneficiary.id}
-                                onPress={() => onSelectMode && onSelectBeneficiary ? onSelectBeneficiary(beneficiary) : undefined}
+                                onPress={() => {
+                                    triggerLightHaptic();
+                                    if (onSelectMode && onSelectBeneficiary) {
+                                        onSelectBeneficiary(beneficiary);
+                                    }
+                                }}
                                 style={{
                                     borderRadius: borderRadius.xl,
                                     padding: spacing.base,
@@ -230,7 +236,10 @@ export const BeneficiaryManagementScreen = ({
                                     {!onSelectMode && (
                                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                                             <TouchableOpacity
-                                                onPress={() => onEditBeneficiary(beneficiary)}
+                                                onPress={() => {
+                                                    triggerLightHaptic();
+                                                    onEditBeneficiary(beneficiary);
+                                                }}
                                                 style={{
                                                     padding: spacing.sm,
                                                     backgroundColor: theme.featuredCardIconBg,
@@ -240,7 +249,10 @@ export const BeneficiaryManagementScreen = ({
                                                 <Ionicons name="pencil" size={20} color={theme.primary} />
                                             </TouchableOpacity>
                                             <TouchableOpacity
-                                                onPress={() => handleDelete(beneficiary)}
+                                                onPress={() => {
+                                                    triggerLightHaptic();
+                                                    handleDelete(beneficiary);
+                                                }}
                                                 style={{
                                                     padding: spacing.sm,
                                                     backgroundColor: theme.featuredCardIconBg,

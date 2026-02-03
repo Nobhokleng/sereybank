@@ -1,20 +1,21 @@
 import React from 'react';
-import { TouchableOpacity, Text, ViewStyle, TextStyle } from 'react-native';
+import { TouchableOpacity, Text, ViewStyle, TextStyle, GestureResponderEvent } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme';
 import { typography, spacing, borderRadius } from '../theme/spacing';
 
 interface ButtonProps {
-    onPress: () => void;
+    onPress: (event?: GestureResponderEvent) => void;
     children: string;
     disabled?: boolean;
     variant?: 'primary' | 'secondary';
     style?: ViewStyle;
     textColor?: string;
     haptic?: boolean;
+    hapticStyle?: Haptics.ImpactFeedbackStyle;
 }
 
-export const Button = ({ onPress, children, disabled = false, variant = 'primary', style, textColor, haptic = true }: ButtonProps) => {
+export const Button = ({ onPress, children, disabled = false, variant = 'primary', style, textColor, haptic = true, hapticStyle = Haptics.ImpactFeedbackStyle.Light }: ButtonProps) => {
     const { theme } = useTheme();
 
     const buttonStyle: ViewStyle = {
@@ -45,7 +46,7 @@ export const Button = ({ onPress, children, disabled = false, variant = 'primary
         <TouchableOpacity
             onPress={() => {
                 if (haptic && variant === 'primary' && !disabled) {
-                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => { });
+                    Haptics.impactAsync(hapticStyle).catch(() => { });
                 }
                 onPress();
             }}

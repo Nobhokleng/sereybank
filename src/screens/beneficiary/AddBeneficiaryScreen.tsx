@@ -5,6 +5,7 @@ import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Beneficiary, BeneficiaryStorage } from '../../utils/beneficiaryStorage';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface AddBeneficiaryScreenProps {
     onBack: () => void;
@@ -128,7 +129,10 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                         Select Bank
                     </Text>
                     <TouchableOpacity
-                        onPress={() => setShowBankPicker(!showBankPicker)}
+                        onPress={() => {
+                            triggerLightHaptic();
+                            setShowBankPicker(!showBankPicker);
+                        }}
                         style={{
                             flexDirection: 'row',
                             alignItems: 'center',
@@ -159,6 +163,7 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                             <TouchableOpacity
                                 key={bank.code}
                                 onPress={() => {
+                                    triggerLightHaptic();
                                     setSelectedBank(bank);
                                     setShowBankPicker(false);
                                 }}
@@ -194,7 +199,10 @@ export const AddBeneficiaryScreen = ({ onBack, onSuccess, editBeneficiary }: Add
                     />
                     {!editBeneficiary && accountNumber.length >= 10 && selectedBank && (
                         <TouchableOpacity
-                            onPress={validateAccount}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                validateAccount();
+                            }}
                             disabled={validating}
                             style={{
                                 marginTop: spacing.sm,

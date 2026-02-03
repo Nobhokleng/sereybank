@@ -4,6 +4,7 @@ import { useTheme } from '../../theme';
 import { Badge, FeaturedCardRow, Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface TransferTypeScreenProps {
     onSelectType: (type: string) => void;
@@ -37,7 +38,10 @@ export const TransferTypeScreen = ({ onSelectType }: TransferTypeScreenProps) =>
                         key={index}
                         title={option.title}
                         subtitle={option.subtitle}
-                        onPress={() => onSelectType(option.key)}
+                        onPress={() => {
+                            triggerLightHaptic();
+                            onSelectType(option.key);
+                        }}
                         icon={<Ionicons name={option.icon as any} size={28} color={theme.featuredCardIconColor} />}
                         iconBg={theme.featuredCardIconBg}
                         showChevron={false}

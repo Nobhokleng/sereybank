@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
 import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface PaymentsHomeScreenProps {
     onSelectCategory: (category: string) => void;
@@ -34,7 +35,10 @@ export const PaymentsHomeScreen = ({ onSelectCategory }: PaymentsHomeScreenProps
                     {categories.map((cat, index) => (
                         <TouchableOpacity
                             key={index}
-                            onPress={() => onSelectCategory(cat.key)}
+                            onPress={() => {
+                                triggerLightHaptic();
+                                onSelectCategory(cat.key);
+                            }}
                             style={{
                                 width: '30%',
                                 alignItems: 'center',

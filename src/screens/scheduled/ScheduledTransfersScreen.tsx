@@ -5,6 +5,7 @@ import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { ScheduledTransfer, ScheduledTransferStorage } from '../../utils/scheduledTransferStorage';
+import { triggerLightHaptic } from '../../utils/haptics';
 
 interface ScheduledTransfersScreenProps {
     onBack: () => void;
@@ -126,7 +127,10 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
         <FilterChip
             label={label}
             selected={filter === value}
-            onPress={() => setFilter(value)}
+            onPress={() => {
+                triggerLightHaptic();
+                setFilter(value);
+            }}
         />
     );
 
@@ -306,7 +310,10 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                             <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                                 {transfer.status === 'active' && (
                                     <TouchableOpacity
-                                        onPress={() => handlePause(transfer)}
+                                        onPress={() => {
+                                            triggerLightHaptic();
+                                            handlePause(transfer);
+                                        }}
                                         style={{
                                             flex: 1,
                                             flexDirection: 'row',
@@ -331,7 +338,10 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                 )}
                                 {transfer.status === 'paused' && (
                                     <TouchableOpacity
-                                        onPress={() => handleResume(transfer)}
+                                        onPress={() => {
+                                            triggerLightHaptic();
+                                            handleResume(transfer);
+                                        }}
                                         style={{
                                             flex: 1,
                                             flexDirection: 'row',
@@ -356,7 +366,10 @@ export const ScheduledTransfersScreen = ({ onBack, onAddScheduled }: ScheduledTr
                                 )}
                                 {(transfer.status === 'active' || transfer.status === 'paused') && (
                                     <TouchableOpacity
-                                        onPress={() => handleCancel(transfer)}
+                                        onPress={() => {
+                                            triggerLightHaptic();
+                                            handleCancel(transfer);
+                                        }}
                                         style={{
                                             flex: 1,
                                             flexDirection: 'row',

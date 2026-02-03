@@ -87,6 +87,18 @@ export const ComponentName = ({ onBack, onContinue }: ComponentNameProps) => {
 - Border radius: `borderRadius.sm(8)`, `borderRadius.md(12)`, `borderRadius.lg(14)`, `borderRadius.xl(16)`
 - Typography: `typography.fontSize.md`, `typography.fontWeight.semibold`
 
+### Reusable UI Components
+- `FeaturedCard` for primary surface containers
+- `FeaturedCardRow` for icon/title/subtitle rows with optional chevron
+- `FilterChip` for selection pills and filters
+- `Badge` for small tags like "Verified" or "Bakong"
+- `InfoCallout` for inline notices and helper text blocks
+- `Skeleton` for loading placeholders
+
+### Haptics
+- Primary `Button` provides built-in light haptic feedback (no extra call needed)
+- For `TouchableOpacity` interactions, use `triggerLightHaptic()` from `src/utils/haptics.ts`
+
 ### State Management Patterns
 - Local `useState` for form fields and UI state
 - No global state store (Zustand available but unused)

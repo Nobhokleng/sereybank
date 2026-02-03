@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../theme';
 import { FilterChip, Header, Skeleton } from '../../components';
+import { triggerLightHaptic } from '../../utils/haptics';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { NotificationType } from '../../utils/notificationStorage';
@@ -97,7 +98,10 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
         <FilterChip
             label={label}
             selected={filter === value}
-            onPress={() => setFilter(value)}
+            onPress={() => {
+                triggerLightHaptic();
+                setFilter(value);
+            }}
             style={{ flex: 1, paddingHorizontal: spacing.xs }}
         />
     );

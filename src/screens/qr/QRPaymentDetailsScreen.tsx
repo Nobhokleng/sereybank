@@ -150,10 +150,7 @@ export const QRPaymentDetailsScreen = ({
                 </View>
 
                 {/* Pay Button */}
-                <Button
-                    onPress={() => onPay(amount)}
-                    disabled={!amount || parseFloat(amount) <= 0}
-                >
+                <Button onPress={() => onPay(amount)} disabled={!amount || parseFloat(amount) <= 0}>
                     Pay Now
                 </Button>
             </ScrollView>
