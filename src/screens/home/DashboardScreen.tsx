@@ -142,30 +142,30 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 }}
                             />
                             <View>
-                                <Text style={{ fontSize: typography.fontSize.sm, color: 'rgba(255,255,255,0.7)' }}>Good morning</Text>
-                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: '#FFFFFF' }}>{ACCOUNT_PROFILE.fullName}</Text>
+                                <Text style={{ fontSize: typography.fontSize.sm, color: theme.featuredCardSubtitle }}>Good morning</Text>
+                                <Text style={{ fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: theme.featuredCardTitle }}>{ACCOUNT_PROFILE.fullName}</Text>
                             </View>
                         </TouchableOpacity>
                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                             <TouchableOpacity
-                                onPress={onShowQR}
-                                style={{
-                                    padding: spacing.sm,
-                                    backgroundColor: 'rgba(255,255,255,0.15)',
-                                    borderRadius: borderRadius.md,
-                                }}
-                            >
-                                <Ionicons name="qr-code-outline" size={22} color="#FFFFFF" />
-                            </TouchableOpacity>
-                            <TouchableOpacity
                                 onPress={onNotifications}
                                 style={{
                                     padding: spacing.sm,
-                                    backgroundColor: 'rgba(255,255,255,0.15)',
+                                    backgroundColor: theme.featuredCardBorder,
                                     borderRadius: borderRadius.md,
                                 }}
                             >
-                                <Ionicons name="notifications-outline" size={22} color="#FFFFFF" />
+                                <Ionicons name="notifications-outline" size={22} color={theme.featuredCardTitle} />
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                onPress={onShowQR}
+                                style={{
+                                    padding: spacing.sm,
+                                    backgroundColor: theme.featuredCardBorder,
+                                    borderRadius: borderRadius.md,
+                                }}
+                            >
+                                <Ionicons name="qr-code-outline" size={22} color={theme.featuredCardTitle} />
                             </TouchableOpacity>
                         </View>
                     </View>
