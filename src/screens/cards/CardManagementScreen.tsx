@@ -336,6 +336,82 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                 </View>
             </Modal>
 
+            <Modal
+                visible={showPinChange}
+                transparent
+                animationType="fade"
+                onRequestClose={resetPinFlow}
+            >
+                <View style={{
+                    flex: 1,
+                    backgroundColor: theme.overlay,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: spacing.lg,
+                }}>
+                    <View style={{
+                        width: '100%',
+                        backgroundColor: theme.dashboardCard,
+                        borderRadius: borderRadius.xl,
+                        padding: spacing.lg,
+                        borderWidth: 1.5,
+                        borderColor: theme.dashboardCardBorder,
+                        shadowColor: theme.shadow,
+                        shadowOffset: { width: 0, height: 6 },
+                        shadowOpacity: 0.25,
+                        shadowRadius: 12,
+                        elevation: 6,
+                    }}>
+                        <Text style={{
+                            fontSize: typography.fontSize.lg,
+                            fontWeight: typography.fontWeight.bold,
+                            color: theme.text,
+                            marginBottom: spacing.sm,
+                            textAlign: 'center',
+                        }}>
+                            Change Card PIN
+                        </Text>
+                        {pinError ? (
+                            <Text style={{
+                                fontSize: typography.fontSize.sm,
+                                color: theme.error,
+                                marginBottom: spacing.sm,
+                                textAlign: 'center',
+                            }}>
+                                {pinError}
+                            </Text>
+                        ) : null}
+                        <PINPad
+                            value={pinStep === 'current' ? currentPin : pinStep === 'new' ? newPin : confirmPin}
+                            onChange={pinStep === 'current' ? setCurrentPin : pinStep === 'new' ? setNewPin : setConfirmPin}
+                            label={
+                                pinStep === 'current'
+                                    ? 'Enter your current card PIN'
+                                    : pinStep === 'new'
+                                        ? 'Enter your new card PIN'
+                                        : 'Confirm your new card PIN'
+                            }
+                            pinLength={4}
+                        />
+                        <View style={{ marginTop: spacing.lg }}>
+                            <Button
+                                onPress={handlePinContinue}
+                                disabled={(pinStep === 'current' ? currentPin : pinStep === 'new' ? newPin : confirmPin).length < 4}
+                            >
+                                {pinStep === 'confirm' ? 'Update PIN' : 'Continue'}
+                            </Button>
+                            <Button
+                                onPress={resetPinFlow}
+                                variant="secondary"
+                                style={{ marginTop: spacing.sm }}
+                            >
+                                Cancel
+                            </Button>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
+
             <ScrollView
                 style={{ flex: 1 }}
                 contentContainerStyle={{ padding: spacing.lg }}
@@ -544,59 +620,6 @@ export const CardManagementScreen = ({ onBack }: CardManagementScreenProps) => {
                         <Ionicons name="chevron-forward" size={20} color={theme.textLight} />
                     </TouchableOpacity>
 
-                    {showPinChange && (
-                        <View style={{
-                            backgroundColor: theme.dashboardCardAlt,
-                            borderRadius: borderRadius.lg,
-                            padding: spacing.base,
-                            marginTop: spacing.sm,
-                        }}>
-                            <Text style={{
-                                fontSize: typography.fontSize.base,
-                                fontWeight: typography.fontWeight.semibold,
-                                color: theme.text,
-                                marginBottom: spacing.sm,
-                            }}>
-                                Change Card PIN
-                            </Text>
-                            {pinError ? (
-                                <Text style={{
-                                    fontSize: typography.fontSize.sm,
-                                    color: theme.error,
-                                    marginBottom: spacing.sm,
-                                }}>
-                                    {pinError}
-                                </Text>
-                            ) : null}
-                            <PINPad
-                                value={pinStep === 'current' ? currentPin : pinStep === 'new' ? newPin : confirmPin}
-                                onChange={pinStep === 'current' ? setCurrentPin : pinStep === 'new' ? setNewPin : setConfirmPin}
-                                label={
-                                    pinStep === 'current'
-                                        ? 'Enter your current card PIN'
-                                        : pinStep === 'new'
-                                            ? 'Enter your new card PIN'
-                                            : 'Confirm your new card PIN'
-                                }
-                                pinLength={4}
-                            />
-                            <View style={{ marginTop: spacing.lg }}>
-                                <Button
-                                    onPress={handlePinContinue}
-                                    disabled={(pinStep === 'current' ? currentPin : pinStep === 'new' ? newPin : confirmPin).length < 4}
-                                >
-                                    {pinStep === 'confirm' ? 'Update PIN' : 'Continue'}
-                                </Button>
-                                <Button
-                                    onPress={resetPinFlow}
-                                    variant="secondary"
-                                    style={{ marginTop: spacing.sm }}
-                                >
-                                    Cancel
-                                </Button>
-                            </View>
-                        </View>
-                    )}
                 </View>
 
                 {/* Recent Transactions */}

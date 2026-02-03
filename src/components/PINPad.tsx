@@ -12,7 +12,14 @@ interface PINPadProps {
 
 export const PINPad = ({ value, onChange, label = 'Enter your PIN', pinLength = 4 }: PINPadProps) => {
     const { theme } = useTheme();
-    const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'];
+    const keySize = 72;
+    const keypadWidth = keySize * 3 + spacing.md * 2;
+    const rows: Array<Array<string | number>> = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9],
+        ['', 0, '⌫'],
+    ];
 
     const handlePress = (key: string | number) => {
         if (key === '') return;
@@ -56,40 +63,49 @@ export const PINPad = ({ value, onChange, label = 'Enter your PIN', pinLength = 
             </View>
 
             {/* Keypad */}
-            <View style={{
-                flexDirection: 'row',
-                flexWrap: 'wrap',
-                width: 280,
-                gap: spacing.md,
-            }}>
-                {keys.map((key, index) => (
-                    <TouchableOpacity
-                        key={index}
-                        onPress={() => handlePress(key)}
-                        disabled={key === ''}
+            <View style={{ width: '100%', alignItems: 'center' }}>
+                {rows.map((row, rowIndex) => (
+                    <View
+                        key={`row-${rowIndex}`}
                         style={{
-                            width: 72,
-                            height: 56,
-                            borderRadius: borderRadius.lg,
-                            backgroundColor: key === '' ? 'transparent' : theme.keypadBg,
-                            alignItems: 'center',
+                            flexDirection: 'row',
                             justifyContent: 'center',
-                            shadowColor: key === '' ? 'transparent' : theme.shadow,
-                            shadowOffset: { width: 0, height: 2 },
-                            shadowOpacity: 0.08,
-                            shadowRadius: 4,
-                            elevation: key === '' ? 0 : 2,
+                            gap: spacing.md,
+                            width: keypadWidth,
+                            marginBottom: rowIndex === rows.length - 1 ? 0 : spacing.md,
                         }}
-                        activeOpacity={0.7}
                     >
-                        <Text style={{
-                            fontSize: key === '⌫' ? 20 : typography.fontSize['5xl'],
-                            fontWeight: typography.fontWeight.semibold,
-                            color: theme.text,
-                        }}>
-                            {key}
-                        </Text>
-                    </TouchableOpacity>
+                        {row.map((key, index) => (
+                            <TouchableOpacity
+                                key={`${rowIndex}-${index}`}
+                                onPress={() => handlePress(key)}
+                                disabled={key === ''}
+                                style={{
+                                    width: keySize,
+                                    height: keySize,
+                                    borderRadius: borderRadius.lg,
+                                    backgroundColor: key === '' ? 'transparent' : theme.keypadBg,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    opacity: key === '' ? 0 : 1,
+                                    shadowColor: key === '' ? 'transparent' : theme.shadow,
+                                    shadowOffset: { width: 0, height: 2 },
+                                    shadowOpacity: 0.08,
+                                    shadowRadius: 4,
+                                    elevation: key === '' ? 0 : 2,
+                                }}
+                                activeOpacity={0.7}
+                            >
+                                <Text style={{
+                                    fontSize: key === '⌫' ? 20 : typography.fontSize['5xl'],
+                                    fontWeight: typography.fontWeight.semibold,
+                                    color: theme.text,
+                                }}>
+                                    {key}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
                 ))}
             </View>
         </View>
