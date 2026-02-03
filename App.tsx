@@ -4,7 +4,9 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme, ThemeProvider } from './src/theme';
+import { NotificationProvider } from './src/contexts/NotificationContext';
 
 // Auth Screens
 import { SplashScreen } from './src/screens/auth/SplashScreen';
@@ -31,9 +33,14 @@ import { PaymentsHomeScreen } from './src/screens/payments/PaymentsHomeScreen';
 import { TopUpScreen } from './src/screens/payments/TopUpScreen';
 import { BillPaymentScreen } from './src/screens/payments/BillPaymentScreen';
 import { SettingsScreen } from './src/screens/settings/SettingsScreen';
+import { CardManagementScreen } from './src/screens/cards';
 import { AccountDetailsScreen, TransactionHistoryScreen, ProfileManagementScreen } from './src/screens/account';
 import { ThemeSelectionScreen } from './src/screens/settings/ThemeSelectionScreen';
+import { NotificationPreferencesScreen } from './src/screens/settings/NotificationPreferencesScreen';
+import { NotificationCenterScreen } from './src/screens/notifications';
 import { Success } from './src/components';
+import { useNotifications } from './src/contexts/NotificationContext';
+import { NotificationHelpers } from './src/utils/notificationHelpers';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -41,6 +48,8 @@ const AuthStack = createStackNavigator();
 const ActivationStack = createStackNavigator();
 const TransferStack = createStackNavigator();
 const PaymentStack = createStackNavigator();
+
+const AUTH_STORAGE_KEY = 'AUTH_LOGGED_IN';
 
 // --- Activation Flow ---
 const ActivationNavigator = () => {
@@ -109,7 +118,11 @@ const PaymentNavigator = () => {
 };
 
 // --- Auth Flow ---
-const AuthNavigator = () => {
+interface AuthNavigatorProps {
+    onLoginSuccess: () => Promise<void>;
+}
+
+const AuthNavigator = ({ onLoginSuccess }: AuthNavigatorProps) => {
     return (
         <AuthStack.Navigator screenOptions={{ headerShown: false, cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS }}>
             <AuthStack.Screen name="Welcome">
@@ -117,7 +130,10 @@ const AuthNavigator = () => {
             </AuthStack.Screen>
             <AuthStack.Screen name="Activation" component={ActivationNavigator} />
             <AuthStack.Screen name="Login">
-                {(props) => <LoginScreen onLogin={() => props.navigation.replace('MainApp')} onForgotPIN={() => { }} />}
+                {(props) => <LoginScreen onLogin={async () => {
+                    await onLoginSuccess();
+                    props.navigation.replace('MainApp');
+                }} onForgotPIN={() => { }} />}
             </AuthStack.Screen>
         </AuthStack.Navigator>
     );
@@ -147,23 +163,73 @@ const DashboardComponent = ({ navigation }: any) => (
         onViewTransactions={() => navigation.navigate('TransactionHistory')}
         onShowQR={() => navigation.navigate('MyQR')}
         onViewProfile={() => navigation.navigate('ProfileManagement')}
+        onManageCard={() => navigation.navigate('CardManagement')}
+        onNotifications={() => navigation.navigate('NotificationCenter')}
     />
 );
 
 const QRComponent = ({ navigation }: any) => <MyQRScreen onBack={() => navigation.goBack()} />;
 
-const SettingsComponent = ({ navigation }: any) => (
+const QRPaymentSuccessComponent = ({ route, navigation }: any) => {
+    const { addNotification } = useNotifications();
+    const amount = route.params?.amount || '0';
+
+    React.useEffect(() => {
+        const triggerNotification = async () => {
+            try {
+                await addNotification(
+                    NotificationHelpers.qrPaymentSuccess(
+                        parseFloat(amount),
+                        'Brown Coffee',
+                        'KHQR20260201094522'
+                    )
+                );
+            } catch (error) {
+                console.error('Failed to create notification:', error);
+            }
+        };
+        triggerNotification();
+    }, [amount, addNotification]);
+
+    return (
+        <Success
+            title="Payment Successful!"
+            subtitle="KHQR payment processed."
+            details={[
+                ['Merchant', 'Brown Coffee'],
+                ['Amount', `$${parseFloat(amount).toFixed(2)}`],
+                ['From', 'Savings •4821'],
+                ['Ref', 'KHQR20260201094522'],
+                ['Date', '01 Feb 2026']
+            ]}
+            onDone={() => navigation.reset({ index: 0, routes: [{ name: 'MainApp' }] })}
+            buttonText="Back to Home"
+        />
+    );
+};
+
+interface SettingsComponentProps {
+    navigation: any;
+    onLogout: (navigation: any) => Promise<void>;
+}
+
+const SettingsComponent = ({ navigation, onLogout }: SettingsComponentProps) => (
     <SettingsScreen
-        onSignOut={() => navigation.reset({ index: 0, routes: [{ name: 'Auth' }] })}
+        onSignOut={() => onLogout(navigation)}
         onViewProfile={() => navigation.navigate('ProfileManagement')}
         onViewAccount={() => navigation.navigate('AccountDetails')}
         onViewTransactions={() => navigation.navigate('TransactionHistory')}
         onViewThemes={() => navigation.navigate('ThemeSelection')}
+        onNotifications={() => navigation.navigate('NotificationPreferences')}
     />
 );
 
 // --- Main Tabs ---
-const TabNavigator = () => {
+interface TabNavigatorProps {
+    onLogout: (navigation: any) => Promise<void>;
+}
+
+const TabNavigator = ({ onLogout }: TabNavigatorProps) => {
     const { theme } = useTheme();
 
     return (
@@ -206,9 +272,12 @@ const TabNavigator = () => {
             <Tab.Screen name="Payments" component={PaymentNavigator}
                 options={{ tabBarIcon: ({ color }) => <Ionicons name="receipt" size={24} color={color} /> }}
             />
-            <Tab.Screen name="More" component={SettingsComponent}
+            <Tab.Screen
+                name="More"
                 options={{ tabBarIcon: ({ color }) => <Ionicons name="ellipsis-horizontal" size={24} color={color} /> }}
-            />
+            >
+                {(props) => <SettingsComponent {...props} onLogout={onLogout} />}
+            </Tab.Screen>
         </Tab.Navigator>
     );
 };
@@ -216,14 +285,55 @@ const TabNavigator = () => {
 // Root Stack
 const AppNavigation = () => {
     const [isSplashVisible, setIsSplashVisible] = useState(true);
+    const [isAuthReady, setIsAuthReady] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-    if (isSplashVisible) return <SplashScreen onComplete={() => setIsSplashVisible(false)} />;
+    React.useEffect(() => {
+        const loadAuthState = async () => {
+            try {
+                const stored = await AsyncStorage.getItem(AUTH_STORAGE_KEY);
+                setIsLoggedIn(stored === 'true');
+            } catch (error) {
+                console.log('Failed to load auth state:', error);
+            } finally {
+                setIsAuthReady(true);
+            }
+        };
+        loadAuthState();
+    }, []);
+
+    const handleLoginSuccess = async () => {
+        try {
+            await AsyncStorage.setItem(AUTH_STORAGE_KEY, 'true');
+        } catch (error) {
+            console.log('Failed to persist auth state:', error);
+        } finally {
+            setIsLoggedIn(true);
+        }
+    };
+
+    const handleLogout = async (navigation: any) => {
+        try {
+            await AsyncStorage.removeItem(AUTH_STORAGE_KEY);
+        } catch (error) {
+            console.log('Failed to clear auth state:', error);
+        } finally {
+            setIsLoggedIn(false);
+            navigation.reset({ index: 0, routes: [{ name: 'Auth' }] });
+        }
+    };
+
+    if (isSplashVisible || !isAuthReady) return <SplashScreen onComplete={() => setIsSplashVisible(false)} />;
 
     return (
         <NavigationContainer>
-            <Stack.Navigator screenOptions={{ headerShown: false, cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS }}>
-                <Stack.Screen name="Auth" component={AuthNavigator} />
-                <Stack.Screen name="MainApp" component={TabNavigator} />
+            <Stack.Navigator initialRouteName={isLoggedIn ? 'MainApp' : 'Auth'} screenOptions={{ headerShown: false, cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS }}>
+                <Stack.Screen name="Auth">
+                    {() => <AuthNavigator onLoginSuccess={handleLoginSuccess} />}
+                </Stack.Screen>
+                <Stack.Screen name="MainApp">
+                    {() => <TabNavigator onLogout={handleLogout} />}
+                </Stack.Screen>
                 <Stack.Screen name="QRScanPay">
                     {(props) => <ScanPayScreen onBack={() => props.navigation.goBack()} onScan={(data) => props.navigation.navigate('QRPaymentDetails', { qrData: data })} />}
                 </Stack.Screen>
@@ -238,26 +348,7 @@ const AppNavigation = () => {
                         />
                     )}
                 </Stack.Screen>
-                <Stack.Screen name="QRPaymentSuccess">
-                    {(props) => {
-                        const amount = (props.route.params as any)?.amount || '0';
-                        return (
-                            <Success
-                                title="Payment Successful!"
-                                subtitle="KHQR payment processed."
-                                details={[
-                                    ['Merchant', 'Brown Coffee'],
-                                    ['Amount', `$${parseFloat(amount).toFixed(2)}`],
-                                    ['From', 'Savings •4821'],
-                                    ['Ref', 'KHQR20260201094522'],
-                                    ['Date', '01 Feb 2026']
-                                ]}
-                                onDone={() => props.navigation.reset({ index: 0, routes: [{ name: 'MainApp' }] })}
-                                buttonText="Back to Home"
-                            />
-                        );
-                    }}
-                </Stack.Screen>
+                <Stack.Screen name="QRPaymentSuccess" component={QRPaymentSuccessComponent} />
                 <Stack.Screen name="AccountDetails">
                     {(props) => <AccountDetailsScreen onBack={() => props.navigation.goBack()} />}
                 </Stack.Screen>
@@ -270,6 +361,15 @@ const AppNavigation = () => {
                 <Stack.Screen name="ThemeSelection">
                     {(props) => <ThemeSelectionScreen onBack={() => props.navigation.goBack()} />}
                 </Stack.Screen>
+                <Stack.Screen name="CardManagement">
+                    {(props) => <CardManagementScreen onBack={() => props.navigation.goBack()} />}
+                </Stack.Screen>
+                <Stack.Screen name="NotificationPreferences">
+                    {(props) => <NotificationPreferencesScreen onBack={() => props.navigation.goBack()} />}
+                </Stack.Screen>
+                <Stack.Screen name="NotificationCenter">
+                    {(props) => <NotificationCenterScreen onBack={() => props.navigation.goBack()} />}
+                </Stack.Screen>
             </Stack.Navigator>
         </NavigationContainer>
     );
@@ -278,7 +378,9 @@ const AppNavigation = () => {
 export default function App() {
     return (
         <ThemeProvider>
-            <AppNavigation />
+            <NotificationProvider>
+                <AppNavigation />
+            </NotificationProvider>
         </ThemeProvider>
     );
 }
