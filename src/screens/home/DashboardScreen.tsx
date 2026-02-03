@@ -85,11 +85,11 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
     ];
 
     const services = [
-        { label: 'Mini Apps', image: require('../../../assets/services/tile_miniapps.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Gift Zone', image: require('../../../assets/services/tile_giftzone.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Government', image: require('../../../assets/services/tile_government.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Utilities', image: require('../../../assets/services/tile_utilities.png'), gradient: ['#1A2C38', '#0F1C24'] },
-        { label: 'Insurance', image: require('../../../assets/services/tile_insurance.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Mini Apps', image: require('../../../assets/services/service_mini_apps.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Gift Zone', image: require('../../../assets/services/service_gift_zone.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Government', image: require('../../../assets/services/service_government.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Utilities', image: require('../../../assets/services/service_utilities.png'), gradient: ['#1A2C38', '#0F1C24'] },
+        { label: 'Insurance', image: require('../../../assets/services/service_insurance.png'), gradient: ['#1A2C38', '#0F1C24'] },
     ];
 
     const promotions = [
@@ -240,13 +240,13 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             style={{
                                 flexDirection: 'row',
                                 alignItems: 'center',
-                                backgroundColor: '#13324F',
+                                backgroundColor: theme.featuredCardBg,
                                 padding: spacing.lg,
                                 borderRadius: borderRadius['2xl'],
                                 borderWidth: 1.5,
-                                borderColor: 'rgba(255,255,255,0.15)',
+                                borderColor: theme.featuredCardBorder,
                                 marginBottom: spacing.md,
-                                shadowColor: '#000',
+                                shadowColor: theme.featuredCardShadow,
                                 shadowOffset: { width: 0, height: 6 },
                                 shadowOpacity: 0.25,
                                 shadowRadius: 12,
@@ -257,34 +257,34 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 width: 56,
                                 height: 56,
                                 borderRadius: borderRadius.lg,
-                                backgroundColor: 'rgba(45,111,84,0.25)',
+                                backgroundColor: theme.featuredCardIconBg,
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 marginRight: spacing.lg,
                                 borderWidth: 2,
                                 borderColor: theme.primary,
                             }}>
-                                <Ionicons name="swap-horizontal" size={28} color="#FFFFFF" />
+                                <Ionicons name="swap-horizontal" size={28} color={theme.featuredCardIconColor} />
                             </View>
 
                             <View style={{ flex: 1 }}>
                                 <Text style={{
                                     fontSize: typography.fontSize.lg,
                                     fontWeight: typography.fontWeight.bold,
-                                    color: '#FFFFFF',
+                                    color: theme.featuredCardTitle,
                                     marginBottom: 4,
                                 }}>
                                     Transfer Money
                                 </Text>
                                 <Text style={{
                                     fontSize: typography.fontSize.sm,
-                                    color: 'rgba(255,255,255,0.7)',
+                                    color: theme.featuredCardSubtitle,
                                 }}>
                                     Send to any account instantly
                                 </Text>
                             </View>
 
-                            <Ionicons name="chevron-forward" size={24} color="rgba(255,255,255,0.5)" />
+                            <Ionicons name="chevron-forward" size={24} color={theme.featuredCardChevron} />
                         </TouchableOpacity>
 
                         {/* Other Quick Actions */}
