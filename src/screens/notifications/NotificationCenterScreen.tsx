@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../theme';
 import { Header } from '../../components';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
-import { Notification, NotificationStorage, NotificationType } from '../../utils/notificationStorage';
+import { NotificationType } from '../../utils/notificationStorage';
+import { useNotifications } from '../../contexts/NotificationContext';
 
 interface NotificationCenterScreenProps {
     onBack: () => void;
@@ -12,57 +13,18 @@ interface NotificationCenterScreenProps {
 
 export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenProps) => {
     const { theme } = useTheme();
-    const [notifications, setNotifications] = useState<Notification[]>([]);
-    const [filter, setFilter] = useState<NotificationType | 'all'>('all');
-    const [loading, setLoading] = useState(true);
-
-    const loadNotifications = useCallback(async () => {
-        try {
-            setLoading(true);
-            let data = await NotificationStorage.getAll();
-
-            // Seed mock data if empty
-            if (data.length === 0) {
-                await NotificationStorage.seedMockNotifications();
-                data = await NotificationStorage.getAll();
-            }
-
-            setNotifications(data);
-        } catch (error) {
-            Alert.alert('Error', 'Failed to load notifications');
-        } finally {
-            setLoading(false);
-        }
-    }, []);
+    const { notifications, unreadCount, loading, markAllAsRead, refreshNotifications } = useNotifications();
+    const [filter, setFilter] = useState<'my-alert' | 'transaction' | 'announcements'>('my-alert');
 
     useEffect(() => {
-        loadNotifications();
-    }, [loadNotifications]);
-
-    const handleMarkAsRead = async (id: string) => {
-        try {
-            await NotificationStorage.markAsRead(id);
-            await loadNotifications();
-        } catch (error) {
-            Alert.alert('Error', 'Failed to mark notification as read');
-        }
-    };
+        refreshNotifications();
+    }, []);
 
     const handleMarkAllAsRead = async () => {
         try {
-            await NotificationStorage.markAllAsRead();
-            await loadNotifications();
+            await markAllAsRead();
         } catch (error) {
             Alert.alert('Error', 'Failed to mark all as read');
-        }
-    };
-
-    const handleDelete = async (id: string) => {
-        try {
-            await NotificationStorage.delete(id);
-            await loadNotifications();
-        } catch (error) {
-            Alert.alert('Error', 'Failed to delete notification');
         }
     };
 
@@ -77,15 +39,7 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
         }
     };
 
-    const getNotificationColor = (type: NotificationType) => {
-        switch (type) {
-            case 'transaction': return theme.primary;
-            case 'security': return theme.warning;
-            case 'promotional': return theme.accent;
-            case 'system': return theme.textSecondary;
-            default: return theme.textSecondary;
-        }
-    };
+    const getNotificationColor = (_type: NotificationType) => theme.primary;
 
     const formatTimestamp = (timestamp: string) => {
         const date = new Date(timestamp);
@@ -102,53 +56,64 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
         return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     };
 
-    const filteredNotifications = filter === 'all'
-        ? notifications
-        : notifications.filter(n => n.type === filter);
+    const formatDateHeader = (timestamp: string) => {
+        const date = new Date(timestamp);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const notificationDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        const diffInDays = Math.floor((today.getTime() - notificationDate.getTime()) / (1000 * 60 * 60 * 24));
 
-    const unreadCount = notifications.filter(n => !n.read).length;
+        if (diffInDays === 0) return 'TODAY';
+        if (diffInDays === 1) return 'YESTERDAY';
+        return date.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase().replace(',', '');
+    };
 
-    const FilterButton = ({ label, value, count }: { label: string; value: NotificationType | 'all'; count: number }) => (
+    const formatTimeOnly = (timestamp: string) => {
+        const date = new Date(timestamp);
+        return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    };
+
+    const groupNotificationsByDate = (notifications: Notification[]) => {
+        const groups: { [key: string]: Notification[] } = {};
+
+        notifications.forEach(notification => {
+            const dateKey = formatDateHeader(notification.timestamp);
+            if (!groups[dateKey]) {
+                groups[dateKey] = [];
+            }
+            groups[dateKey].push(notification);
+        });
+
+        return groups;
+    };
+
+    const filteredNotifications = filter === 'my-alert'
+        ? notifications.filter(n => n.type === 'security' || n.type === 'system')
+        : filter === 'announcements'
+            ? notifications.filter(n => n.type === 'promotional')
+            : notifications.filter(n => n.type === 'transaction');
+
+    const FilterButton = ({ label, value }: { label: string; value: 'my-alert' | 'transaction' | 'announcements' }) => (
         <TouchableOpacity
             onPress={() => setFilter(value)}
             style={{
+                flex: 1,
                 paddingVertical: spacing.sm,
-                paddingHorizontal: spacing.base,
-                borderRadius: borderRadius.md,
-                backgroundColor: filter === value ? theme.primaryFaded : theme.cardAlt,
-                borderWidth: 1.5,
-                borderColor: filter === value ? theme.primary : theme.border,
+                paddingHorizontal: spacing.xs,
+                borderRadius: borderRadius.lg,
+                backgroundColor: filter === value ? '#00BCD4' : 'rgba(255,255,255,0.08)',
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: spacing.xs,
+                justifyContent: 'center',
             }}
         >
             <Text style={{
                 fontSize: typography.fontSize.sm,
                 fontWeight: typography.fontWeight.semibold,
-                color: filter === value ? theme.primary : theme.text,
+                color: filter === value ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
             }}>
                 {label}
             </Text>
-            {count > 0 && (
-                <View style={{
-                    backgroundColor: filter === value ? theme.primary : theme.textLight,
-                    borderRadius: 10,
-                    minWidth: 20,
-                    height: 20,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingHorizontal: 6,
-                }}>
-                    <Text style={{
-                        fontSize: typography.fontSize.xs,
-                        fontWeight: typography.fontWeight.bold,
-                        color: '#FFFFFF',
-                    }}>
-                        {count}
-                    </Text>
-                </View>
-            )}
         </TouchableOpacity>
     );
 
@@ -174,38 +139,20 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
 
             <View style={{ padding: spacing.lg, gap: spacing.md }}>
                 {/* Filter Buttons */}
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}>
-                    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                        <FilterButton
-                            label="All"
-                            value="all"
-                            count={notifications.length}
-                        />
-                        <FilterButton
-                            label="Transactions"
-                            value="transaction"
-                            count={notifications.filter(n => n.type === 'transaction').length}
-                        />
-                        <FilterButton
-                            label="Security"
-                            value="security"
-                            count={notifications.filter(n => n.type === 'security').length}
-                        />
-                        <FilterButton
-                            label="System"
-                            value="system"
-                            count={notifications.filter(n => n.type === 'system').length}
-                        />
-                    </View>
-                </ScrollView>
-
-                {/* Results Count */}
-                <Text style={{
-                    fontSize: typography.fontSize.sm,
-                    color: theme.textSecondary,
-                }}>
-                    {unreadCount > 0 ? `${unreadCount} unread • ` : ''}{filteredNotifications.length} notification{filteredNotifications.length !== 1 ? 's' : ''}
-                </Text>
+                <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+                    <FilterButton
+                        label="My Alert"
+                        value="my-alert"
+                    />
+                    <FilterButton
+                        label="Transactions"
+                        value="transaction"
+                    />
+                    <FilterButton
+                        label="Announcements"
+                        value="announcements"
+                    />
+                </View>
             </View>
 
             <ScrollView
@@ -239,111 +186,93 @@ export const NotificationCenterScreen = ({ onBack }: NotificationCenterScreenPro
                         </Text>
                     </View>
                 ) : (
-                    filteredNotifications.map((notification) => (
-                        <TouchableOpacity
-                            key={notification.id}
-                            onPress={() => !notification.read && handleMarkAsRead(notification.id)}
-                            onLongPress={() => {
-                                Alert.alert(
-                                    'Delete Notification',
-                                    'Are you sure you want to delete this notification?',
-                                    [
-                                        { text: 'Cancel', style: 'cancel' },
-                                        { text: 'Delete', style: 'destructive', onPress: () => handleDelete(notification.id) },
-                                    ]
-                                );
-                            }}
-                            style={{
-                                backgroundColor: notification.read ? theme.card : theme.primaryFaded,
-                                borderRadius: borderRadius.lg,
-                                padding: spacing.base,
-                                marginBottom: spacing.sm,
-                                shadowColor: theme.shadow,
-                                shadowOffset: { width: 0, height: 1 },
-                                shadowOpacity: 0.1,
-                                shadowRadius: 4,
-                                elevation: 2,
-                                borderLeftWidth: 4,
-                                borderLeftColor: getNotificationColor(notification.type),
-                            }}
-                        >
-                            <View style={{ flexDirection: 'row', gap: spacing.md }}>
-                                {/* Icon */}
-                                <View style={{
-                                    width: 44,
-                                    height: 44,
-                                    borderRadius: borderRadius.md,
-                                    backgroundColor: notification.read ? theme.cardAlt : 'rgba(45, 111, 84, 0.1)',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                }}>
-                                    <Ionicons
-                                        name={getNotificationIcon(notification.type, notification.icon) as any}
-                                        size={24}
-                                        color={getNotificationColor(notification.type)}
-                                    />
-                                </View>
+                    Object.entries(groupNotificationsByDate(filteredNotifications)).map(([dateHeader, notifications]) => (
+                        <View key={dateHeader} style={{ marginBottom: spacing.lg }}>
+                            {/* Date Header */}
+                            <Text style={{
+                                fontSize: typography.fontSize.sm,
+                                fontWeight: typography.fontWeight.bold,
+                                color: theme.textSecondary,
+                                marginBottom: spacing.md,
+                                letterSpacing: 0.5,
+                            }}>
+                                {dateHeader}
+                            </Text>
 
-                                {/* Content */}
-                                <View style={{ flex: 1 }}>
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
-                                        <Text style={{
-                                            flex: 1,
-                                            fontSize: typography.fontSize.base,
-                                            fontWeight: typography.fontWeight.bold,
-                                            color: theme.text,
+                            {/* Notifications for this date */}
+                            {notifications.map((notification) => (
+                                <View
+                                    key={notification.id}
+                                    style={{
+                                        backgroundColor: 'rgba(255,255,255,0.05)',
+                                        borderRadius: borderRadius.lg,
+                                        padding: spacing.md,
+                                        marginBottom: spacing.sm,
+                                    }}
+                                >
+                                    <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
+                                        {/* Icon */}
+                                        <View style={{
+                                            width: 44,
+                                            height: 44,
+                                            borderRadius: 22,
+                                            backgroundColor: getNotificationColor(notification.type) + '20',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
                                         }}>
-                                            {notification.title}
-                                        </Text>
+                                            <Ionicons
+                                                name={getNotificationIcon(notification.type, notification.icon) as any}
+                                                size={22}
+                                                color={getNotificationColor(notification.type)}
+                                            />
+                                        </View>
+
+                                        {/* Content */}
+                                        <View style={{ flex: 1 }}>
+                                            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: spacing.xs }}>
+                                                <Text style={{
+                                                    flex: 1,
+                                                    fontSize: typography.fontSize.base,
+                                                    fontWeight: typography.fontWeight.bold,
+                                                    color: theme.text,
+                                                    marginRight: spacing.sm,
+                                                }}>
+                                                    {notification.title}
+                                                </Text>
+                                                <Text style={{
+                                                    fontSize: typography.fontSize.xs,
+                                                    color: theme.textLight,
+                                                }}>
+                                                    {formatTimeOnly(notification.timestamp)}
+                                                </Text>
+                                            </View>
+                                            <Text style={{
+                                                fontSize: typography.fontSize.sm,
+                                                color: theme.textSecondary,
+                                                lineHeight: 18,
+                                            }}>
+                                                {notification.message}
+                                            </Text>
+                                        </View>
+
+                                        {/* Unread indicator */}
                                         {!notification.read && (
                                             <View style={{
                                                 width: 8,
                                                 height: 8,
                                                 borderRadius: 4,
                                                 backgroundColor: theme.primary,
-                                                marginLeft: spacing.xs,
-                                                marginTop: 4,
+                                                marginTop: 6,
                                             }} />
                                         )}
                                     </View>
-                                    <Text style={{
-                                        fontSize: typography.fontSize.sm,
-                                        color: theme.textSecondary,
-                                        marginBottom: spacing.xs,
-                                        lineHeight: 20,
-                                    }}>
-                                        {notification.message}
-                                    </Text>
-                                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-                                        <Text style={{
-                                            fontSize: typography.fontSize.xs,
-                                            color: theme.textLight,
-                                        }}>
-                                            {formatTimestamp(notification.timestamp)}
-                                        </Text>
-                                        {notification.amount !== undefined && (
-                                            <View style={{
-                                                backgroundColor: theme.tagBg,
-                                                paddingHorizontal: spacing.sm,
-                                                paddingVertical: 2,
-                                                borderRadius: borderRadius.sm,
-                                            }}>
-                                                <Text style={{
-                                                    fontSize: typography.fontSize.xs,
-                                                    fontWeight: typography.fontWeight.semibold,
-                                                    color: notification.amount > 0 ? theme.success : theme.text,
-                                                }}>
-                                                    {notification.amount > 0 ? '+' : ''}${Math.abs(notification.amount).toFixed(2)}
-                                                </Text>
-                                            </View>
-                                        )}
-                                    </View>
                                 </View>
-                            </View>
-                        </TouchableOpacity>
+                            ))}
+                        </View>
                     ))
                 )}
             </ScrollView>
         </View>
     );
 };
+

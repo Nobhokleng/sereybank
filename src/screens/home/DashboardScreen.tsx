@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '../../components';
-import { useNotifications } from '../../contexts/NotificationContext';
 import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
 interface DashboardScreenProps {
@@ -23,12 +22,7 @@ interface DashboardScreenProps {
 
 export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCard, onViewAccount, onViewTransactions, onShowQR, onViewProfile, onNotifications }: DashboardScreenProps) => {
     const { theme } = useTheme();
-    const { unreadCount, refreshNotifications } = useNotifications();
     const [balanceVisible, setBalanceVisible] = useState(true);
-
-    useEffect(() => {
-        refreshNotifications();
-    }, []);
 
     const quickActions = [
         {
@@ -174,39 +168,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                     padding: spacing.sm,
                                     backgroundColor: 'rgba(255,255,255,0.15)',
                                     borderRadius: borderRadius.md,
-                                    position: 'relative',
                                 }}
                             >
                                 <Ionicons name="notifications-outline" size={22} color="#FFFFFF" />
-                                {unreadCount > 0 && (
-                                    <View style={{
-                                        position: 'absolute',
-                                        top: 6,
-                                        right: 6,
-                                        backgroundColor: theme.accent,
-                                        borderRadius: 10,
-                                        minWidth: 18,
-                                        height: 18,
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        paddingHorizontal: 5,
-                                        borderWidth: 2,
-                                        borderColor: '#FFFFFF',
-                                        shadowColor: theme.accent,
-                                        shadowOffset: { width: 0, height: 2 },
-                                        shadowOpacity: 0.5,
-                                        shadowRadius: 4,
-                                        elevation: 3,
-                                    }}>
-                                        <Text style={{
-                                            fontSize: 10,
-                                            fontWeight: typography.fontWeight.bold,
-                                            color: '#FFFFFF',
-                                        }}>
-                                            {unreadCount > 9 ? '9+' : unreadCount}
-                                        </Text>
-                                    </View>
-                                )}
                             </TouchableOpacity>
                         </View>
                     </View>
