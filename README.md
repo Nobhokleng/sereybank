@@ -261,6 +261,22 @@ eas build --platform android
 
 Note: Configure `eas.json` and app signing certificates before building.
 
+### Mobile Deployment (Team Testing)
+
+To generate an installable APK for Android (no laptop required for testing):
+
+```bash
+# Build Android APK (Preview Profile)
+npx eas-cli build --profile preview --platform android
+```
+
+1. Run the command above
+2. Log in to your Expo account if prompted
+3. Wait for the cloud build to finish (~10-15 mins)
+4. Use the provided link to download the `.apk` file
+5. Share the file with your team to install on their devices
+
+
 ## Bakong Integration
 
 SereyBank integrates with Cambodia's Bakong payment system, enabling:
