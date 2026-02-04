@@ -111,7 +111,7 @@ export const ProfileManagementScreen = ({ onBack }: ProfileManagementScreenProps
                 {/* Profile Photo Section */}
                 <View style={{ alignItems: 'center', marginBottom: spacing.xl }}>
                     <Image
-                        source={require('../../../assets/profile.png')}
+                        source={require('../../../assets/profile.jpg')}
                         style={{
                             width: 100,
                             height: 100,

@@ -49,9 +49,9 @@ A modern mobile banking application built with React Native and Expo, designed f
 ### Prerequisites
 
 - Node.js 18+ installed
-- npm or yarn package manager
+- npm or bun package manager
 - Expo Go app on your device (or Android/iOS simulator)
-- Expo CLI: `npm install -g expo-cli`
+- Expo CLI: `npm install -g expo-cli` or `bun install -g expo-cli`
 
 ### Installation
 
@@ -61,7 +61,7 @@ git clone <repository-url>
 cd sereybank
 
 # Install dependencies
-npm install
+npm install or bun install
 ```
 
 ### Running the App
@@ -74,7 +74,7 @@ npm install
 
 2. Start the development server:
    ```bash
-   npm start
+   npm start or bun start
    ```
 
 3. On your device, open Expo Go and scan the QR code displayed in the terminal

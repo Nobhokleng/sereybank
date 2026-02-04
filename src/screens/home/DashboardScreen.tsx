@@ -134,7 +134,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
                         >
                             <Image
-                                source={require('../../../assets/profile.png')}
+                                source={require('../../../assets/profile.jpg')}
                                 style={{
                                     width: 42,
                                     height: 42,

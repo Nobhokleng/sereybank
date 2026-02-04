@@ -84,7 +84,7 @@ export const SettingsScreen = ({ onSignOut, onViewProfile, onViewAccount, onView
                     }}
                 >
                     <Image
-                        source={require('../../../assets/profile.png')}
+                        source={require('../../../assets/profile.jpg')}
                         style={{
                             width: 52,
                             height: 52,
