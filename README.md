@@ -4,6 +4,10 @@ A modern mobile banking application built with React Native and Expo, designed f
 
 ![SereyBank](https://img.shields.io/badge/React_Native-0.81.5-blue) ![Expo](https://img.shields.io/badge/Expo-54.0.33-000000.svg) ![TypeScript](https://img.shields.io/badge/TypeScript-5.1.3-blue)
 
+## Project Status
+
+**MVP / Prototype Only** - This project is an early-stage proof of concept intended to validate product ideas and user flows. It is not production-ready and may contain incomplete features, placeholder data, or unstable behavior.
+
 ## Features
 
 ### Core Banking
