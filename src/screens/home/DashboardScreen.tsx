@@ -160,6 +160,19 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                     opacity: 0.18,
                 }}
             />
+            <LinearGradient
+                colors={['transparent', theme.overlay]}
+                start={{ x: 0.5, y: 0 }}
+                end={{ x: 0.5, y: 1 }}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 280,
+                    opacity: 0.45,
+                }}
+            />
             <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
                 {/* Header Section */}
                 {/* Header Section */}
@@ -283,11 +296,11 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 width: 56,
                                 height: 56,
                                 borderRadius: borderRadius.lg,
-                                backgroundColor: theme.featuredCardIconBg,
+                                backgroundColor: theme.primarySurface,
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 marginRight: spacing.lg,
-                                borderWidth: 2,
+                                borderWidth: 1.5,
                                 borderColor: theme.primary,
                             }}>
                                 <Ionicons name="swap-horizontal" size={28} color={theme.featuredCardIconColor} />
@@ -314,7 +327,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                         </GlassCard>
 
                         {/* Other Quick Actions */}
-                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.lg }}>
                             {quickActions.filter(action => action.label !== 'Transfer').map((action, index) => (
                                 <View key={index} style={{ width: '31.5%' }}>
                                     <GlassCard
@@ -333,10 +346,12 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                             width: 50,
                                             height: 50,
                                             borderRadius: 15,
-                                            backgroundColor: theme.glassBg,
+                                            backgroundColor: theme.primarySurface,
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             marginBottom: spacing.sm,
+                                            borderWidth: 1.5,
+                                            borderColor: theme.primary,
                                         }}>
                                             <Ionicons name={action.icon as any} size={26} color={theme.featuredCardTitle} />
                                         </View>
@@ -400,6 +415,17 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         source={service.image}
                                         style={{ width: '100%', height: '100%' }}
                                         resizeMode="cover"
+                                    />
+                                    <View
+                                        style={{
+                                            position: 'absolute',
+                                            left: 0,
+                                            right: 0,
+                                            top: 0,
+                                            bottom: 0,
+                                            backgroundColor: theme.overlay,
+                                            opacity: 0.18,
+                                        }}
                                     />
                                     {/* Gradient Overlay for Text Readability */}
                                     <LinearGradient
@@ -537,15 +563,11 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                         Appearance
                     </Text>
                     <GlassCard
-                        intensity={50}
                         style={{
                             flexDirection: 'row',
                             alignItems: 'center',
-                            borderRadius: borderRadius.xl,
-                            padding: spacing.lg,
-                            shadowOpacity: 0.2,
-                            shadowRadius: 14,
-                            elevation: 5,
+                            borderRadius: borderRadius['2xl'],
+                            padding: spacing.xl,
                         }}
                     >
                         <View style={{
@@ -554,11 +576,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             marginRight: spacing.lg,
                             alignItems: 'center',
                             justifyContent: 'center',
-                            shadowColor: theme.primary,
-                            shadowOffset: { width: 0, height: 8 },
-                            shadowOpacity: 0.3,
-                            shadowRadius: 12,
-                            elevation: 6,
+                            borderRadius: borderRadius.lg,
+                            backgroundColor: 'transparent',
+                            borderWidth: 0,
                         }}>
                             <Image
                                 source={require('../../../assets/appearance_icon.png')}
