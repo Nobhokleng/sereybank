@@ -1,6 +1,7 @@
 export { Button, SecondaryButton } from './Button';
 export { Badge } from './Badge';
 export { FeaturedCard } from './FeaturedCard';
+export { GlassCard } from './GlassCard';
 export { FeaturedCardRow } from './FeaturedCardRow';
 export { FilterChip } from './FilterChip';
 export { Input } from './Input';

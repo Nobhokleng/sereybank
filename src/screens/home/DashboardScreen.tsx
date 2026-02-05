@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+
+import { GlassCard } from '../../components';
+
 import { useTheme } from '../../theme';
 import { typography, spacing, borderRadius } from '../../theme/spacing';
+
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { ACCOUNT_PROFILE } from '../../utils/accountConfig';
 
@@ -118,6 +122,44 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.bg }}>
+            {/* Glassy background layers */}
+            <LinearGradient
+                colors={[theme.headerGradientStart, theme.headerGradientEnd]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    height: 360,
+                    opacity: 0.35,
+                }}
+            />
+            <View
+                style={{
+                    position: 'absolute',
+                    right: -70,
+                    top: 80,
+                    width: 220,
+                    height: 220,
+                    borderRadius: 110,
+                    backgroundColor: theme.primaryFaded,
+                    opacity: 0.3,
+                }}
+            />
+            <View
+                style={{
+                    position: 'absolute',
+                    left: -60,
+                    top: 220,
+                    width: 180,
+                    height: 180,
+                    borderRadius: 90,
+                    backgroundColor: theme.accent,
+                    opacity: 0.18,
+                }}
+            />
             <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
                 {/* Header Section */}
                 {/* Header Section */}
@@ -147,42 +189,34 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             </View>
                         </TouchableOpacity>
                         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                            <TouchableOpacity
+                            <GlassCard
                                 onPress={onNotifications}
+                                intensity={35}
                                 style={{
                                     padding: spacing.sm,
-                                    backgroundColor: theme.featuredCardBorder,
                                     borderRadius: borderRadius.md,
                                 }}
                             >
                                 <Ionicons name="notifications-outline" size={22} color={theme.featuredCardTitle} />
-                            </TouchableOpacity>
-                            <TouchableOpacity
+                            </GlassCard>
+                            <GlassCard
                                 onPress={onShowQR}
+                                intensity={35}
                                 style={{
                                     padding: spacing.sm,
-                                    backgroundColor: theme.featuredCardBorder,
                                     borderRadius: borderRadius.md,
                                 }}
                             >
                                 <Ionicons name="qr-code-outline" size={22} color={theme.featuredCardTitle} />
-                            </TouchableOpacity>
+                            </GlassCard>
                         </View>
                     </View>
 
                     {/* Balance Card */}
-                    <View
+                    <GlassCard
                         style={{
-                            backgroundColor: theme.featuredCardBg,
                             borderRadius: borderRadius['2xl'],
                             padding: spacing.xl,
-                            borderWidth: 1.5,
-                            borderColor: theme.featuredCardBorder,
-                            shadowColor: theme.featuredCardShadow,
-                            shadowOffset: { width: 0, height: 8 },
-                            shadowOpacity: 0.25,
-                            shadowRadius: 16,
-                            elevation: 8,
                         }}
                     >
                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -229,28 +263,20 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 </Text>
                             </View>
                         </View>
-                    </View>
+                    </GlassCard>
 
                     {/* Quick Actions */}
                     <View style={{ marginTop: spacing.lg }}>
                         {/* Transfer Card - Featured */}
-                        <TouchableOpacity
+                        <GlassCard
                             onPress={onTransfer}
                             activeOpacity={0.7}
                             style={{
                                 flexDirection: 'row',
                                 alignItems: 'center',
-                                backgroundColor: theme.featuredCardBg,
                                 padding: spacing.lg,
                                 borderRadius: borderRadius['2xl'],
-                                borderWidth: 1.5,
-                                borderColor: theme.featuredCardBorder,
                                 marginBottom: spacing.md,
-                                shadowColor: theme.featuredCardShadow,
-                                shadowOffset: { width: 0, height: 6 },
-                                shadowOpacity: 0.25,
-                                shadowRadius: 12,
-                                elevation: 6,
                             }}
                         >
                             <View style={{
@@ -285,30 +311,21 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                             </View>
 
                             <Ionicons name="chevron-forward" size={24} color={theme.featuredCardChevron} />
-                        </TouchableOpacity>
+                        </GlassCard>
 
                         {/* Other Quick Actions */}
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md }}>
                             {quickActions.filter(action => action.label !== 'Transfer').map((action, index) => (
-                                <TouchableOpacity
-                                    key={index}
-                                    onPress={action.action}
-                                    activeOpacity={0.7}
-                                    style={{ width: '31.5%' }}
-                                >
-                                    <View
+                                <View key={index} style={{ width: '31.5%' }}>
+                                    <GlassCard
+                                        onPress={action.action}
                                         style={{
-                                            backgroundColor: theme.featuredCardBg,
                                             borderRadius: borderRadius.xl,
                                             paddingVertical: spacing.lg,
                                             paddingHorizontal: spacing.sm,
                                             alignItems: 'center',
-                                            borderWidth: 1.5,
-                                            borderColor: theme.featuredCardBorder,
-                                            shadowColor: theme.featuredCardShadow,
-                                            shadowOffset: { width: 0, height: 4 },
                                             shadowOpacity: 0.2,
-                                            shadowRadius: 8,
+                                            shadowRadius: 12,
                                             elevation: 4,
                                         }}
                                     >
@@ -335,8 +352,8 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         >
                                             {action.label}
                                         </Text>
-                                    </View>
-                                </TouchableOpacity>
+                                    </GlassCard>
+                                </View>
                             ))}
                         </View>
                     </View>
@@ -374,7 +391,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         flex: 1,
                                         borderRadius: borderRadius.xl,
                                         overflow: 'hidden',
-                                        backgroundColor: theme.bgAlt,
+                                        backgroundColor: theme.glassBg,
                                         borderWidth: 1,
                                         borderColor: theme.glassBorder,
                                     }}
@@ -498,9 +515,9 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                         height: 140,
                                         borderRadius: borderRadius.xl,
                                         overflow: 'hidden',
-                                        backgroundColor: theme.featuredCardBg,
+                                        backgroundColor: theme.glassBg,
                                         borderWidth: 1,
-                                        borderColor: theme.featuredCardBorder,
+                                        borderColor: theme.glassBorder,
                                     }}
                                 >
                                     <Image
@@ -519,20 +536,18 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                     <Text style={{ fontSize: typography.fontSize.md, fontWeight: typography.fontWeight.bold, color: theme.text, marginBottom: spacing.base }}>
                         Appearance
                     </Text>
-                    <View style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        backgroundColor: theme.featuredCardBg,
-                        borderRadius: borderRadius.xl,
-                        borderWidth: 1.5,
-                        borderColor: theme.featuredCardBorder,
-                        padding: spacing.lg,
-                        shadowColor: theme.shadow,
-                        shadowOffset: { width: 0, height: 6 },
-                        shadowOpacity: 0.25,
-                        shadowRadius: 12,
-                        elevation: 5,
-                    }}>
+                    <GlassCard
+                        intensity={50}
+                        style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            borderRadius: borderRadius.xl,
+                            padding: spacing.lg,
+                            shadowOpacity: 0.2,
+                            shadowRadius: 14,
+                            elevation: 5,
+                        }}
+                    >
                         <View style={{
                             width: 74,
                             height: 74,
@@ -580,7 +595,7 @@ export const DashboardScreen = ({ onScan, onTransfer, onTopUp, onPay, onManageCa
                                 Customize
                             </Text>
                         </TouchableOpacity>
-                    </View>
+                    </GlassCard>
                 </View>
 
             </ScrollView>
