@@ -4,7 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
 import { useTheme, ThemeProvider } from './src/theme';
 import { NotificationProvider } from './src/contexts/NotificationContext';
 
@@ -51,8 +51,12 @@ const PaymentStack = createStackNavigator();
 
 const AUTH_STORAGE_KEY = 'AUTH_LOGGED_IN';
 
+const PENDING_PIN_KEY = 'PENDING_PIN_SETUP';
+
 // --- Activation Flow ---
 const ActivationNavigator = () => {
+    const pendingPinRef = React.useRef<string>('');
+
     return (
         <ActivationStack.Navigator screenOptions={{ headerShown: false, cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS }}>
             <ActivationStack.Screen name="AccountVerification">
@@ -65,10 +69,13 @@ const ActivationNavigator = () => {
                 {(props) => <CreateCredentialsScreen onBack={() => props.navigation.goBack()} onContinue={() => props.navigation.navigate('CreatePIN')} />}
             </ActivationStack.Screen>
             <ActivationStack.Screen name="CreatePIN">
-                {(props) => <CreatePINScreen onBack={() => props.navigation.goBack()} onContinue={(pin) => props.navigation.navigate('ConfirmPIN', { pin })} />}
+                {(props) => <CreatePINScreen onBack={() => props.navigation.goBack()} onContinue={(pin) => {
+                    pendingPinRef.current = pin;
+                    props.navigation.navigate('ConfirmPIN');
+                }} />}
             </ActivationStack.Screen>
             <ActivationStack.Screen name="ConfirmPIN">
-                {(props) => <ConfirmPINScreen onBack={() => props.navigation.goBack()} originalPin={(props.route.params as any)?.pin || ''} onConfirm={() => props.navigation.navigate('BiometricSetup')} />}
+                {(props) => <ConfirmPINScreen onBack={() => { pendingPinRef.current = ''; props.navigation.goBack(); }} originalPin={pendingPinRef.current} onConfirm={() => { pendingPinRef.current = ''; props.navigation.navigate('BiometricSetup'); }} />}
             </ActivationStack.Screen>
             <ActivationStack.Screen name="BiometricSetup">
                 {(props) => <BiometricSetupScreen onEnable={() => props.navigation.navigate('ActivationSuccess')} onSkip={() => props.navigation.navigate('ActivationSuccess')} />}
@@ -292,7 +299,7 @@ const AppNavigation = () => {
     React.useEffect(() => {
         const loadAuthState = async () => {
             try {
-                const stored = await AsyncStorage.getItem(AUTH_STORAGE_KEY);
+                const stored = await SecureStore.getItemAsync(AUTH_STORAGE_KEY);
                 setIsLoggedIn(stored === 'true');
             } catch (error) {
                 console.log('Failed to load auth state:', error);
@@ -305,7 +312,7 @@ const AppNavigation = () => {
 
     const handleLoginSuccess = async () => {
         try {
-            await AsyncStorage.setItem(AUTH_STORAGE_KEY, 'true');
+            await SecureStore.setItemAsync(AUTH_STORAGE_KEY, 'true');
         } catch (error) {
             console.log('Failed to persist auth state:', error);
         } finally {
@@ -315,7 +322,7 @@ const AppNavigation = () => {
 
     const handleLogout = async (navigation: any) => {
         try {
-            await AsyncStorage.removeItem(AUTH_STORAGE_KEY);
+            await SecureStore.deleteItemAsync(AUTH_STORAGE_KEY);
         } catch (error) {
             console.log('Failed to clear auth state:', error);
         } finally {

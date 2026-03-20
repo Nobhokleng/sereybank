@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
 import { ACCOUNT_CARDHOLDER, ACCOUNT_INFO } from './accountConfig';
 
 export interface Card {
@@ -74,19 +75,19 @@ export const CardStorage = {
     },
 
     // Get card PIN
-    async getCardPin(cardId: string): Promise<string> {
+    async getCardPin(cardId: string): Promise<string | null> {
         try {
-            const pin = await AsyncStorage.getItem(CARD_PIN_KEY + cardId);
-            return pin || '1234';
+            return await SecureStore.getItemAsync(CARD_PIN_KEY + cardId);
         } catch (error) {
-            return '1234';
+            console.error('Error reading card PIN:', error);
+            return null;
         }
     },
 
     // Set card PIN
     async setCardPin(cardId: string, pin: string): Promise<void> {
         try {
-            await AsyncStorage.setItem(CARD_PIN_KEY + cardId, pin);
+            await SecureStore.setItemAsync(CARD_PIN_KEY + cardId, pin);
         } catch (error) {
             console.error('Error setting card PIN:', error);
             throw error;

@@ -15,7 +15,26 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
     const { theme } = useTheme();
     const [destination, setDestination] = useState('');
     const [amount, setAmount] = useState('');
+    const [amountError, setAmountError] = useState('');
     const [note, setNote] = useState('');
+
+    const validateAmount = (value: string): boolean => {
+        const num = parseFloat(value);
+        if (!value || isNaN(num)) {
+            setAmountError('Please enter a valid amount.');
+            return false;
+        }
+        if (num <= 0) {
+            setAmountError('Amount must be greater than zero.');
+            return false;
+        }
+        if (!/^\d+(\.\d{1,2})?$/.test(value)) {
+            setAmountError('Amount can have at most 2 decimal places.');
+            return false;
+        }
+        setAmountError('');
+        return true;
+    };
 
     const isBakong = type.includes('bakong');
     const title = type === 'own' ? 'Own Account' : isBakong ? 'Bakong Transfer' : 'Transfer';
@@ -76,13 +95,17 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
                 <Input
                     label="Amount (USD)"
                     value={amount}
-                    onChange={setAmount}
+                    onChange={(val) => { setAmount(val); if (amountError) validateAmount(val); }}
                     placeholder="0.00"
                     keyboardType="numeric"
                     required
                 />
 
-                {amount ? (
+                {amountError ? (
+                    <Text style={{ fontSize: typography.fontSize.sm, color: theme.error, marginTop: -8, marginBottom: spacing.base }}>
+                        {amountError}
+                    </Text>
+                ) : amount ? (
                     <Text style={{ fontSize: typography.fontSize.sm, color: theme.textSecondary, marginTop: -8, marginBottom: spacing.base }}>
                         ≈ ៛{(parseFloat(amount) * 4080).toLocaleString()} KHR
                     </Text>
@@ -96,7 +119,7 @@ export const TransferFormScreen = ({ onBack, onContinue, type }: TransferFormScr
                 />
 
                 <View style={{ marginTop: spacing.xl }}>
-                    <Button onPress={() => onContinue(amount, destination)} disabled={!amount || !destination}>
+                    <Button onPress={() => { if (validateAmount(amount)) onContinue(amount, destination); }} disabled={!amount || !destination}>
                         Continue
                     </Button>
                 </View>

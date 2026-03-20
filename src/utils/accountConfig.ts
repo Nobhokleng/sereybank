@@ -1,22 +1,25 @@
+// Account configuration - populate from secure backend API in production.
+// Do NOT hardcode real personal information here.
+
 export const ACCOUNT_PROFILE = {
-    fullName: 'Nob Hokleng',
-    firstName: 'Nob',
-    lastName: 'Hokleng',
-    phone: '+855 12 998 877',
-    email: 'nob.hokleng@gmail.com',
-    address: 'St. 123, Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh',
-    dateOfBirth: 'January 15, 1990',
-    nationalId: '********1234',
-    customerSince: 'January 2024',
+    fullName: '',
+    firstName: '',
+    lastName: '',
+    phone: '',
+    email: '',
+    address: '',
+    dateOfBirth: '',
+    nationalId: '',
+    customerSince: '',
 } as const;
 
 export const ACCOUNT_INFO = {
     type: 'Savings',
-    number: '001234567890',
-    shortNumber: '4821',
-    display: 'Savings \u2022\u2022 4821',
-    displayCompact: 'Savings \u2022 4821',
-    khqrName: 'NobHokleng',
+    number: '',
+    shortNumber: '',
+    display: 'Savings',
+    displayCompact: 'Savings',
+    khqrName: '',
 } as const;
 
-export const ACCOUNT_CARDHOLDER = ACCOUNT_PROFILE.fullName.toUpperCase();
+export const ACCOUNT_CARDHOLDER = '';
